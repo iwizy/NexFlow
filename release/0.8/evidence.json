@@ -2,7 +2,7 @@
   "task": "NF-121",
   "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
   "sourceTree": "c4a0cc173bd40a06765bcf2d0967a6c024d87359",
-  "recordedAt": "2026-11-29T14:47:06.348129+00:00",
+  "recordedAt": "2026-11-29T14:54:22.955916+00:00",
   "scope": {
     "distribution": "repository-source",
     "publicationAuthorized": false,
@@ -297,6 +297,10 @@
   ],
   "sourceInputs": [
     {
+      "path": ".github/workflows/schema-smoke.yml",
+      "sha256": "0cd74ddae6f05a46838df8e41d3048a7143ecd0ef17ea84d61be99851c838f1e"
+    },
+    {
       "path": "LICENSE",
       "sha256": "a5cad8e4acc33bcf795fcc9d97c4dea71b11513d301bab4bef1988cefb842383"
     },
@@ -335,6 +339,10 @@
     {
       "path": "docs/0.8/specification-version-review.md",
       "sha256": "fd76f760e88a5f7483f4043f1b3bc2ea9d1cc184bf77001ab5f4e0f25251d8c4"
+    },
+    {
+      "path": "docs/versioning.md",
+      "sha256": "c7a025010f1f3fb29f6153b716a5867a6fedb0bacb680f4fefae9912f50b7b55"
     },
     {
       "path": "evaluation/prototypes/python/.python-version",
@@ -723,11 +731,6 @@
       "gitBlob": "21fae242c29e2f324044663e83306a0ba3e5d9d7"
     },
     {
-      "path": "docs/versioning.md",
-      "sha256": "d38a78727c4443b0afd72c0c46941cfef5e0ba824e13b9f03a290a54e2e07a78",
-      "gitBlob": "0bbb0532ed46c97e7610d0e2a07c2dbd4a8a5267"
-    },
-    {
       "path": "release/0.8/publication.md",
       "sha256": "a8ddbd445df1fbf1faace45da6925d6feb407fa83e7496c687295574fc647f21",
       "gitBlob": "bbedb6913b6e34ca09dc4e764fbd3e227348971d"
@@ -774,13 +777,13 @@
     },
     {
       "path": "release/0.8/source-checks.json",
-      "sha256": "f4fb9e885a84df5c7e73290ac2fb9ed1348254ce62dbd4fc2f047319e01b3e93",
-      "gitBlob": "8be38801ffbbdd5170e300ae857f52622d46770f"
+      "sha256": "235bbe9d1804c9a31b8e2fa03a3e8f247faad668b18b4e3e0bcb54734c43e8f3",
+      "gitBlob": "3bba81ad95172b5342637ecf47f9556b3185cbd8"
     },
     {
       "path": "scripts/release-0-8-readiness-smoke.mjs",
-      "sha256": "30b54edfc0069c30e25fadb34d8db2048ce5c19443f1e97742e13ad4a364bd06",
-      "gitBlob": "86785fdd35a23d0e6ddb42bd472eb75d8391d02e"
+      "sha256": "3e18ef13eb281873c1997b3af819dd3e614a42c5461af917a33e248b49a7ad76",
+      "gitBlob": "4ad26ee8bb9ab2268f6afc872644db3455a790b3"
     }
   ],
   "artifacts": [

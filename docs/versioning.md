@@ -41,17 +41,6 @@ All manifests in one project SHOULD use the same `specVersion`.
 
 A future runtime MAY support mixed versions during migration, but it MUST make compatibility behavior explicit.
 
-## 0.8 Interoperability Version Decision
-
-NF-121 explicitly selects manifest **0.1 / Draft** for the proposed v0.8.0
-source milestone after comparison and reconciliation. No new authored field,
-kind, schema acceptance or authority semantics is introduced. The
-[decision and migration results](0.8/version-decision.md) reconsider 0.2 and
-stability, preserve the draft-era credential-policy acceptance narrowing, and
-require exact schema/validator snapshot pins. The five diagnostic/envelope
-differences remain in the original reports; they do not establish a new
-manifest dialect or stable output ABI. Publication remains separate.
-
 ## Security Policy Composition Version Decision
 
 The expanded [Security Model](security-model.md) and Draft

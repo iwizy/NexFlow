@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
+import { parse } from 'yaml';
 
 const dir = 'release/0.8/';
 const read = file => readFileSync(file,'utf8');
@@ -87,6 +88,11 @@ for(const subject of ['reference','python']){
 const checks=json(dir+'source-checks.json');
 assert.equal(checks.sourceRevision,source);
 assert.equal(checks.checks.length,26);assert(checks.checks.every(item=>item.exitCode===0));
+const schemaWorkflow=parse(read('.github/workflows/schema-smoke.yml'));
+const schemaCommands=Object.values(schemaWorkflow.jobs).flatMap(job=>job.steps.flatMap(step=>(step.run??'').split('\n')
+  .map(line=>line.trim()).filter(line=>line.startsWith('npm run ')||line.startsWith('node scripts/'))));
+assert.deepEqual(checks.schemaWorkflowChecks.map(item=>item.command),schemaCommands);
+assert(checks.schemaWorkflowChecks.every(item=>item.exitCode===0));
 const packages=json(dir+'security/package-checks.json'), boundaries=json(dir+'security/installed-boundaries.json');
 assert.equal(packages.sourceRevision,source);assert.equal(boundaries.candidateSourceRevision,source);
 assert.equal(packages.records.length,54);assert(packages.records.every(row=>row.result==='passed'));

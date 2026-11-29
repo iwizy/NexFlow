@@ -16,22 +16,24 @@ It is **not** an AI coding agent, an LLM API wrapper, a chat application, or a
 personal productivity tool. The specification is the foundation. Repository
 validation tools, a [published reference CLI and validation library](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1)
 and a [source-only offline fixture host](prototype/README.md) are available.
-The [0.7 technical review](release/0.7/review.md) covers extension and
-integration metadata, compatibility and migration.
+The [0.8 technical review](release/0.8/review.md) covers shared-corpus
+interoperability, retained differences and migration.
 
 ## Status
 
 Latest published release: [GitHub release history](https://github.com/iwizy/NexFlow/releases/latest).
-Current source release: [**`v0.7.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.7.0).
-The Integration and Extension Hardening milestone was published on 2026-11-26;
-its [public-source verification receipt](https://github.com/iwizy/NexFlow/releases/download/v0.7.0/PUBLICATION.json)
+Current source release: [**`v0.8.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.8.0).
+The Interoperability Review source milestone was published on 2026-11-29;
+its [public-source verification receipt](https://github.com/iwizy/NexFlow/releases/download/v0.8.0/PUBLICATION.json)
 records both source archives and offline checks on all three native targets.
 The reference CLI and pure validator are distributed as
 [`v0.5.0-alpha.1`](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1).
-Manifest `specVersion` remains `"0.1"`. The proposed
+Manifest `specVersion` remains `"0.1"`. The completed
 [0.8 review](release/0.8/review.md) explicitly selects **0.1 / Draft**, retains
 the five interoperability differences and documents exact-snapshot migration
-limits. Its source-milestone readiness is ready-with-notes; v0.8.0 is not published.
+limits. Its source-milestone readiness remains ready-with-notes;
+[publication verification](release/0.8/publication-result.md) records the exact
+released source and native public-archive checks.
 
 The [`v0.1.0` release scope](docs/0.1-scope.md) remains frozen as the evaluated
 foundation baseline. It defines the baseline, optional and migration-only
@@ -52,7 +54,7 @@ adds a later exact-source assessment and reproducible checks. It preserves the
 published release history, partial semantics and draft conformance boundaries;
 it is not another release or a new support claim.
 
-The published release sequence is **`v0.1.0` → `v0.2.0` → `v0.3.0` → `v0.4.0` → `v0.5.0-alpha.1` → `v0.6.0` → `v0.7.0`**, with separate
+The published release sequence is **`v0.1.0` → `v0.2.0` → `v0.3.0` → `v0.4.0` → `v0.5.0-alpha.1` → `v0.6.0` → `v0.7.0` → `v0.8.0`**, with separate
 [validation/conformance](release/0.2-release-review.md) and
 [semantic-consistency](release/0.3-release-review.md) reviews and commit-bound
 evidence. Scope approval does not replace final candidate checks. The
@@ -104,7 +106,7 @@ states, not synonyms for the implementation evidence summarized below.
 | Event interoperability | Specified as CloudEvents and OpenTelemetry EventRecord mappings; no exporter or transport | [Event Interoperability](docs/event-interoperability.md), [Event Model](docs/events.md) |
 | Conformance claim format | Implemented as a standalone schema, profile-qualified YAML and Markdown templates, and 37 cataloged claim-format cases; a revision-pinned repository-validator statement remains draft and partial, not an `NF-CLI` claim | `npm run conformance-claim-smoke`, [Conformance Fixtures](fixtures/conformance/), [Draft Validator Statement](conformance/REPOSITORY-VALIDATOR-CLAIM.md), [Conformance Claims](docs/conformance-claims.md) |
 | Candidate readiness record | Standalone `0.1` schema/template with milestone-specific source and evidence bindings | `npm run candidate-readiness-smoke`, [0.1 Readiness Checklist](docs/readiness-checklist.md), [Release Evidence](release/README.md) |
-| Current milestone | Published `v0.7.0` source extension/integration hardening, retaining the bounded offline host and `v0.5.0-alpha.1` tooling | [Publication Verification](https://github.com/iwizy/NexFlow/releases/download/v0.7.0/PUBLICATION.json), [Changelog](CHANGELOG.md), [Release Reviews](release/README.md), [Roadmap](docs/roadmap.md) |
+| Current milestone | Published `v0.8.0` source interoperability review: 447 cases, 141 shared, 136 exact matches and five retained differences; bounded host/tooling support stays unchanged | [Publication Verification](https://github.com/iwizy/NexFlow/releases/download/v0.8.0/PUBLICATION.json), [Changelog](CHANGELOG.md), [Release Reviews](release/README.md), [Roadmap](docs/roadmap.md) |
 | Interoperability comparison | Reference/Python comparison recorded on all 447 case IDs: 141 shared cases, 136 exact matches, 5 retained differences; 306 outside common support | [Comparison report](docs/0.8/interoperability-comparison.md), [dispositions](docs/0.8/interoperability-resolution.md), [version decision](docs/0.8/version-decision.md) |
 | Semantic reference checks | Partial repository smoke coverage | `npm run semantic-smoke`, [Validation](docs/validation.md) |
 | Governance and RFC process | Implemented in documentation | [Governance](docs/governance.md), [RFCs](rfcs/README.md) |

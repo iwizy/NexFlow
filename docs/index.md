@@ -134,6 +134,7 @@ uncataloged documentation pages, and missing top-level guide links.
 | [0.8 Interoperability Dispositions](0.8/interoperability-resolution.md) | Classifies all five retained differences, clarifies eligible-Project/locator meaning and states unsupported cross-interface contracts. |
 | [0.8 Version Decision](0.8/version-decision.md) | NF-121 selects manifest 0.1 / Draft with exact-snapshot compatibility, migration results and a future dialect gate. |
 | [0.8 Release Review](../release/0.8/review.md) | Exact source-milestone evidence, security and support limits, readiness notes and separate publication procedure. |
+| [0.8 Publication Result](../release/0.8/publication-result.md) | Published source revision, public ZIP/TAR.GZ digests, actual native checks and retained scope limits. |
 | [Interoperability Comparison](0.8/interoperability-comparison.md) | NF-120 source-bound reference/Python observations, retained diagnostic/layer differences, unsupported profiles and raw repeatability evidence. |
 | [Interoperability Corpus](0.8/interoperability-corpus.md) | Frozen case composition, representative teams, diagnostic normalization, migration and unsupported boundaries for 0.8 preparation. |
 | [0.8 Specification Version Review](0.8/specification-version-review.md) | Preliminary alternatives, measured compatibility and retained acceptance narrowing; final release decision belongs to NF-121. |

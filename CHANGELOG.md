@@ -6,6 +6,19 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-11-29
+
+Published Interoperability Review as a source milestone from
+`0998ee5739beb714a4d1409140d321d0791d7852`, after all 12 main CI workflows passed.
+Both public archives match all 1,202 Git blobs and were checked natively on
+Linux AMD64, macOS ARM64 and Windows AMD64. The
+[publication result](release/0.8/publication-result.md) records checksums,
+actual runs and any harness adaptations. The complete 447-case corpus retains
+141 shared cases, 136 exact matches, five differences and 306 outside common
+support. Manifest 0.1 / Draft and published tooling 0.5.0-alpha.1 are unchanged.
+Readiness stays ready-with-notes; no new runtime, installer or Python package
+is released, and full conformance is not claimed.
+
 ### Added
 
 - Prepared NF-121 source-milestone review for 0.8, with exact artifact/security
@@ -13,7 +26,8 @@ This project follows a specification-first process. Breaking changes must includ
   locator/eligible-Project remediation and unsupported envelope equivalence.
   Explicitly retained manifest 0.1 / Draft, exact-snapshot compatibility and
   migration limits; no implementation, oracle, package version or authority
-  change. Readiness is ready-with-notes; merge and publication remain separate.
+  change. The reviewed readiness remains ready-with-notes; the separate
+  publication is recorded above.
 - Recorded NF-120 reference/native Python interoperability on the unchanged
   447-case corpus. The 141 shared cases retain 136 exact matches and five
   diagnostic/layer differences; 306 stay outside common support. Added two-run
@@ -28,7 +42,8 @@ This project follows a specification-first process. Breaking changes must includ
   foundation-accepted/current-rejected credential-policy input; comparison
   uses the implemented 0.1 Draft snapshot, while NF-121 retains the release
   version/status decision. NF-119 itself supplied no implementation comparison;
-  the subsequent NF-120 record is separate. No 0.8 release is claimed.
+  the subsequent NF-120 record is separate. Publication followed separately
+  on 2026-11-29.
 
 ### Changed
 

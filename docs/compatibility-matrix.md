@@ -1,12 +1,16 @@
 # Compatibility Matrix
 
-Current source release: [**`v0.7.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.7.0).
+Current source release: [**`v0.8.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.8.0).
 
 This matrix records which NexFlow specification, schema, example, validator,
 CLI, runtime, and extension combinations are supported by the repository today.
 
 It is a statement of current evidence, not a promise that planned components
-already exist.
+already exist. The [0.8 source milestone](../release/0.8/publication-result.md)
+retains 141 shared reference/Python cases: 136 exact normalized matches and five
+diagnostic/layer differences; 306 cases remain outside common support. The
+manifest stays 0.1 / Draft with exact-snapshot compatibility. Public source
+checks do not extend the published 0.5.0-alpha.1 package or runtime support.
 
 The [Feature Status Registry](feature-status-registry.md) separately owns the
 cross-surface lifecycle inventory. Accepted, Draft, Experimental, Deprecated

@@ -21,25 +21,26 @@ adds a provider-neutral policy profile and offline validation evidence.
 Provider bindings, live issue operations, synchronization, and inbound events
 remain unimplemented; this does not advance a release or CLI readiness gate.
 
-## Current Checkpoint: `v0.7.0`
+## Current Checkpoint: `v0.8.0`
 
-Current source release: [**`v0.7.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.7.0).
-The source Integration and Extension Hardening milestone is published and
-[download-verified](https://github.com/iwizy/NexFlow/releases/download/v0.7.0/PUBLICATION.json). The published sequence is
+Current source release: [**`v0.8.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.8.0).
+The source Interoperability Review milestone is published and
+[download-verified](https://github.com/iwizy/NexFlow/releases/download/v0.8.0/PUBLICATION.json). The published sequence is
 0.1 foundation, 0.2 validation/conformance, 0.3 semantic consistency, 0.4 runtime
 decision readiness, 0.5.0-alpha.1 tooling, 0.6 offline fixture host and 0.7
-extension/integration metadata hardening.
+extension/integration metadata hardening, followed by 0.8 interoperability review.
 
 The [published CLI/library preview](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1) retains manifest
 `specVersion: "0.1"`, Node 26.13.1 and its existing commands. The host remains a
 single-operation synthetic offline source fixture. Live integrations, executable
 extension loading, a production runtime and broad conformance remain deferred.
-The [0.7 review](../release/0.7/review.md) remains ready-with-notes.
+The [0.8 review](../release/0.8/review.md) remains ready-with-notes.
 
-The next release line is **0.8 Interoperability Review**: a common corpus,
+The next release line is **0.9 Stabilization Candidate**; its work is not
+started by publication. The completed 0.8 source review provides a common corpus,
 independent implementation comparison and explicit limitations/migration results.
-Review the specification version and Draft status during that preparation;
-neither the release number nor elapsed time predetermines the manifest version.
+The specification version and Draft status were explicitly reviewed; neither
+the release number nor elapsed time predetermines the manifest version.
 The [NF-119 corpus](0.8/interoperability-corpus.md) is prepared with 447 cases
 and all eight existing teams. Its [version review](0.8/specification-version-review.md)
 retains a concrete schema-acceptance narrowing; comparison inputs use the
@@ -47,8 +48,9 @@ implemented 0.1 Draft snapshot. The [NF-120 comparison](0.8/interoperability-com
 records 136 exact matches and five retained differences in 141 shared cases;
 306 cases stay outside common support. The [NF-121 source review](../release/0.8/review.md)
 is ready-with-notes and explicitly selects [manifest 0.1 / Draft](0.8/version-decision.md).
-Task merge, promotion and publication remain separate actions; the original
-differences and unsupported profiles are retained.
+The [publication receipt](../release/0.8/publication-result.md) records actual
+public-archive checks; the original differences and unsupported profiles remain.
+Merge, promotion and publication remain separate actions for future work.
 The dated preparation snapshots below retain their original outcomes.
 
 The dated [0.2 validation/conformance checkpoint](0.2-validation-checkpoint.md)

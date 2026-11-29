@@ -306,7 +306,9 @@ selected inputs and unsupported profiles. The
 records compatibility evidence before the freeze; the final version/Draft
 decision remains part of the release review. The [NF-120 comparison](0.8/interoperability-comparison.md)
 records the actual reference/Python intersection, five diagnostic/layer
-differences and all unsupported profiles; it does not itself approve 0.8.
+differences and all unsupported profiles. The [NF-121 review](../release/0.8/review.md)
+records ready-with-notes for source distribution and the explicit
+[0.1 / Draft decision](0.8/version-decision.md). Publication remains separate.
 
 Release readiness:
 

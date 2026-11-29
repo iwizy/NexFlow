@@ -275,6 +275,29 @@ prototype implements an opt-in `0.4-draft` JSON envelope with an output schema,
 related safe sources, check states, deterministic ordering, and explicit
 truncation; no code is promoted to Stable by serialization.
 
+## Interoperability Locator And Eligibility Clarification
+
+The [0.8 review dispositions](0.8/interoperability-resolution.md) retain native
+diagnostic differences across declared interfaces; codes and envelopes are
+still Draft and independently versioned. Identical rejection does not establish
+an identical diagnostic ABI. No code is promoted to Stable by this review.
+
+For an outside-root hint, a diagnostic may locate the trusted declaration
+origin, or display the rejected target as `<redacted-source>`. Neither locator
+grants permission to read that target. Consumers must preserve this distinction
+and missing details instead of replacing both values with an invented match.
+
+`NF-DISCOVERY-NO-PROJECT` concerns an **eligible** Project, not proof that no
+Project file exists. An implementation may also report it after rejecting the
+selected Project for an unsupported version/kind. Preserve the primary cause
+and any cascade; when an unsupported-version/kind diagnostic is present, fix
+the selected dialect/kind or choose a supporting tool before adding another
+Project file. Do not infer a missing physical file or broaden discovery.
+
+Different output versions may omit different layer fields. An omitted check
+remains absent/unknown in that envelope, not an inferred `not-run` or a pass.
+Refer to the exact implementation contract for required output fields.
+
 ## Core Profile Codes
 
 | Code | Status | Default severity | Suggested message | Remediation |

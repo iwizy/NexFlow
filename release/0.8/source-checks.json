@@ -1,0 +1,137 @@
+{
+  "task": "NF-121",
+  "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+  "scope": "source checks under review-only documentation changes; immutable executable/input sources separately verified",
+  "checks": [
+    {
+      "command": "npm run documentation-navigation-smoke",
+      "exitCode": 0,
+      "outputSha256": "8421f5278ae385a95b4ce11f5735e4311171bc5780bf1c0cf6d0cd63da36f208"
+    },
+    {
+      "command": "node scripts/interoperability-corpus-smoke.mjs",
+      "exitCode": 0,
+      "outputSha256": "9bf4e8ae2a5c10015b12357998fe2b1b3046e7c1f88abf48290b1a12fa58edcf"
+    },
+    {
+      "command": "npm run validate",
+      "exitCode": 0,
+      "outputSha256": "5c1ecbf259cae5d96967178dbf381e9e3d0a03d819971fa0564cb71d51db1b47"
+    },
+    {
+      "command": "npm run negative-schema-fixtures",
+      "exitCode": 0,
+      "outputSha256": "f52746287bbc00faf031fc2f9b55f293a6aa73b29f32231fec4426f096ed6e45"
+    },
+    {
+      "command": "npm run typed-reference-schema-smoke",
+      "exitCode": 0,
+      "outputSha256": "64879385db41a027db26ac0b98f342b273beca186841f5df3e663f7eae461265"
+    },
+    {
+      "command": "npm run approval-gate-target-schema-smoke",
+      "exitCode": 0,
+      "outputSha256": "3e51df50ba8246e5bbb3c1e5dc7018329701901d4a2f3c3a454e9ed129136eb9"
+    },
+    {
+      "command": "npm run work-reference-namespace-smoke",
+      "exitCode": 0,
+      "outputSha256": "7948a51b9e823651bb446774401fe4d04d254fd97788df4956089e49701349f8"
+    },
+    {
+      "command": "npm run actor-schema-smoke",
+      "exitCode": 0,
+      "outputSha256": "37154c2dfbb37b71bd3db85157e8fd2213f6c794388043440b37072fded5e359"
+    },
+    {
+      "command": "npm run agent-identity-schema-smoke",
+      "exitCode": 0,
+      "outputSha256": "88c295880aeaa25794cb9ea5d8d34c510aa27dccea79bac83f44c6087ce9111b"
+    },
+    {
+      "command": "npm run agent-definition-authority-smoke",
+      "exitCode": 0,
+      "outputSha256": "aa84efa9d5b96cd1c9cd186ad84cb42ab79cae9a58eb208ea4e681119f680459"
+    },
+    {
+      "command": "npm run core-profile-smoke",
+      "exitCode": 0,
+      "outputSha256": "7fc06366a3124e339be21ec5d8560ee7be28debe5e6ec40cccdc6aecd747002c"
+    },
+    {
+      "command": "npm run manifest-discovery-smoke",
+      "exitCode": 0,
+      "outputSha256": "6f7345a9d659c2e2ed0ecbc43a7ea70e827195987bf6b1fb180fb1342262561a"
+    },
+    {
+      "command": "npm run cli-prototype-smoke",
+      "exitCode": 0,
+      "outputSha256": "d9a0920811f423d52884bb7d89e8b54803ded7588403117871ca702560b75f18"
+    },
+    {
+      "command": "npm run cli-validation-smoke",
+      "exitCode": 0,
+      "outputSha256": "a1b518f90a6409612aaedfeb2bd6f789fc05cb47fa4895c1c7daa32a79b6b2ba"
+    },
+    {
+      "command": "npm run cli-diagnostics-smoke",
+      "exitCode": 0,
+      "outputSha256": "109e2465a6aa66e0f26de4c7fbd6dea2717c283f32352961e702a55cc17dd981"
+    },
+    {
+      "command": "npm run cli-inspection-smoke",
+      "exitCode": 0,
+      "outputSha256": "fbeb81b63362feda76e336e3568c42044d7ac4e21e9fea877c8ccdbeecad8f9e"
+    },
+    {
+      "command": "npm run cli-graph-smoke",
+      "exitCode": 0,
+      "outputSha256": "88a05f9169634fae9dfab4f11c6b2ba1412e9e1245134fe468c71f0c52db0022"
+    },
+    {
+      "command": "npm run cli-init-smoke",
+      "exitCode": 0,
+      "outputSha256": "108907db3c1498cb067c7707d3b1bbfca156a54d714285a3ef482dd73dde1986"
+    },
+    {
+      "command": "npm run cli-no-runtime-guardrails-smoke",
+      "exitCode": 0,
+      "outputSha256": "918ee72d4d1e33a522911ac9e7e6c9cc843f1714580bd51685d79078a57c6220"
+    },
+    {
+      "command": "npm run cli-fixture-smoke",
+      "exitCode": 0,
+      "outputSha256": "38e79c9ab5cd3d62d1715d029e35b98cb443ba20b39e326036737495ef5d0569"
+    },
+    {
+      "command": "npm run runtime-evaluation-smoke",
+      "exitCode": 0,
+      "outputSha256": "828103b7585e06fbac2510a5b0772207ca6ab47381c7e2b635cfd2578a92e3c7"
+    },
+    {
+      "command": "npm run issue-tracker-extension-smoke",
+      "exitCode": 0,
+      "outputSha256": "3f294a09a27f489a0c4c1c1a99e4c521e99601953afe260824b45e73c20fa4a2"
+    },
+    {
+      "command": "npm run human-override-schema-smoke",
+      "exitCode": 0,
+      "outputSha256": "bf12a50dcc4ae1c1983e82ebeccb4377728df5887afc45c346c36e5d1d45a86f"
+    },
+    {
+      "command": "npm run provider-feature-schema-smoke",
+      "exitCode": 0,
+      "outputSha256": "aee7b391a541be2baa19a9b1b35c41b94d30033c4e3ad6a1ca15629f0c85214c"
+    },
+    {
+      "command": "npm run conformance-claim-smoke",
+      "exitCode": 0,
+      "outputSha256": "336ec1eec4ff1d147ab01df6484552c3dcdef86c8dd2cb7d70048b80165efeb6"
+    },
+    {
+      "command": "npm run semantic-smoke",
+      "exitCode": 0,
+      "outputSha256": "f9c38f19d36706de394fe49d63d81fe25569846c4323c7d7cd550b2c7719d7c7"
+    }
+  ]
+}

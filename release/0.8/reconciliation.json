@@ -1,0 +1,91 @@
+{
+  "task": "NF-121",
+  "originalComparisonRevision": "68ba8845846002cb20d2086ca6a0a0102844b219",
+  "corpusSha256": "d080a4cf0cfc82a16d74b9b43f5d24b3f7949970b106b763f7922447f8af5439",
+  "commonCases": 141,
+  "exactMatches": 136,
+  "retainedDifferences": 5,
+  "outsideCommonScope": 306,
+  "fullDiagnosticParity": false,
+  "oracleChanged": false,
+  "runtimeExperiments": "not-run",
+  "publicationAuthorized": false,
+  "cases": [
+    {
+      "caseId": "library/schema-negative-unknown-kind",
+      "classification": "explicit-unsupported",
+      "status": "resolved-with-notes",
+      "basis": "Public discovery boundary versus schema-experiment diagnostic ABI; both reject unknown input.",
+      "owningCorrection": "Cross-interface diagnostic identity is unsupported; preserve the historical reference oracle mismatch.",
+      "owningDocument": "docs/0.8/interoperability-resolution.md",
+      "implementationDefectEstablished": false,
+      "implementationChanged": false,
+      "rawComparison": "different",
+      "retainedDifferences": [
+        "diagnostics"
+      ],
+      "rawFindingRetained": true
+    },
+    {
+      "caseId": "library/discovery-reject-source-outside-root",
+      "classification": "specification-ambiguity",
+      "status": "resolved-with-notes",
+      "basis": "Trusted declaration origin versus redacted rejected target locator.",
+      "owningCorrection": "Clarify locator roles in the diagnostic catalog; both deny access and no target locator gains authority.",
+      "owningDocument": "docs/diagnostic-code-catalog.md",
+      "implementationDefectEstablished": false,
+      "implementationChanged": false,
+      "rawComparison": "different",
+      "retainedDifferences": [
+        "diagnostics"
+      ],
+      "rawFindingRetained": true
+    },
+    {
+      "caseId": "public-cli/validate-minimal",
+      "classification": "explicit-unsupported",
+      "status": "resolved-with-notes",
+      "basis": "Reference 0.5-preview.1 versus native Python 0.4-draft output envelopes.",
+      "owningCorrection": "Do not invent missing projection/runtime fields or advertise Python reference-ABI support.",
+      "owningDocument": "docs/0.8/interoperability-resolution.md",
+      "implementationDefectEstablished": false,
+      "implementationChanged": false,
+      "rawComparison": "different",
+      "retainedDifferences": [
+        "performed-layers"
+      ],
+      "rawFindingRetained": true
+    },
+    {
+      "caseId": "public-cli/inspect-minimal",
+      "classification": "explicit-unsupported",
+      "status": "resolved-with-notes",
+      "basis": "Declared inspection payload agrees; envelope check-field support differs.",
+      "owningCorrection": "Retain missing fields and independent output versions; no full CLI conformance claim.",
+      "owningDocument": "docs/0.8/interoperability-resolution.md",
+      "implementationDefectEstablished": false,
+      "implementationChanged": false,
+      "rawComparison": "different",
+      "retainedDifferences": [
+        "performed-layers"
+      ],
+      "rawFindingRetained": true
+    },
+    {
+      "caseId": "public-cli/unsupported-dialect",
+      "classification": "specification-ambiguity",
+      "status": "resolved-with-notes",
+      "basis": "NO-PROJECT means no eligible Project after unsupported-version rejection; additional envelope mismatch.",
+      "owningCorrection": "Clarify primary-cause remediation and optional eligibility cascade; retain extra diagnostic and exit 3.",
+      "owningDocument": "docs/diagnostic-code-catalog.md",
+      "implementationDefectEstablished": false,
+      "implementationChanged": false,
+      "rawComparison": "different",
+      "retainedDifferences": [
+        "diagnostics",
+        "performed-layers"
+      ],
+      "rawFindingRetained": true
+    }
+  ]
+}

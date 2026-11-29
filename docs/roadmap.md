@@ -45,8 +45,10 @@ and all eight existing teams. Its [version review](0.8/specification-version-rev
 retains a concrete schema-acceptance narrowing; comparison inputs use the
 implemented 0.1 Draft snapshot. The [NF-120 comparison](0.8/interoperability-comparison.md)
 records 136 exact matches and five retained differences in 141 shared cases;
-306 cases stay outside common support. The final version/status and release
-decision remain NF-121 work.
+306 cases stay outside common support. The [NF-121 source review](../release/0.8/review.md)
+is ready-with-notes and explicitly selects [manifest 0.1 / Draft](0.8/version-decision.md).
+Task merge, promotion and publication remain separate actions; the original
+differences and unsupported profiles are retained.
 The dated preparation snapshots below retain their original outcomes.
 
 The dated [0.2 validation/conformance checkpoint](0.2-validation-checkpoint.md)

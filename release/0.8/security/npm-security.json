@@ -1,0 +1,368 @@
+{
+  "task": "NF-108",
+  "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+  "recordedAt": "2026-11-29T14:19:12.277Z",
+  "artifacts": [
+    {
+      "name": "@nexflow/validation",
+      "version": "0.5.0-alpha.1",
+      "file": "nexflow-validation-0.5.0-alpha.1.tgz",
+      "sha256": "12318869b8401a06123bd16395ffb06e14a705082b0599259c8957a5328baad6",
+      "bytes": 356739,
+      "schemaIndex": "nexflow-validation-0.5.0-alpha.1.schemas.json",
+      "schemaIndexSha256": "a2b776012a487e0d600164d3c537d3df743c0310962047ed4e40b572bce4ab27",
+      "files": 577,
+      "inventorySha256": "9ffec605c1413f316205f96e287571f4f49db8e52296cad03b5432c4dbd4bea2"
+    },
+    {
+      "name": "@nexflow/cli",
+      "version": "0.5.0-alpha.1",
+      "file": "nexflow-cli-0.5.0-alpha.1.tgz",
+      "sha256": "e60fa2cf4f9e07dcaceefb1a5501713c561b2b55bdad7f2d458d57eb38403ecd",
+      "bytes": 400676,
+      "schemaIndex": "nexflow-cli-0.5.0-alpha.1.schemas.json",
+      "schemaIndexSha256": "2b274a17124498f05a38dd0620728c28ee2e4ac4b397a03ffa2e238a31a6e04e",
+      "files": 619,
+      "inventorySha256": "941ab98ee85824ea6b0a2cace23613c69f258eaa55880cf8e9cf9264eeab3634"
+    }
+  ],
+  "locks": [
+    {
+      "path": "package-lock.json",
+      "sha256": "52a0d98e38a0ffccb6e84397965918a8303b1b527e231105faab3dded7038bbd"
+    },
+    {
+      "path": "packages/validation/package-lock.json",
+      "sha256": "e359af03ea9c262d18459caecc713471ca3191cf4a20eb5a4d9f11338a754dd6"
+    }
+  ],
+  "scanner": {
+    "name": "OSV exact-version API",
+    "collectorVersion": 1,
+    "responseHashMethod": "SHA-256 of recursively key-sorted JSON; array order preserved",
+    "collectorSha256": "e605e79ff6b03e9f83a13a4bdf8b37c2dd20a0acae83688cf22d2b376d1c58e8",
+    "policySha256": "242fbc0657c16c8503c6d5279c0cec41d2c3498e57a8b0ee2055ed88033faaf2",
+    "limitations": "Dated advisory matches, not proof of absence; non-npm native/OS components require separate target qualification"
+  },
+  "graphs": [
+    {
+      "name": "delivered-library",
+      "components": 8,
+      "matchedAdvisoryInstances": 0
+    },
+    {
+      "name": "delivered-cli",
+      "components": 9,
+      "matchedAdvisoryInstances": 0
+    },
+    {
+      "name": "maintenance",
+      "components": 8,
+      "matchedAdvisoryInstances": 4
+    },
+    {
+      "name": "validation-build",
+      "components": 11,
+      "matchedAdvisoryInstances": 0
+    },
+    {
+      "name": "npm-tool",
+      "components": 144,
+      "matchedAdvisoryInstances": 19
+    }
+  ],
+  "dispositions": [
+    {
+      "graph": "maintenance",
+      "component": "maintenance:node_modules/fast-uri",
+      "name": "fast-uri",
+      "version": "3.1.8",
+      "id": "GHSA-333x-w4r6-6crp",
+      "severity": "LOW",
+      "disposition": "bounded-not-applicable",
+      "basis": "Root maintenance validation compiles fixed local repository schemas with no loadSchema hook. URI resolution does not make hostname, protocol, navigation, authentication or filesystem authorization decisions. The shipped graph is separately repaired to 3.1.9.",
+      "limits": "Not a general URI-safety waiver. Do not use the root maintenance resolver as a URI access-control boundary, for authored schemas or remote schema loading. See scripts/lib/schema-validation.mjs and reference-package-security.md."
+    },
+    {
+      "graph": "maintenance",
+      "component": "maintenance:node_modules/fast-uri",
+      "name": "fast-uri",
+      "version": "3.1.8",
+      "id": "GHSA-w74x-v6f9-j3xg",
+      "severity": "MODERATE",
+      "disposition": "bounded-not-applicable",
+      "basis": "Root maintenance validation compiles fixed local repository schemas with no loadSchema hook. URI resolution does not make hostname, protocol, navigation, authentication or filesystem authorization decisions. The shipped graph is separately repaired to 3.1.9.",
+      "limits": "Not a general URI-safety waiver. Do not use the root maintenance resolver as a URI access-control boundary, for authored schemas or remote schema loading. See scripts/lib/schema-validation.mjs and reference-package-security.md."
+    },
+    {
+      "graph": "maintenance",
+      "component": "maintenance:node_modules/fast-uri",
+      "name": "fast-uri",
+      "version": "3.1.8",
+      "id": "GHSA-wjr9-j795-jxcr",
+      "severity": "MODERATE",
+      "disposition": "bounded-not-applicable",
+      "basis": "Root maintenance validation compiles fixed local repository schemas with no loadSchema hook. URI resolution does not make hostname, protocol, navigation, authentication or filesystem authorization decisions. The shipped graph is separately repaired to 3.1.9.",
+      "limits": "Not a general URI-safety waiver. Do not use the root maintenance resolver as a URI access-control boundary, for authored schemas or remote schema loading. See scripts/lib/schema-validation.mjs and reference-package-security.md."
+    },
+    {
+      "graph": "maintenance",
+      "component": "maintenance:node_modules/fast-uri",
+      "name": "fast-uri",
+      "version": "3.1.8",
+      "id": "GHSA-xhq7-xmqj-769h",
+      "severity": "LOW",
+      "disposition": "bounded-not-applicable",
+      "basis": "Root maintenance validation compiles fixed local repository schemas with no loadSchema hook. URI resolution does not make hostname, protocol, navigation, authentication or filesystem authorization decisions. The shipped graph is separately repaired to 3.1.9.",
+      "limits": "Not a general URI-safety waiver. Do not use the root maintenance resolver as a URI access-control boundary, for authored schemas or remote schema loading. See scripts/lib/schema-validation.mjs and reference-package-security.md."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/brace-expansion",
+      "name": "brace-expansion",
+      "version": "5.0.9",
+      "id": "GHSA-6j4f-fj2g-mc7p",
+      "severity": "HIGH",
+      "disposition": "bounded-tooling-risk",
+      "basis": "npm glob/minimatch consumes reviewed package file lists during pack/ci/install, not authored manifest hints. It is absent from delivered packages; local candidate packing and installation run offline with lifecycle scripts and update lookups disabled.",
+      "limits": "Affected code is retained, not repaired. Arbitrary npm/glob inputs, unreviewed package metadata or new commands require reassessment. Do not treat a manifest as npm package configuration."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/brace-expansion",
+      "name": "brace-expansion",
+      "version": "5.0.9",
+      "id": "GHSA-q2hr-2g5m-vwhr",
+      "severity": "MODERATE",
+      "disposition": "bounded-tooling-risk",
+      "basis": "npm glob/minimatch consumes reviewed package file lists during pack/ci/install, not authored manifest hints. It is absent from delivered packages; local candidate packing and installation run offline with lifecycle scripts and update lookups disabled.",
+      "limits": "Affected code is retained, not repaired. Arbitrary npm/glob inputs, unreviewed package metadata or new commands require reassessment. Do not treat a manifest as npm package configuration."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/brace-expansion",
+      "name": "brace-expansion",
+      "version": "5.0.9",
+      "id": "GHSA-qhr7-859c-m2p7",
+      "severity": "HIGH",
+      "disposition": "bounded-tooling-risk",
+      "basis": "npm glob/minimatch consumes reviewed package file lists during pack/ci/install, not authored manifest hints. It is absent from delivered packages; local candidate packing and installation run offline with lifecycle scripts and update lookups disabled.",
+      "limits": "Affected code is retained, not repaired. Arbitrary npm/glob inputs, unreviewed package metadata or new commands require reassessment. Do not treat a manifest as npm package configuration."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/glob",
+      "name": "glob",
+      "version": "13.0.6",
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "severity": "MODERATE",
+      "disposition": "bounded-tooling-risk",
+      "basis": "Reviewed build/pack/install does not use glob cancellation as a security/resource boundary; workloads are fixed repository package lists. The affected tool is not shipped.",
+      "limits": "AbortSignal behavior remains affected. No general guarantee for arbitrary recursive patterns, cancellation or untrusted npm input."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/ip-address",
+      "name": "ip-address",
+      "version": "10.5.0",
+      "id": "GHSA-2vr4-cq9g-pvrc",
+      "severity": "MODERATE",
+      "disposition": "bounded-not-applicable",
+      "basis": "npm's copy is consumed by socks. Qualified provisioning uses the official HTTPS registry without SOCKS/proxy configuration; local packing/install is offline. No address classifier is a NexFlow allowlist or authority boundary.",
+      "limits": "Proxy routes, attacker-selected proxy/destination configuration or IP-based authorization are not qualified. Native external runtime/OS networking remains separate."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/ip-address",
+      "name": "ip-address",
+      "version": "10.5.0",
+      "id": "GHSA-h3mg-xc3c-68pw",
+      "severity": "MODERATE",
+      "disposition": "bounded-not-applicable",
+      "basis": "npm's copy is consumed by socks. Qualified provisioning uses the official HTTPS registry without SOCKS/proxy configuration; local packing/install is offline. No address classifier is a NexFlow allowlist or authority boundary.",
+      "limits": "Proxy routes, attacker-selected proxy/destination configuration or IP-based authorization are not qualified. Native external runtime/OS networking remains separate."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/ip-address",
+      "name": "ip-address",
+      "version": "10.5.0",
+      "id": "GHSA-j6r3-76f7-8jcv",
+      "severity": "MODERATE",
+      "disposition": "bounded-not-applicable",
+      "basis": "npm's copy is consumed by socks. Qualified provisioning uses the official HTTPS registry without SOCKS/proxy configuration; local packing/install is offline. No address classifier is a NexFlow allowlist or authority boundary.",
+      "limits": "Proxy routes, attacker-selected proxy/destination configuration or IP-based authorization are not qualified. Native external runtime/OS networking remains separate."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/ip-address",
+      "name": "ip-address",
+      "version": "10.5.0",
+      "id": "GHSA-rpw4-54j3-4h4q",
+      "severity": "MODERATE",
+      "disposition": "bounded-not-applicable",
+      "basis": "npm's copy is consumed by socks. Qualified provisioning uses the official HTTPS registry without SOCKS/proxy configuration; local packing/install is offline. No address classifier is a NexFlow allowlist or authority boundary.",
+      "limits": "Proxy routes, attacker-selected proxy/destination configuration or IP-based authorization are not qualified. Native external runtime/OS networking remains separate."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/ip-address",
+      "name": "ip-address",
+      "version": "10.5.0",
+      "id": "GHSA-rxp7-6hxx-x8q5",
+      "severity": "MODERATE",
+      "disposition": "bounded-not-applicable",
+      "basis": "npm's copy is consumed by socks. Qualified provisioning uses the official HTTPS registry without SOCKS/proxy configuration; local packing/install is offline. No address classifier is a NexFlow allowlist or authority boundary.",
+      "limits": "Proxy routes, attacker-selected proxy/destination configuration or IP-based authorization are not qualified. Native external runtime/OS networking remains separate."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/minimatch",
+      "name": "minimatch",
+      "version": "10.2.5",
+      "id": "GHSA-g3hv-75wg-m249",
+      "severity": "MODERATE",
+      "disposition": "bounded-tooling-risk",
+      "basis": "Only reviewed fixed package lists cross the npm glob boundary; no manifest-controlled patterns. Absent from delivered packages.",
+      "limits": "Affected parser remains. Untrusted npm configuration, package lists, commands or workspace patterns are outside this disposition."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/postcss-selector-parser",
+      "name": "postcss-selector-parser",
+      "version": "7.1.4",
+      "id": "GHSA-rj75-hqrm-r3gf",
+      "severity": "MODERATE",
+      "disposition": "bounded-not-applicable",
+      "basis": "npm's @npmcli/query consumes selectors. The qualified commands are ci, pack and exact local install, not npm query or manifest-controlled selectors. Not shipped in the candidate.",
+      "limits": "npm query/selector input is outside scope. Source-based reachability review is not a proof for every possible npm command."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/undici",
+      "name": "undici",
+      "version": "6.28.0",
+      "id": "GHSA-2m5v-pch6-74hx",
+      "severity": "HIGH",
+      "disposition": "bounded-not-applicable",
+      "basis": "The npm dependency's direct consumer is node-gyp/lib/download.js. Required --ignore-scripts disables dependency lifecycle/native downloads; fixed HTTPS npm provisioning does not use WebSocket/EventSource/custom TLS callbacks. Local packing/install is offline. Node's embedded undici is a distinct 8.12.2 component scanned separately.",
+      "limits": "Affected npm code remains. Enabling node-gyp/lifecycle scripts, arbitrary downloads, custom TLS/proxy policy or WebSocket/EventSource requires a new review. No generic npm or network-stack safety claim."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/undici",
+      "name": "undici",
+      "version": "6.28.0",
+      "id": "GHSA-3wwx-pv8p-q78v",
+      "severity": "MODERATE",
+      "disposition": "bounded-not-applicable",
+      "basis": "The npm dependency's direct consumer is node-gyp/lib/download.js. Required --ignore-scripts disables dependency lifecycle/native downloads; fixed HTTPS npm provisioning does not use WebSocket/EventSource/custom TLS callbacks. Local packing/install is offline. Node's embedded undici is a distinct 8.12.2 component scanned separately.",
+      "limits": "Affected npm code remains. Enabling node-gyp/lifecycle scripts, arbitrary downloads, custom TLS/proxy policy or WebSocket/EventSource requires a new review. No generic npm or network-stack safety claim."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/undici",
+      "name": "undici",
+      "version": "6.28.0",
+      "id": "GHSA-4qv8-2p9j-2685",
+      "severity": "MODERATE",
+      "disposition": "bounded-not-applicable",
+      "basis": "The npm dependency's direct consumer is node-gyp/lib/download.js. Required --ignore-scripts disables dependency lifecycle/native downloads; fixed HTTPS npm provisioning does not use WebSocket/EventSource/custom TLS callbacks. Local packing/install is offline. Node's embedded undici is a distinct 8.12.2 component scanned separately.",
+      "limits": "Affected npm code remains. Enabling node-gyp/lifecycle scripts, arbitrary downloads, custom TLS/proxy policy or WebSocket/EventSource requires a new review. No generic npm or network-stack safety claim."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/undici",
+      "name": "undici",
+      "version": "6.28.0",
+      "id": "GHSA-9fm3-97px-rjf6",
+      "severity": "MODERATE",
+      "disposition": "bounded-not-applicable",
+      "basis": "The npm dependency's direct consumer is node-gyp/lib/download.js. Required --ignore-scripts disables dependency lifecycle/native downloads; fixed HTTPS npm provisioning does not use WebSocket/EventSource/custom TLS callbacks. Local packing/install is offline. Node's embedded undici is a distinct 8.12.2 component scanned separately.",
+      "limits": "Affected npm code remains. Enabling node-gyp/lifecycle scripts, arbitrary downloads, custom TLS/proxy policy or WebSocket/EventSource requires a new review. No generic npm or network-stack safety claim."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/undici",
+      "name": "undici",
+      "version": "6.28.0",
+      "id": "GHSA-qrxm-fqhp-jwvm",
+      "severity": "HIGH",
+      "disposition": "bounded-not-applicable",
+      "basis": "The npm dependency's direct consumer is node-gyp/lib/download.js. Required --ignore-scripts disables dependency lifecycle/native downloads; fixed HTTPS npm provisioning does not use WebSocket/EventSource/custom TLS callbacks. Local packing/install is offline. Node's embedded undici is a distinct 8.12.2 component scanned separately.",
+      "limits": "Affected npm code remains. Enabling node-gyp/lifecycle scripts, arbitrary downloads, custom TLS/proxy policy or WebSocket/EventSource requires a new review. No generic npm or network-stack safety claim."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/undici",
+      "name": "undici",
+      "version": "6.28.0",
+      "id": "GHSA-r53p-7pc4-xj5r",
+      "severity": "LOW",
+      "disposition": "bounded-not-applicable",
+      "basis": "The npm dependency's direct consumer is node-gyp/lib/download.js. Required --ignore-scripts disables dependency lifecycle/native downloads; fixed HTTPS npm provisioning does not use WebSocket/EventSource/custom TLS callbacks. Local packing/install is offline. Node's embedded undici is a distinct 8.12.2 component scanned separately.",
+      "limits": "Affected npm code remains. Enabling node-gyp/lifecycle scripts, arbitrary downloads, custom TLS/proxy policy or WebSocket/EventSource requires a new review. No generic npm or network-stack safety claim."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/undici",
+      "name": "undici",
+      "version": "6.28.0",
+      "id": "GHSA-rfgv-xxqx-mfg5",
+      "severity": "HIGH",
+      "disposition": "bounded-not-applicable",
+      "basis": "The npm dependency's direct consumer is node-gyp/lib/download.js. Required --ignore-scripts disables dependency lifecycle/native downloads; fixed HTTPS npm provisioning does not use WebSocket/EventSource/custom TLS callbacks. Local packing/install is offline. Node's embedded undici is a distinct 8.12.2 component scanned separately.",
+      "limits": "Affected npm code remains. Enabling node-gyp/lifecycle scripts, arbitrary downloads, custom TLS/proxy policy or WebSocket/EventSource requires a new review. No generic npm or network-stack safety claim."
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/undici",
+      "name": "undici",
+      "version": "6.28.0",
+      "id": "GHSA-xjj6-f33q-929c",
+      "severity": "HIGH",
+      "disposition": "bounded-not-applicable",
+      "basis": "The npm dependency's direct consumer is node-gyp/lib/download.js. Required --ignore-scripts disables dependency lifecycle/native downloads; fixed HTTPS npm provisioning does not use WebSocket/EventSource/custom TLS callbacks. Local packing/install is offline. Node's embedded undici is a distinct 8.12.2 component scanned separately.",
+      "limits": "Affected npm code remains. Enabling node-gyp/lifecycle scripts, arbitrary downloads, custom TLS/proxy policy or WebSocket/EventSource requires a new review. No generic npm or network-stack safety claim."
+    }
+  ],
+  "unresolved": [],
+  "missingToolLicenseTexts": [
+    {
+      "id": "npm-tool:node_modules/@npmcli/agent",
+      "name": "@npmcli/agent",
+      "version": "4.0.2",
+      "license": "ISC",
+      "disposition": "metadata retained; external build tool is not redistributed; no claim that upstream supplied this text"
+    },
+    {
+      "id": "npm-tool:node_modules/@sigstore/verify",
+      "name": "@sigstore/verify",
+      "version": "3.1.1",
+      "license": "Apache-2.0",
+      "disposition": "metadata retained; external build tool is not redistributed; no claim that upstream supplied this text"
+    },
+    {
+      "id": "npm-tool:node_modules/spdx-exceptions",
+      "name": "spdx-exceptions",
+      "version": "2.5.0",
+      "license": "CC-BY-3.0",
+      "disposition": "metadata retained; external build tool is not redistributed; no claim that upstream supplied this text"
+    },
+    {
+      "id": "npm-tool:node_modules/spdx-license-ids",
+      "name": "spdx-license-ids",
+      "version": "3.0.23",
+      "license": "CC0-1.0",
+      "disposition": "metadata retained; external build tool is not redistributed; no claim that upstream supplied this text"
+    }
+  ],
+  "outcome": "qualified-with-bounded-tooling-risks",
+  "notTested": [
+    "independent audit",
+    "publisher signatures",
+    "OS sandbox and native target lifecycle",
+    "all upstream source code",
+    "non-npm native/CPE advisory coverage"
+  ]
+}

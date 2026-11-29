@@ -1,6 +1,6 @@
 # NexFlow Release Evidence
 
-Current source release: [**`v0.7.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.7.0).
+Current source release: [**`v0.8.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.8.0).
 
 This directory contains standalone artifacts for recording release decisions.
 They are repository maintenance records, not NexFlow project manifests, release
@@ -9,6 +9,17 @@ announcements, conformance certificates, or runtime guarantees.
 Completed commit-bound records may be published as GitHub release assets. This
 avoids embedding a self-referential commit hash in the commit being evaluated
 while keeping the record, check output, and review attached to the exact tag.
+
+## 0.8 Interoperability Review
+
+NF-121's [technical review](0.8/review.md), [readiness record](0.8/record.json)
+and [evidence index](0.8/evidence.json) preserve the source-bound decision and
+five retained differences. [v0.8.0](https://github.com/iwizy/NexFlow/releases/tag/v0.8.0)
+is published. Its [publication result](0.8/publication-result.md),
+[PUBLICATION.json](https://github.com/iwizy/NexFlow/releases/download/v0.8.0/PUBLICATION.json)
+and [SHA256SUMS](https://github.com/iwizy/NexFlow/releases/download/v0.8.0/SHA256SUMS)
+record actual archive/native verification. The reviewed pre-publication files
+remain historical; manifest 0.1 / Draft and ready-with-notes remain in force.
 
 ## 0.7 Extension Hardening Review
 

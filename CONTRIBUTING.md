@@ -124,7 +124,7 @@ Changes to interoperability adapters or reports also require
 reference/native Python comparison using the unchanged corpus and locks. See
 the [comparison procedure](docs/0.8/interoperability-comparison.md). Retain all
 unsupported cases and differences; a verified report is not a conformance pass.
-For the proposed 0.8 source release, also run
+For the 0.8 source review and its subsequent maintenance, also run
 `node scripts/release-0-8-readiness-smoke.mjs` and follow the
 [release review](release/0.8/review.md) and its publication boundary.
 

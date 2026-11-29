@@ -1,0 +1,124 @@
+{
+  "recordVersion": "0.1",
+  "kind": "NexFlowCandidateReadiness",
+  "candidate": {
+    "label": "0.8 Interoperability Review (repository source milestone)",
+    "specVersion": "0.1",
+    "proposedTag": "v0.8.0",
+    "commit": "6d8e96074e056efce3c96499c928076ac1050ec5",
+    "evaluatedAt": "2026-11-29T14:54:22.955916+00:00",
+    "changelog": "release-notes.md"
+  },
+  "decision": {
+    "outcome": "ready-with-notes",
+    "decidedBy": "NF-121 technical assessment for the single maintainer",
+    "rationale": "The source interoperability review covers all four release-plan criteria with explicit interface dispositions, unchanged failures, actual independent backends and dated artifact/security evidence. Full diagnostic/runtime conformance is not claimed; publication and exact-cut verification remain separate."
+  },
+  "checks": {
+    "documentation": {
+      "status": "passed",
+      "summary": "Owning current guides, exact review and diagnostic clarifications are synchronized; frozen reports and inputs are retained.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "NF-121 source review and scope-bound evidence",
+          "location": "evidence.json",
+          "revision": "6d8e96074e056efce3c96499c928076ac1050ec5"
+        }
+      ]
+    },
+    "schemas": {
+      "status": "passed",
+      "summary": "18 fixed schemas and all 17 kinds retain their bytes; 109 maintained manifests and frozen migration cases retain structural outcomes.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "NF-121 source review and scope-bound evidence",
+          "location": "evidence.json",
+          "revision": "6d8e96074e056efce3c96499c928076ac1050ec5"
+        }
+      ]
+    },
+    "examples": {
+      "status": "passed",
+      "summary": "Eight representative teams and all 447 case IDs remain; no duplicate example or oracle change.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "NF-121 source review and scope-bound evidence",
+          "location": "evidence.json",
+          "revision": "6d8e96074e056efce3c96499c928076ac1050ec5"
+        }
+      ]
+    },
+    "validation": {
+      "status": "passed",
+      "summary": "141 shared decisions agree; 136 exact matches, five dispositions and 306 outside-common-scope records retain their original outcomes.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "NF-121 source review and scope-bound evidence",
+          "location": "evidence.json",
+          "revision": "6d8e96074e056efce3c96499c928076ac1050ec5"
+        }
+      ]
+    },
+    "rfc-governance": {
+      "status": "passed",
+      "summary": "Existing single-maintainer technical review, with no fabricated human sign-off, architecture acceptance or publication authority.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "NF-121 source review and scope-bound evidence",
+          "location": "evidence.json",
+          "revision": "6d8e96074e056efce3c96499c928076ac1050ec5"
+        }
+      ]
+    },
+    "compatibility-migrations": {
+      "status": "passed",
+      "summary": "Explicitly selected 0.1 Draft; exact snapshot and five migration-group rules preserve narrowing, ambiguity and rollback limits.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "NF-121 source review and scope-bound evidence",
+          "location": "evidence.json",
+          "revision": "6d8e96074e056efce3c96499c928076ac1050ec5"
+        }
+      ]
+    },
+    "security-limitations": {
+      "status": "passed",
+      "summary": "Selected-source package/security evidence plus current nine-package PyPI queries; dated bounded npm risks and native/interpreter scan gaps stay explicit.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "NF-121 source review and scope-bound evidence",
+          "location": "evidence.json",
+          "revision": "6d8e96074e056efce3c96499c928076ac1050ec5"
+        }
+      ]
+    },
+    "release-evidence": {
+      "status": "passed",
+      "summary": "Verified exact-source CI artifact ZIPs and auxiliary package checksums; offered distribution is source; public source download checks remain pending authorization/publication.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "NF-121 source review and scope-bound evidence",
+          "location": "evidence.json",
+          "revision": "6d8e96074e056efce3c96499c928076ac1050ec5"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "141 cases are shared; 306 remain outside common support. The five raw diagnostic/layer differences are retained, not converted to passes.",
+    "Manifest 0.1 remains Draft; exact schema/validator snapshot pins are required and universal backward compatibility is disproven by the retained opaque credential case.",
+    "No full semantics, runtime/live integration, executable extension, independent human audit, stable conformance or production security claim.",
+    "Dated npm scan retains four maintenance and 19 npm-tool matches under existing bounded dispositions; Python native/CPE/interpreter advisory coverage is not established.",
+    "No new package, installer, signing or native lifecycle is offered; published 0.5 archives keep their own identities.",
+    "Task merge, develop/main promotion, tag/publication and real public source verification remain separate pending actions."
+  ],
+  "blockers": []
+}

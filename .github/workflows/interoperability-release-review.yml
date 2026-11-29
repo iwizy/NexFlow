@@ -1,0 +1,96 @@
+name: Interoperability Release Review
+on:
+  pull_request:
+    paths:
+      - 'release/0.8/**'
+      - 'docs/0.8/interoperability-resolution.md'
+      - 'docs/0.8/version-decision.md'
+      - 'scripts/release-0-8-readiness-smoke.mjs'
+      - '.github/workflows/interoperability-release-review.yml'
+  push:
+    branches: [main, develop]
+    paths:
+      - 'release/0.8/**'
+      - 'docs/0.8/interoperability-resolution.md'
+      - 'docs/0.8/version-decision.md'
+      - 'scripts/release-0-8-readiness-smoke.mjs'
+      - '.github/workflows/interoperability-release-review.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    name: Source-bound 0.8 review and retained differences
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.13.1'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12.15'
+      - name: Provision unchanged locked tools
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix packages/validation --ignore-scripts --no-audit --no-fund
+          npm run build --prefix packages/validation
+          npm run build --prefix packages/cli
+          python -I scripts/evaluation-python-provision.py --venv "$RUNNER_TEMP/nf121-python" --wheelhouse "$RUNNER_TEMP/nf121-wheels" --provisioner "$RUNNER_TEMP/nf121-provisioner"
+      - name: Verify frozen inputs and rerun both subjects
+        run: |
+          node scripts/interoperability-corpus-smoke.mjs
+          node scripts/interoperability-comparison-smoke.mjs
+          node scripts/interoperability-compare.mjs "$RUNNER_TEMP/nf121-python/bin/python" "$RUNNER_TEMP/nf121-comparison"
+          node scripts/interoperability-comparison-smoke.mjs "$RUNNER_TEMP/nf121-comparison"
+          node scripts/release-0-8-readiness-smoke.mjs "$RUNNER_TEMP/nf121-comparison" > "$RUNNER_TEMP/nf121-review.json"
+      - name: Rehearse extracted source with separately provisioned Git metadata
+        run: |
+          source_commit=$(git rev-parse HEAD)
+          git archive --format=tar "$source_commit" > "$RUNNER_TEMP/nf121-source.tar"
+          mkdir "$RUNNER_TEMP/nf121-source"
+          tar -xf "$RUNNER_TEMP/nf121-source.tar" -C "$RUNNER_TEMP/nf121-source"
+          git clone --quiet --bare --shared . "$RUNNER_TEMP/nf121-metadata.git"
+          git --git-dir="$RUNNER_TEMP/nf121-metadata.git" update-ref refs/heads/source-review "$source_commit"
+          git --git-dir="$RUNNER_TEMP/nf121-metadata.git" symbolic-ref HEAD refs/heads/source-review
+          export GIT_DIR="$RUNNER_TEMP/nf121-metadata.git"
+          export GIT_WORK_TREE="$RUNNER_TEMP/nf121-source"
+          git read-tree HEAD
+          cd "$RUNNER_TEMP/nf121-source"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --prefix packages/validation --ignore-scripts --no-audit --no-fund
+          npm run build --prefix packages/validation
+          npm run build --prefix packages/cli
+          node scripts/interoperability-corpus-smoke.mjs > "$RUNNER_TEMP/nf121-archive-corpus.json"
+          node scripts/release-0-8-readiness-smoke.mjs "$RUNNER_TEMP/nf121-comparison" > "$RUNNER_TEMP/nf121-archive-review.json"
+          for operation in validate inspect graph; do
+            node packages/cli/dist/main.js "$operation" --root "$PWD/examples/minimal-team" --format=json > "$RUNNER_TEMP/nf121-archive-$operation.json"
+          done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const checks=['validate','inspect','graph'].map(operation=>{
+            const bytes=readFileSync(process.env.RUNNER_TEMP+'/nf121-archive-'+operation+'.json');
+            const value=JSON.parse(bytes);assert.equal(value.exitCode,0);assert.equal(value.executionAuthorized,false);assert.equal(value.checks.runtime,'not-run');
+            return {operation,exitCode:0,outputSha256:createHash('sha256').update(bytes).digest('hex')};
+          });
+          const result={scope:'pre-publication source-archive rehearsal; not public-download verification',sourceRevision:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),archiveSha256:createHash('sha256').update(readFileSync(process.env.RUNNER_TEMP+'/nf121-source.tar')).digest('hex'),gitMetadata:'separately provisioned object cache; source files remain archive bytes',checks,publicDownloadVerified:false};
+          writeFileSync(process.env.RUNNER_TEMP+'/nf121-archive-rehearsal.json',JSON.stringify(result,null,2)+'\n');
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nf-121-release-review
+          path: |
+            ${{ runner.temp }}/nf121-review.json
+            ${{ runner.temp }}/nf121-archive-rehearsal.json
+            ${{ runner.temp }}/nf121-archive-corpus.json
+            ${{ runner.temp }}/nf121-archive-review.json
+            ${{ runner.temp }}/nf121-comparison/
+          if-no-files-found: error
+          retention-days: 90

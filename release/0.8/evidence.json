@@ -1,0 +1,1059 @@
+{
+  "task": "NF-121",
+  "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+  "sourceTree": "c4a0cc173bd40a06765bcf2d0967a6c024d87359",
+  "recordedAt": "2026-11-29T14:54:22.955916+00:00",
+  "scope": {
+    "distribution": "repository-source",
+    "publicationAuthorized": false,
+    "personalReviewClaimed": false,
+    "independentHumanReviewClaimed": false,
+    "newRuntime": false,
+    "newPackagePublication": false
+  },
+  "previousMilestone": {
+    "tag": "v0.7.0",
+    "revision": "eb1a6cbe0c1a753c88b7d07119df74ced53ced56",
+    "published": true,
+    "publishedAt": "2026-11-26T20:43:23Z",
+    "url": "https://github.com/iwizy/NexFlow/releases/tag/v0.7.0",
+    "publicReceiptSha256": "42b91f92aa59e4ca702b1230888cc1db6adb93ae6135492c891cb71de2edc8dd"
+  },
+  "versionDecision": {
+    "specVersion": "0.1",
+    "status": "Draft",
+    "newManifestDialect": false,
+    "retainedAcceptanceNarrowing": true,
+    "document": "docs/0.8/version-decision.md"
+  },
+  "corpusSha256": "d080a4cf0cfc82a16d74b9b43f5d24b3f7949970b106b763f7922447f8af5439",
+  "prerequisites": [
+    {
+      "task": "NF-119",
+      "pr": 159,
+      "url": "https://github.com/iwizy/NexFlow/pull/159",
+      "headRevision": "2a20f606ef4a6b9695d7179240bcf9f83c3155ad",
+      "mergeRevision": "bd5cd4140801f205746fac17ea9d3a258993011c",
+      "ci": [
+        {
+          "name": "CLI Prototype",
+          "id": 46057058962,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46057058962",
+          "sourceRevision": "bd5cd4140801f205746fac17ea9d3a258993011c",
+          "conclusion": "success"
+        },
+        {
+          "name": "Interoperability Corpus",
+          "id": 46057058777,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46057058777",
+          "sourceRevision": "bd5cd4140801f205746fac17ea9d3a258993011c",
+          "conclusion": "success"
+        },
+        {
+          "name": "Comparable Measurement Evidence",
+          "id": 46057058910,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46057058910",
+          "sourceRevision": "bd5cd4140801f205746fac17ea9d3a258993011c",
+          "conclusion": "success"
+        },
+        {
+          "name": "Release Readiness Evidence",
+          "id": 46057058785,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46057058785",
+          "sourceRevision": "bd5cd4140801f205746fac17ea9d3a258993011c",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reference Validation Library",
+          "id": 46057058788,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46057058788",
+          "sourceRevision": "bd5cd4140801f205746fac17ea9d3a258993011c",
+          "conclusion": "success"
+        },
+        {
+          "name": "Schema Validation",
+          "id": 46057058809,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46057058809",
+          "sourceRevision": "bd5cd4140801f205746fac17ea9d3a258993011c",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reference Package Candidate",
+          "id": 46057058817,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46057058817",
+          "sourceRevision": "bd5cd4140801f205746fac17ea9d3a258993011c",
+          "conclusion": "success"
+        },
+        {
+          "name": "Branch Flow",
+          "id": 46057058797,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46057058797",
+          "sourceRevision": "bd5cd4140801f205746fac17ea9d3a258993011c",
+          "conclusion": "success"
+        },
+        {
+          "name": "Review Governance",
+          "id": 46057058775,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46057058775",
+          "sourceRevision": "bd5cd4140801f205746fac17ea9d3a258993011c",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reference CLI Preview",
+          "id": 46057058954,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46057058954",
+          "sourceRevision": "bd5cd4140801f205746fac17ea9d3a258993011c",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "task": "NF-120",
+      "pr": 160,
+      "url": "https://github.com/iwizy/NexFlow/pull/160",
+      "headRevision": "68ba8845846002cb20d2086ca6a0a0102844b219",
+      "mergeRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+      "ci": [
+        {
+          "name": "Review Governance",
+          "id": 46272062974,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46272062974",
+          "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Schema Validation",
+          "id": 46272063024,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063024",
+          "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Interoperability Corpus",
+          "id": 46272062998,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46272062998",
+          "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Interoperability Comparison",
+          "id": 46272063189,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063189",
+          "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Release Readiness Evidence",
+          "id": 46272063243,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063243",
+          "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reference CLI Preview",
+          "id": 46272063099,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063099",
+          "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Branch Flow",
+          "id": 46272063002,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063002",
+          "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Comparable Measurement Evidence",
+          "id": 46272063037,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063037",
+          "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+          "conclusion": "success"
+        },
+        {
+          "name": "CLI Prototype",
+          "id": 46272063184,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063184",
+          "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reference Validation Library",
+          "id": 46272062940,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46272062940",
+          "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Reference Package Candidate",
+          "id": 46272062942,
+          "url": "https://github.com/iwizy/NexFlow/actions/runs/46272062942",
+          "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "candidateCI": [
+    {
+      "name": "Review Governance",
+      "id": 46272062974,
+      "url": "https://github.com/iwizy/NexFlow/actions/runs/46272062974",
+      "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+      "conclusion": "success"
+    },
+    {
+      "name": "Schema Validation",
+      "id": 46272063024,
+      "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063024",
+      "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+      "conclusion": "success"
+    },
+    {
+      "name": "Interoperability Corpus",
+      "id": 46272062998,
+      "url": "https://github.com/iwizy/NexFlow/actions/runs/46272062998",
+      "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+      "conclusion": "success"
+    },
+    {
+      "name": "Interoperability Comparison",
+      "id": 46272063189,
+      "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063189",
+      "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+      "conclusion": "success"
+    },
+    {
+      "name": "Release Readiness Evidence",
+      "id": 46272063243,
+      "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063243",
+      "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+      "conclusion": "success"
+    },
+    {
+      "name": "Reference CLI Preview",
+      "id": 46272063099,
+      "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063099",
+      "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+      "conclusion": "success"
+    },
+    {
+      "name": "Branch Flow",
+      "id": 46272063002,
+      "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063002",
+      "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+      "conclusion": "success"
+    },
+    {
+      "name": "Comparable Measurement Evidence",
+      "id": 46272063037,
+      "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063037",
+      "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+      "conclusion": "success"
+    },
+    {
+      "name": "CLI Prototype",
+      "id": 46272063184,
+      "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063184",
+      "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+      "conclusion": "success"
+    },
+    {
+      "name": "Reference Validation Library",
+      "id": 46272062940,
+      "url": "https://github.com/iwizy/NexFlow/actions/runs/46272062940",
+      "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+      "conclusion": "success"
+    },
+    {
+      "name": "Reference Package Candidate",
+      "id": 46272062942,
+      "url": "https://github.com/iwizy/NexFlow/actions/runs/46272062942",
+      "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+      "conclusion": "success"
+    }
+  ],
+  "releaseCriteria": [
+    {
+      "id": "representative-examples",
+      "criterion": "examples cover small, startup, enterprise, product, open-source, and research workflows without overfitting to one tool",
+      "status": "covered-with-notes"
+    },
+    {
+      "id": "common-validator-corpus",
+      "criterion": "validators can compare results across common fixture sets",
+      "status": "covered-with-notes"
+    },
+    {
+      "id": "runtime-limitations",
+      "criterion": "runtime experiments can report limitations using shared conformance terms",
+      "status": "covered-with-notes"
+    },
+    {
+      "id": "draft-era-migration",
+      "criterion": "migration notes exist for known draft-era changes",
+      "status": "covered-with-notes"
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": ".github/workflows/schema-smoke.yml",
+      "sha256": "0cd74ddae6f05a46838df8e41d3048a7143ecd0ef17ea84d61be99851c838f1e"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "a5cad8e4acc33bcf795fcc9d97c4dea71b11513d301bab4bef1988cefb842383"
+    },
+    {
+      "path": "docs/0.8/interoperability-corpus.md",
+      "sha256": "af13dda747fcd887a023a7f68991ead0de4e321b3aed0ce5da870e087c025030"
+    },
+    {
+      "path": "docs/0.8/nf-120-evidence/python-run-1.jsonl",
+      "sha256": "bf1b2517f05796b9383aa4e941bfdd9929797fcf7b4e97cb3b48eeaabc4da6ee"
+    },
+    {
+      "path": "docs/0.8/nf-120-evidence/python-run-2.jsonl",
+      "sha256": "bf1b2517f05796b9383aa4e941bfdd9929797fcf7b4e97cb3b48eeaabc4da6ee"
+    },
+    {
+      "path": "docs/0.8/nf-120-evidence/python.json",
+      "sha256": "31c7cd6b8a42cb51c4925efee7c30f684598d5557bd86215ae1a24ac0090e243"
+    },
+    {
+      "path": "docs/0.8/nf-120-evidence/reference-run-1.jsonl",
+      "sha256": "c28c245d416884f5ad7df33fd18de54a7bcd4ccdd5b8a8ddcf60aafdb508b875"
+    },
+    {
+      "path": "docs/0.8/nf-120-evidence/reference-run-2.jsonl",
+      "sha256": "c28c245d416884f5ad7df33fd18de54a7bcd4ccdd5b8a8ddcf60aafdb508b875"
+    },
+    {
+      "path": "docs/0.8/nf-120-evidence/reference.json",
+      "sha256": "f78931e4a4dfc1739ed4c245378b59c2036d69806ec79c504516c2271edb69b4"
+    },
+    {
+      "path": "docs/0.8/nf-120-evidence/summary.json",
+      "sha256": "3f85da612008e31a8b66e5419b0ed0055a00089dea6d26ca865a5707b5d26fd1"
+    },
+    {
+      "path": "docs/0.8/specification-version-review.md",
+      "sha256": "fd76f760e88a5f7483f4043f1b3bc2ea9d1cc184bf77001ab5f4e0f25251d8c4"
+    },
+    {
+      "path": "docs/versioning.md",
+      "sha256": "c7a025010f1f3fb29f6153b716a5867a6fedb0bacb680f4fefae9912f50b7b55"
+    },
+    {
+      "path": "evaluation/prototypes/python/.python-version",
+      "sha256": "845c494b4a7e1a741db19fd42eda239d3ee03b65f08276008943349a3055c9cc"
+    },
+    {
+      "path": "evaluation/prototypes/python/README.md",
+      "sha256": "fa80c4e7cf49c0b2d538cf015997c513735726a469aa59b5e19011d26129c531"
+    },
+    {
+      "path": "evaluation/prototypes/python/cli.py",
+      "sha256": "ac602e08999c07b14215c577b38b411e3c298b902f5700db681a61839c5d1fe5"
+    },
+    {
+      "path": "evaluation/prototypes/python/library_driver.py",
+      "sha256": "4c7d2a24e5eb330dcdf60caf3fbebcc347ba9d9d9f57feb7c9cc67191c9334e2"
+    },
+    {
+      "path": "evaluation/prototypes/python/nexflow_python_evaluation/__init__.py",
+      "sha256": "b0b4d4b76c2e19981a4791177534d58c7e17d55ced1cb27a2da7efd8917cb5c6"
+    },
+    {
+      "path": "evaluation/prototypes/python/nexflow_python_evaluation/discovery.py",
+      "sha256": "42e101935704f55f43b57252e5c9b60f1fb21186f1adc687e76831a6dc45ca88"
+    },
+    {
+      "path": "evaluation/prototypes/python/nexflow_python_evaluation/files.py",
+      "sha256": "4bbf3e9894d39e0309c00198783c983c312c119618e3612889e5eebb3ee74eaf"
+    },
+    {
+      "path": "evaluation/prototypes/python/nexflow_python_evaluation/inspection.py",
+      "sha256": "5a49f74f3ed434e462f0b64403f91af33685681e0b5f2d801cb238fd25aee0c7"
+    },
+    {
+      "path": "evaluation/prototypes/python/nexflow_python_evaluation/library.py",
+      "sha256": "5a50be62787d304441ba54759f1fdc2704a3d1c2183b4ebd075277293b2596ee"
+    },
+    {
+      "path": "evaluation/prototypes/python/nexflow_python_evaluation/model.py",
+      "sha256": "2429b1e2ac8ca511f6074a43f28a1d2f8e287675fc8cffbcf1ee573a3334a440"
+    },
+    {
+      "path": "evaluation/prototypes/python/nexflow_python_evaluation/public.py",
+      "sha256": "e3cf57d26dd2d4bee247a604633752defd3172592355be4bd61c18b860a9d56c"
+    },
+    {
+      "path": "evaluation/prototypes/python/nexflow_python_evaluation/schema.py",
+      "sha256": "f00871b39d1d47b2c67c9d8450b412644543c034ee296391050d449b09b6887b"
+    },
+    {
+      "path": "evaluation/prototypes/python/nexflow_python_evaluation/semantic-rules.json",
+      "sha256": "4aa1981c1e74ee6676a0f1fdb1266380e1296a9e017a3dc21f2e5316217b45c0"
+    },
+    {
+      "path": "evaluation/prototypes/python/nexflow_python_evaluation/semantics.py",
+      "sha256": "46f302b4dd2e750bf5c3f39d3e51fc7a2d11e4d4028815f29cc61b6fa2c2dca9"
+    },
+    {
+      "path": "evaluation/prototypes/python/nexflow_python_evaluation/yaml_input.py",
+      "sha256": "4c460e98505c283e46dee355b500afcab3a18aa807e75384d816e4cdab8daa63"
+    },
+    {
+      "path": "evaluation/prototypes/python/requirements.in",
+      "sha256": "5eb0969fa05027e2549cd254b67c7c31160c08c6ed14c02e9188fecd73ef953e"
+    },
+    {
+      "path": "evaluation/prototypes/python/requirements.lock",
+      "sha256": "6d95fc741f0f204c6f16c218360bd502188ba86bc95234c5b04d47e535ad25d7"
+    },
+    {
+      "path": "evaluation/prototypes/python/self_test.py",
+      "sha256": "c689ee6bdbbe156bca26fd8904486bde4004e06a0650dea749a239ec878e4f02"
+    },
+    {
+      "path": "fixtures/interoperability/v1/corpus.json",
+      "sha256": "d080a4cf0cfc82a16d74b9b43f5d24b3f7949970b106b763f7922447f8af5439"
+    },
+    {
+      "path": "fixtures/interoperability/v1/result.schema.json",
+      "sha256": "8e12ea31155803ea675899005b16aee0b8502b61ccbd63eda88eed23f857f181"
+    },
+    {
+      "path": "fixtures/interoperability/v1/supplemental.json",
+      "sha256": "125e16bfdef7176b168895343f78609c18fe2e2bf5ca08c026996f557575196c"
+    },
+    {
+      "path": "fixtures/interoperability/v1/version-assessment.json",
+      "sha256": "6f63ad890690005e6e1b9735e0190368e55bc2c7a32905d8787d38ce2e820181"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "52a0d98e38a0ffccb6e84397965918a8303b1b527e231105faab3dded7038bbd"
+    },
+    {
+      "path": "package.json",
+      "sha256": "41ed87fc89721c6078d29ce73f912e5d6517bdd81dd84b1234463c4fcca33763"
+    },
+    {
+      "path": "packages/cli/README.md",
+      "sha256": "303ccd39dc2bd0ce371cf97c7d89d982c01763f44cd1c7e00342d7d9f5707ba7"
+    },
+    {
+      "path": "packages/cli/contracts/output.schema.json",
+      "sha256": "caa23e0ec634fb336f5861273cbb3caba505309b20b1e466e8bdc835bb0a5548"
+    },
+    {
+      "path": "packages/cli/contracts/schema-bundle.schema.json",
+      "sha256": "5d75d576d1e8adea2323c68a09c285ebc1fb2020c6e0b485ab9a7b86960a0c9c"
+    },
+    {
+      "path": "packages/cli/distribution/README.md",
+      "sha256": "a8ec9dbbf2abfa25c0237112cec8fcb2f5bffb6350a234b3ea66bee8d59db954"
+    },
+    {
+      "path": "packages/cli/distribution/verify-package.mjs",
+      "sha256": "6cecf96e6a9067b7c69d980840436e0c5a3e0f5cbf997204e0da99ed354e4640"
+    },
+    {
+      "path": "packages/cli/package.json",
+      "sha256": "99718f35229579e55afd81208b0467833e9c52005d2746d6af235f1362665ce6"
+    },
+    {
+      "path": "packages/cli/scripts/build.mjs",
+      "sha256": "93dce4b1304e57a3b619a6b7c091b665181463ec3b4383703149675a15056505"
+    },
+    {
+      "path": "packages/cli/src/arguments.ts",
+      "sha256": "5eb31a756f8a9c8df3cb51984dd058eabf4c7e1b04fdcf589f827856d3ad5751"
+    },
+    {
+      "path": "packages/cli/src/files.ts",
+      "sha256": "0c61dfc57b434700525f13c7dd6bb62ae8e285bae2680f1275db394a7d044117"
+    },
+    {
+      "path": "packages/cli/src/graph.ts",
+      "sha256": "14d0899724f7110a09d64150168f3947024be2b026bf56f7880b8c036157da67"
+    },
+    {
+      "path": "packages/cli/src/main.ts",
+      "sha256": "a7117f357612522f0ebf5e164c591b8713b061222eb92ca2a0db78d4f000a4e3"
+    },
+    {
+      "path": "packages/cli/src/output.ts",
+      "sha256": "2b3b2788df16b606e5e482f8e278f73237df88c3192b653ef5d94328d0328c92"
+    },
+    {
+      "path": "packages/cli/src/runtime.ts",
+      "sha256": "bbfabd22207be408b307f5cdf41d7159970c64db3af01bb10fac37bf8a38b432"
+    },
+    {
+      "path": "packages/cli/src/workspace.ts",
+      "sha256": "2a279521f774d72f83f773abd4e2edd0451a1fc79d095d506fa4fa6098b0fda5"
+    },
+    {
+      "path": "packages/cli/tsconfig.json",
+      "sha256": "3ca7f52433d70154484254801ddf0b84f1dd2bb981d513d3bfa1c5360f256340"
+    },
+    {
+      "path": "packages/validation/.gitignore",
+      "sha256": "aaa4cd41ff34b3c83da50dd5874ba94e08d394d73fb0522daeb8cbdbedffaca3"
+    },
+    {
+      "path": "packages/validation/LICENSE",
+      "sha256": "a5cad8e4acc33bcf795fcc9d97c4dea71b11513d301bab4bef1988cefb842383"
+    },
+    {
+      "path": "packages/validation/README.md",
+      "sha256": "a187fa3413c6f2324f2b5188c5349730dcd9e220feaee0489e9cedd81102a1ad"
+    },
+    {
+      "path": "packages/validation/package-lock.json",
+      "sha256": "e359af03ea9c262d18459caecc713471ca3191cf4a20eb5a4d9f11338a754dd6"
+    },
+    {
+      "path": "packages/validation/package.json",
+      "sha256": "feeb986a253aa5a17d0b4dee4a76adbeb2fb9f668aa69e7441ef521c80f89079"
+    },
+    {
+      "path": "packages/validation/schema-snapshot.json",
+      "sha256": "be5ff8d8d32f1fa099e253da8472c749c67cb6fd12786cda28263fa05b633d85"
+    },
+    {
+      "path": "packages/validation/scripts/build.mjs",
+      "sha256": "5e90e519a7e1902e77af3b7c1c09134ccef5088a00ce93ed9e964b30dde45d00"
+    },
+    {
+      "path": "packages/validation/src/assembly.ts",
+      "sha256": "a174df2ba6fadbff711c8981d63654cd6051efc7343263ecf37cc8201e6d4483"
+    },
+    {
+      "path": "packages/validation/src/diagnostics.ts",
+      "sha256": "6c65f577461b00977e349a815c9ebd9ffcefd1f30f7528bdc78bddfa9f1c97a4"
+    },
+    {
+      "path": "packages/validation/src/index.ts",
+      "sha256": "164a7dd59a6acb75b0b709242b2412937a0887b9b387d0e5a7e1f58c2ab62773"
+    },
+    {
+      "path": "packages/validation/src/inspection.ts",
+      "sha256": "74568c3083f9ea4f8ebf31d5fa9b22cd438a68f8d07df7dbf14d4ff7d03cb91d"
+    },
+    {
+      "path": "packages/validation/src/model.ts",
+      "sha256": "34e3db849317caf44ded993d151d6e1119a545676a91c347713e6d3368b09fed"
+    },
+    {
+      "path": "packages/validation/src/schema.ts",
+      "sha256": "5ca871a9a165101a86c2bdabf2948e63dade1d82c3291bcfc4d85e6659d3772f"
+    },
+    {
+      "path": "packages/validation/src/semantics.ts",
+      "sha256": "6500dfd261b1f4070d08f40b926d6c56673ed49981300ffa76437b01773c33c9"
+    },
+    {
+      "path": "packages/validation/src/yaml.ts",
+      "sha256": "70feb20c70a7457a81248af75b400271a6958277d849aeceb9241169c0971fd8"
+    },
+    {
+      "path": "packages/validation/tsconfig.json",
+      "sha256": "749eac120847e36804ecc9905652e066c3e055089804de46adc704f18713a850"
+    },
+    {
+      "path": "schemas/README.md",
+      "sha256": "28d1715b391c414c1a4c46410046277e783f5df60768761ea127630c8773a890"
+    },
+    {
+      "path": "schemas/actors.schema.json",
+      "sha256": "fb376254763eaa670696618678629f049cb6f782b7816aa20e0216e9625c21a3"
+    },
+    {
+      "path": "schemas/agent-definitions.schema.json",
+      "sha256": "0faad7750d9fd95914e09ee7ffbfb23236da303fbcfd211ce77c45589bfa68d7"
+    },
+    {
+      "path": "schemas/agents.schema.json",
+      "sha256": "7505ce0ad4ce18eb74a477982b31b77ca06d8069022300171c28e1ada419b24e"
+    },
+    {
+      "path": "schemas/capabilities.schema.json",
+      "sha256": "4fc446a356b2f7709bf259ad6fbf4632a64bc77800a43e77b81354710e5e3026"
+    },
+    {
+      "path": "schemas/common.schema.json",
+      "sha256": "a02f583325e2b20ffbb659efa451206579779a557a5fc89fbb412c10414630cc"
+    },
+    {
+      "path": "schemas/context.schema.json",
+      "sha256": "ad0fc663f5e4bf92eb033d250e38c2ef914947834aa03fc257d601a6226ad7a8"
+    },
+    {
+      "path": "schemas/events.schema.json",
+      "sha256": "d08c9cce4106394c5bf53a034ff8a574bfe11ccf085ac53f508459d7a0e98a65"
+    },
+    {
+      "path": "schemas/extensions.schema.json",
+      "sha256": "1c87855f8ec5eeba871981ab8d0feac4f026c508b943644bfbc350685270a31d"
+    },
+    {
+      "path": "schemas/handoffs.schema.json",
+      "sha256": "40af0a3c48b63f8709e8297badf4a9100fdcc3b22f66cc3c748b88628e5b1ab5"
+    },
+    {
+      "path": "schemas/memory.schema.json",
+      "sha256": "75a655d9b1aa57be73c6ec738e10faea327837838ecf2a4b7a1031e28486fb59"
+    },
+    {
+      "path": "schemas/model-profiles.schema.json",
+      "sha256": "0503322e7f73d62d3bbcad226799d6615ffc36339c2e9d9afe951c542a57ed00"
+    },
+    {
+      "path": "schemas/permissions.schema.json",
+      "sha256": "64084ad81e53b3629dfc4ecab3faf4ebd765105a3072c5f627c5d31daee2fbb0"
+    },
+    {
+      "path": "schemas/project.schema.json",
+      "sha256": "586bc846277b846f723371a734952fc30cf29e8c916d6b52db1897ac32fc0778"
+    },
+    {
+      "path": "schemas/prompt-sets.schema.json",
+      "sha256": "feaff935c6337638e4bd2cffdcd54d7bad516958cad0d0407185261dc2439d02"
+    },
+    {
+      "path": "schemas/providers.schema.json",
+      "sha256": "e3b55c4fbc2a86c05a82be8a7b3ef8126e04a13d425d5654a0e2ee0bca31e4fb"
+    },
+    {
+      "path": "schemas/retrieval-profiles.schema.json",
+      "sha256": "685bce372bc68e454b015afd39f412adc88c386f45c56144842fc11e4ff75ade"
+    },
+    {
+      "path": "schemas/tasks.schema.json",
+      "sha256": "4cf1f1f35396240abf7da7e018e03a0e99b99c71cb9881c4f729c0175a07a250"
+    },
+    {
+      "path": "schemas/workflow.schema.json",
+      "sha256": "1821ec6e26cc1e6060cd2388c22fc51c77a3678cf4ac8c1140934fe612a1b446"
+    },
+    {
+      "path": "scripts/interop-python-driver.py",
+      "sha256": "43c98cbc145d784aadf21a20b208ad5068b618aa141ffacf7bb1930313321751"
+    },
+    {
+      "path": "scripts/interop-reference-driver.mjs",
+      "sha256": "819ab2e47f149fbb2e6a3d49a28fe2389acda5c1ad41b69863de39c2e4aeee16"
+    },
+    {
+      "path": "scripts/interoperability-compare.mjs",
+      "sha256": "ec885c875fa42fcb505e31c212621188b04f074e70fdfecbb101d1db7c04841f"
+    },
+    {
+      "path": "scripts/interoperability-comparison-smoke.mjs",
+      "sha256": "23b5c3ff7d7c4c837fdcd81d97df6737ba6bb9ba0fb1ae458dda871f3c46a7f9"
+    },
+    {
+      "path": "scripts/interoperability-corpus-smoke.mjs",
+      "sha256": "af1e84b673cd041e7719aaf055117a4e56a5dd727347fe74d973f170c91f69b5"
+    },
+    {
+      "path": "scripts/reference-security-collect.mjs",
+      "sha256": "e605e79ff6b03e9f83a13a4bdf8b37c2dd20a0acae83688cf22d2b376d1c58e8"
+    },
+    {
+      "path": "scripts/test/reference-security-policy.json",
+      "sha256": "242fbc0657c16c8503c6d5279c0cec41d2c3498e57a8b0ee2055ed88033faaf2"
+    }
+  ],
+  "reviewInputs": [
+    {
+      "path": ".github/workflows/interoperability-release-review.yml",
+      "sha256": "0247774d186fcbfa40563058681b7c23f2084295c4b65b367f99b29d89b9b668",
+      "gitBlob": "c795ce3ee19222e981d2414b26e8a8f93095d3fd"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "8d859ae44cae5cea00a82bf10755876ff826d2bd962225bff074559c1438248b",
+      "gitBlob": "74a3fa5e234d2947922e1b7fbc850b7378708c7e"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "3380a3cb912ccf352849ea5f087f47d91b52f1f3c97fd7a355062b2a73901309",
+      "gitBlob": "aa706e3d7e3ed17bda2a25874bf2a51476b1088a"
+    },
+    {
+      "path": "README.md",
+      "sha256": "03420b1570af4334195e18d7c756df1fe6ef3ed1ee09992f610199257f32a434",
+      "gitBlob": "802f369139e09a2910f77c81d3da9c6766ccd377"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "1b7acfba0868852d3a3afd1f27d722a529b6e340b9474f888cd3315ad3147d84",
+      "gitBlob": "6d1b5b8a6805a4ca7cbef129c9f4139282a5d2c3"
+    },
+    {
+      "path": "docs/0.8/interoperability-resolution.md",
+      "sha256": "823c66722ed6a814b14012c121b6035da1273641778e69c8f0724910dcb0d27f",
+      "gitBlob": "52b058b593489afc09388646efdb3cae7287a1d8"
+    },
+    {
+      "path": "docs/0.8/version-decision.md",
+      "sha256": "ad0a3531e6e7d6e6b3a06e38c29757c034053d79862262330865d19160728a56",
+      "gitBlob": "bcb617ff11fbb8bb2518a9b725c293790ba8ec6e"
+    },
+    {
+      "path": "docs/compatibility-matrix.md",
+      "sha256": "d65d8aa337c1200a3753076eab074272ab5bb71796ccad28c0a5ba738b880e27",
+      "gitBlob": "36491cede8a7ce1faef9f0fe1bd3e873c9b4a7d7"
+    },
+    {
+      "path": "docs/diagnostic-code-catalog.md",
+      "sha256": "37cd0ed80881fa3b64015d749e99a3b20d15e814a25a2535e94de70d00d2a7a8",
+      "gitBlob": "dadd4a7b06d752687c5dc7222c2bc8c909cf801d"
+    },
+    {
+      "path": "docs/index.md",
+      "sha256": "c95e9f3552aae5d9df32bb56aed5855079fc8d3ee3477c0e1337c054d7c186ec",
+      "gitBlob": "f670d557fa755ceb36b0d028d78de1798a2e489c"
+    },
+    {
+      "path": "docs/release-plan.md",
+      "sha256": "00063769f1458d69ab04f59aef4ac400a73f2758dc5127dfca6405d30a04f11b",
+      "gitBlob": "692eccbf9fc5715bb561eeeb50af9f47ca918491"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "sha256": "444041efd6b60fdebdb31c28375231ee56c115ef6aa134aee9b6c13a3a4f6717",
+      "gitBlob": "21fae242c29e2f324044663e83306a0ba3e5d9d7"
+    },
+    {
+      "path": "release/0.8/publication.md",
+      "sha256": "a8ddbd445df1fbf1faace45da6925d6feb407fa83e7496c687295574fc647f21",
+      "gitBlob": "bbedb6913b6e34ca09dc4e764fbd3e227348971d"
+    },
+    {
+      "path": "release/0.8/reconciliation.json",
+      "sha256": "a173a2ca01ffdb33f9059b14e9cbbad3a8d44b85bf1845fa32058fa3239f1403",
+      "gitBlob": "f4168033294035908071b83079ffb06c16d2ec6a"
+    },
+    {
+      "path": "release/0.8/release-notes.md",
+      "sha256": "8572860c193c39050a333c42ef5377d60cd1fbb86fefe6ba18c403b7b4ff08f5",
+      "gitBlob": "6c2aa1bf75afb42c111a2e82f20d6186cd5bcd3e"
+    },
+    {
+      "path": "release/0.8/review.md",
+      "sha256": "f6035a136bc4449373b416bc0d14ab22df2aedc19fbfb8eb4b22081ab3a6de62",
+      "gitBlob": "e6e51ffbd3afd422d2d62f6b2df3b8ad64b16c30"
+    },
+    {
+      "path": "release/0.8/security/installed-boundaries.json",
+      "sha256": "44f5b117516122f0d84068d79f5630ad1a305ab2d2744671132e2ad8a72da7a4",
+      "gitBlob": "7f49398845697db4cc586532a668ae0574c07b6a"
+    },
+    {
+      "path": "release/0.8/security/npm-security.json",
+      "sha256": "6eda1a603568c0d530ed93496e504768d6a5d178ea92a571b8a391c5d190ad43",
+      "gitBlob": "e6fa757a3437ccfa9d431c299443d3d82c2d50ef"
+    },
+    {
+      "path": "release/0.8/security/package-checks.json",
+      "sha256": "5548e47d28448ac9adfb67517f338412b68c5d2ff259950052d0b2a2c2ae2b49",
+      "gitBlob": "56be49b6baf719eccbcc1a76094fcdfae68a2b81"
+    },
+    {
+      "path": "release/0.8/security/package-provenance.json",
+      "sha256": "ad1c7c2ccb6f5dababfa1bfaac7d222b3b474eb28eca9d7f30585282fd43e27a",
+      "gitBlob": "ca511f53aac7e90be0c2590dbf460e1d8aba0195"
+    },
+    {
+      "path": "release/0.8/security/python-advisories.json",
+      "sha256": "1439ec5588aa683823935402f4597662fc8ee82e55b511bf2e7979ee51d9c870",
+      "gitBlob": "43043461013924ad8c1be4bf1cb15b75db3fceb5"
+    },
+    {
+      "path": "release/0.8/source-checks.json",
+      "sha256": "235bbe9d1804c9a31b8e2fa03a3e8f247faad668b18b4e3e0bcb54734c43e8f3",
+      "gitBlob": "3bba81ad95172b5342637ecf47f9556b3185cbd8"
+    },
+    {
+      "path": "scripts/release-0-8-readiness-smoke.mjs",
+      "sha256": "3e18ef13eb281873c1997b3af819dd3e614a42c5461af917a33e248b49a7ad76",
+      "gitBlob": "4ad26ee8bb9ab2268f6afc872644db3455a790b3"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "@nexflow/validation",
+      "version": "0.5.0-alpha.1",
+      "file": "nexflow-validation-0.5.0-alpha.1.tgz",
+      "sha256": "12318869b8401a06123bd16395ffb06e14a705082b0599259c8957a5328baad6",
+      "bytes": 356739,
+      "schemaIndex": "nexflow-validation-0.5.0-alpha.1.schemas.json",
+      "schemaIndexSha256": "a2b776012a487e0d600164d3c537d3df743c0310962047ed4e40b572bce4ab27",
+      "files": 577,
+      "inventorySha256": "9ffec605c1413f316205f96e287571f4f49db8e52296cad03b5432c4dbd4bea2"
+    },
+    {
+      "name": "@nexflow/cli",
+      "version": "0.5.0-alpha.1",
+      "file": "nexflow-cli-0.5.0-alpha.1.tgz",
+      "sha256": "e60fa2cf4f9e07dcaceefb1a5501713c561b2b55bdad7f2d458d57eb38403ecd",
+      "bytes": 400676,
+      "schemaIndex": "nexflow-cli-0.5.0-alpha.1.schemas.json",
+      "schemaIndexSha256": "2b274a17124498f05a38dd0620728c28ee2e4ac4b397a03ffa2e238a31a6e04e",
+      "files": 619,
+      "inventorySha256": "941ab98ee85824ea6b0a2cace23613c69f258eaa55880cf8e9cf9264eeab3634"
+    }
+  ],
+  "security": {
+    "outcome": "qualified-with-bounded-tooling-risks",
+    "recordedAt": "2026-11-29T14:19:12.277Z",
+    "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+    "graphs": [
+      {
+        "name": "delivered-library",
+        "components": 8,
+        "matchedAdvisoryInstances": 0
+      },
+      {
+        "name": "delivered-cli",
+        "components": 9,
+        "matchedAdvisoryInstances": 0
+      },
+      {
+        "name": "maintenance",
+        "components": 8,
+        "matchedAdvisoryInstances": 4
+      },
+      {
+        "name": "validation-build",
+        "components": 11,
+        "matchedAdvisoryInstances": 0
+      },
+      {
+        "name": "npm-tool",
+        "components": 144,
+        "matchedAdvisoryInstances": 19
+      }
+    ],
+    "unresolved": [],
+    "npmReportSha256": "6eda1a603568c0d530ed93496e504768d6a5d178ea92a571b8a391c5d190ad43",
+    "policySha256": "242fbc0657c16c8503c6d5279c0cec41d2c3498e57a8b0ee2055ed88033faaf2",
+    "python": {
+      "packages": 9,
+      "advisoryMatches": 0,
+      "recordedAt": "2026-11-29T14:35:08.849227+00:00",
+      "reportSha256": "1439ec5588aa683823935402f4597662fc8ee82e55b511bf2e7979ee51d9c870",
+      "notTested": [
+        "Native/CPE/interpreter advisories and embedded Cargo dependencies are not covered by the PyPI query.",
+        "No native wheels or interpreter are offered as release assets."
+      ]
+    },
+    "notTested": [
+      "independent audit",
+      "publisher signatures",
+      "OS sandbox and native target lifecycle",
+      "all upstream source code",
+      "non-npm native/CPE advisory coverage"
+    ],
+    "missingToolLicenseTexts": [
+      {
+        "id": "npm-tool:node_modules/@npmcli/agent",
+        "name": "@npmcli/agent",
+        "version": "4.0.2",
+        "license": "ISC",
+        "disposition": "metadata retained; external build tool is not redistributed; no claim that upstream supplied this text"
+      },
+      {
+        "id": "npm-tool:node_modules/@sigstore/verify",
+        "name": "@sigstore/verify",
+        "version": "3.1.1",
+        "license": "Apache-2.0",
+        "disposition": "metadata retained; external build tool is not redistributed; no claim that upstream supplied this text"
+      },
+      {
+        "id": "npm-tool:node_modules/spdx-exceptions",
+        "name": "spdx-exceptions",
+        "version": "2.5.0",
+        "license": "CC-BY-3.0",
+        "disposition": "metadata retained; external build tool is not redistributed; no claim that upstream supplied this text"
+      },
+      {
+        "id": "npm-tool:node_modules/spdx-license-ids",
+        "name": "spdx-license-ids",
+        "version": "3.0.23",
+        "license": "CC0-1.0",
+        "disposition": "metadata retained; external build tool is not redistributed; no claim that upstream supplied this text"
+      }
+    ]
+  },
+  "comparison": {
+    "sharedCases": 141,
+    "exactMatches": 136,
+    "differences": 5,
+    "outsideCommonScope": 306,
+    "backendIndependence": true,
+    "independentHumanAudit": false,
+    "fullDiagnosticParity": false,
+    "runtimeExperiments": "not-run",
+    "replays": [
+      {
+        "cohort": "selected-source-linux-ci",
+        "implementationRevision": "bd5cd4140801f205746fac17ea9d3a258993011c",
+        "environment": {
+          "platform": "linux",
+          "architecture": "x64",
+          "kernel": "7.0.0-1020-azure",
+          "node": "26.13.1",
+          "osVersion": "7.0.0-1020-azure",
+          "referenceDependencies": {
+            "ajv": "8.20.0",
+            "ajv-formats": "3.0.1",
+            "yaml": "2.9.0",
+            "typescript": "6.0.3"
+          },
+          "python": {
+            "version": "3.12.15",
+            "dependencies": {
+              "PyYAML": "6.0.3",
+              "attrs": "26.1.0",
+              "jsonschema": "4.26.0",
+              "jsonschema-specifications": "2025.9.1",
+              "referencing": "0.37.0",
+              "rfc3339-validator": "0.1.4",
+              "rpds-py": "2026.6.3",
+              "six": "1.17.0",
+              "typing_extensions": "4.16.0"
+            }
+          }
+        },
+        "summarySha256": "5610fb02d0c0375aaa1ccc23a1e50289106f715137abaa87df78539ea090740d",
+        "rawHashes": {
+          "reference": [
+            {
+              "file": "reference-run-1.jsonl",
+              "sha256": "c28c245d416884f5ad7df33fd18de54a7bcd4ccdd5b8a8ddcf60aafdb508b875"
+            },
+            {
+              "file": "reference-run-2.jsonl",
+              "sha256": "c28c245d416884f5ad7df33fd18de54a7bcd4ccdd5b8a8ddcf60aafdb508b875"
+            }
+          ],
+          "python": [
+            {
+              "file": "python-run-1.jsonl",
+              "sha256": "bf1b2517f05796b9383aa4e941bfdd9929797fcf7b4e97cb3b48eeaabc4da6ee"
+            },
+            {
+              "file": "python-run-2.jsonl",
+              "sha256": "bf1b2517f05796b9383aa4e941bfdd9929797fcf7b4e97cb3b48eeaabc4da6ee"
+            }
+          ]
+        },
+        "repeatability": {
+          "reference": {
+            "rawOrderAndValuesEqual": true,
+            "inputMutation": "none",
+            "runs": 2
+          },
+          "python": {
+            "rawOrderAndValuesEqual": true,
+            "inputMutation": "none",
+            "runs": 2
+          }
+        }
+      },
+      {
+        "cohort": "review-macos-arm64",
+        "implementationRevision": "bd5cd4140801f205746fac17ea9d3a258993011c",
+        "environment": {
+          "platform": "darwin",
+          "architecture": "arm64",
+          "kernel": "27.2.0",
+          "node": "26.13.1",
+          "osVersion": "27.2.1",
+          "referenceDependencies": {
+            "ajv": "8.20.0",
+            "ajv-formats": "3.0.1",
+            "yaml": "2.9.0",
+            "typescript": "6.0.3"
+          },
+          "python": {
+            "version": "3.12.15",
+            "dependencies": {
+              "PyYAML": "6.0.3",
+              "attrs": "26.1.0",
+              "jsonschema": "4.26.0",
+              "jsonschema-specifications": "2025.9.1",
+              "referencing": "0.37.0",
+              "rfc3339-validator": "0.1.4",
+              "rpds-py": "2026.6.3",
+              "six": "1.17.0",
+              "typing_extensions": "4.16.0"
+            }
+          }
+        },
+        "summarySha256": "3f85da612008e31a8b66e5419b0ed0055a00089dea6d26ca865a5707b5d26fd1",
+        "rawHashes": {
+          "reference": [
+            {
+              "file": "reference-run-1.jsonl",
+              "sha256": "c28c245d416884f5ad7df33fd18de54a7bcd4ccdd5b8a8ddcf60aafdb508b875"
+            },
+            {
+              "file": "reference-run-2.jsonl",
+              "sha256": "c28c245d416884f5ad7df33fd18de54a7bcd4ccdd5b8a8ddcf60aafdb508b875"
+            }
+          ],
+          "python": [
+            {
+              "file": "python-run-1.jsonl",
+              "sha256": "bf1b2517f05796b9383aa4e941bfdd9929797fcf7b4e97cb3b48eeaabc4da6ee"
+            },
+            {
+              "file": "python-run-2.jsonl",
+              "sha256": "bf1b2517f05796b9383aa4e941bfdd9929797fcf7b4e97cb3b48eeaabc4da6ee"
+            }
+          ]
+        },
+        "repeatability": {
+          "reference": {
+            "rawOrderAndValuesEqual": true,
+            "inputMutation": "none",
+            "runs": 2
+          },
+          "python": {
+            "rawOrderAndValuesEqual": true,
+            "inputMutation": "none",
+            "runs": 2
+          }
+        }
+      }
+    ]
+  },
+  "artifactReceipts": [
+    {
+      "kind": "package-security",
+      "run": 46272062942,
+      "artifact": 15314074608,
+      "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+      "url": "https://github.com/iwizy/NexFlow/actions/runs/46272062942/artifacts/15314074608",
+      "zipSha256": "357fad43d12360b9064a525b4a6781dd194e0e995ee328f2d33c06ef15f0b7a2",
+      "verified": true
+    },
+    {
+      "kind": "comparison",
+      "run": 46272063189,
+      "artifact": 15314855299,
+      "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+      "url": "https://github.com/iwizy/NexFlow/actions/runs/46272063189/artifacts/15314855299",
+      "zipSha256": "3f560114f1d2c63240c4e1c680527b8b9e3fdf82ca98d9fe76d0ec4679f6d043",
+      "verified": true
+    }
+  ]
+}

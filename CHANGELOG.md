@@ -6,6 +6,30 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+### Added
+
+- Prepared NF-121 source-milestone review for 0.8, with exact artifact/security
+  evidence and all five interoperability dispositions. Clarified diagnostic
+  locator/eligible-Project remediation and unsupported envelope equivalence.
+  Explicitly retained manifest 0.1 / Draft, exact-snapshot compatibility and
+  migration limits; no implementation, oracle, package version or authority
+  change. Readiness is ready-with-notes; merge and publication remain separate.
+- Recorded NF-120 reference/native Python interoperability on the unchanged
+  447-case corpus. The 141 shared cases retain 136 exact matches and five
+  diagnostic/layer differences; 306 stay outside common support. Added two-run
+  raw/normalized evidence, source and payload bindings, receipt verification
+  and fresh CI comparison. Runtime experiments remain not-run, and NF-121 owns
+  the final specification version/Draft and release decisions.
+- Prepared NF-119's 447-case interoperability corpus on an immutable source
+  snapshot, covering all eight example teams, the complete frozen library
+  catalog, prototype/public CLI, claim format, extension metadata, migration
+  cases and unsupported runtime boundaries. Added hash/recipe/observation
+  verification and focused CI. The preliminary version review retains a real
+  foundation-accepted/current-rejected credential-policy input; comparison
+  uses the implemented 0.1 Draft snapshot, while NF-121 retains the release
+  version/status decision. NF-119 itself supplied no implementation comparison;
+  the subsequent NF-120 record is separate. No 0.8 release is claimed.
+
 ### Changed
 
 - Synchronized current release, package, runtime and support statements across

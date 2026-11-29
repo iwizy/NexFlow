@@ -1,0 +1,151 @@
+{
+  "task": "NF-121",
+  "scope": "installed comparison-only Python graph; no redistributed interpreter or native wheel",
+  "observedAt": "2026-11-29T14:35:08.849227+00:00",
+  "sourceRevision": "6d8e96074e056efce3c96499c928076ac1050ec5",
+  "endpoint": "https://api.osv.dev/v1/query",
+  "python": "3.12.15",
+  "lockSha256": "6d95fc741f0f204c6f16c218360bd502188ba86bc95234c5b04d47e535ad25d7",
+  "packages": [
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "license": "MIT",
+      "query": {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "attrs"
+        },
+        "version": "26.1.0"
+      },
+      "response": {},
+      "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "matches": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "license": "MIT",
+      "query": {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "jsonschema"
+        },
+        "version": "4.26.0"
+      },
+      "response": {},
+      "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "matches": []
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "license": "MIT",
+      "query": {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "jsonschema-specifications"
+        },
+        "version": "2025.9.1"
+      },
+      "response": {},
+      "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "matches": []
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "license": "MIT",
+      "query": {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "PyYAML"
+        },
+        "version": "6.0.3"
+      },
+      "response": {},
+      "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "matches": []
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "license": "MIT",
+      "query": {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "referencing"
+        },
+        "version": "0.37.0"
+      },
+      "response": {},
+      "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "matches": []
+    },
+    {
+      "name": "rfc3339-validator",
+      "version": "0.1.4",
+      "license": "MIT license",
+      "query": {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "rfc3339-validator"
+        },
+        "version": "0.1.4"
+      },
+      "response": {},
+      "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "matches": []
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.6.3",
+      "license": "MIT",
+      "query": {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "rpds-py"
+        },
+        "version": "2026.6.3"
+      },
+      "response": {},
+      "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "matches": []
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "license": "MIT",
+      "query": {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "six"
+        },
+        "version": "1.17.0"
+      },
+      "response": {},
+      "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "matches": []
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license": "PSF-2.0",
+      "query": {
+        "package": {
+          "ecosystem": "PyPI",
+          "name": "typing_extensions"
+        },
+        "version": "4.16.0"
+      },
+      "response": {},
+      "responseSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "matches": []
+    }
+  ],
+  "unavailable": [],
+  "notTested": [
+    "Native/CPE/interpreter advisories and embedded Cargo dependencies are not covered by the PyPI query.",
+    "No native wheels or interpreter are offered as release assets."
+  ]
+}

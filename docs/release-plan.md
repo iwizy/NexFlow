@@ -300,8 +300,15 @@ Release readiness:
 ## `0.8` Interoperability Review
 
 The `0.8` line should test whether independent implementations can interpret NexFlow consistently.
-Preparation must also explicitly review the specification version and Draft
-status, with a documented compatibility/migration decision before publication.
+The prepared [NF-119 corpus](0.8/interoperability-corpus.md) preserves all
+selected inputs and unsupported profiles. The
+[preliminary specification version review](0.8/specification-version-review.md)
+records compatibility evidence before the freeze; the final version/Draft
+decision remains part of the release review. The [NF-120 comparison](0.8/interoperability-comparison.md)
+records the actual reference/Python intersection, five diagnostic/layer
+differences and all unsupported profiles. The [NF-121 review](../release/0.8/review.md)
+records ready-with-notes for source distribution and the explicit
+[0.1 / Draft decision](0.8/version-decision.md). Publication remains separate.
 
 Release readiness:
 

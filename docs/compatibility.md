@@ -13,7 +13,10 @@ supported product installation or runtime conformance claim.
 For the current supported combinations and explicit implementation gaps, see
 the [Compatibility Matrix](compatibility-matrix.md). For the reusable change
 classification, migration record, validation, and rollback structure, see the
-[Migration Guide](migration-guide.md).
+[Migration Guide](migration-guide.md). The source-bound
+[pre-1.0 inventory](0.9/breaking-change-inventory.md) collects existing deprecated
+forms and pending core/diagnostic/CLI/extension decisions with their own
+migration and removal gates; it changes no current compatibility rule.
 
 ## Compatibility Goals
 

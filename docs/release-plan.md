@@ -323,6 +323,12 @@ Release readiness:
 ## `0.9` Stabilization Candidate
 
 The `0.9` line should reduce surprise before `1.0`.
+The [NF-122 inventory](0.9/breaking-change-inventory.md) names the current
+compatibility forms and pending core decisions with owning evidence, affected
+consumers and migration/rollback conditions. It preserves the 0.8 findings and
+0.1 / Draft boundary; listing a change does not accept its replacement or set a
+removal deadline. Migration/support preparation and final release review remain
+separate work; this inventory does not publish 0.9.
 
 Release readiness:
 

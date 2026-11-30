@@ -6,6 +6,16 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+### Added
+
+- Added NF-122's pre-1.0 change inventory: ten existing deprecated fields,
+  eighteen pending core contract decisions and eight experimental/out-of-core
+  groups, each with owning evidence, consumers, migration and rollback gates.
+  Mapped all seventeen manifest kinds and the semantic inventory's nineteen
+  Partial/Gap rows plus its deferred prompt-target field. Existing 0.8 findings,
+  manifest 0.1 / Draft, compatibility forms and independent version domains
+  remain unchanged; no removal deadline or new release is adopted.
+
 ## [0.8.0] - 2026-11-29
 
 Published Interoperability Review as a source milestone from

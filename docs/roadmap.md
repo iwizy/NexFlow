@@ -37,7 +37,11 @@ extension loading, a production runtime and broad conformance remain deferred.
 The [0.8 review](../release/0.8/review.md) remains ready-with-notes.
 
 The next release line is **0.9 Stabilization Candidate**; its work is not
-started by publication. The completed 0.8 source review provides a common corpus,
+started by publication. Its [NF-122 change inventory](0.9/breaking-change-inventory.md)
+now records remaining core decisions, all existing deprecated fields and
+experimental/out-of-core limits. Their migration/removal decisions remain
+pending; no manifest/package version or stable claim changes. The completed
+0.8 source review provides a common corpus,
 independent implementation comparison and explicit limitations/migration results.
 The specification version and Draft status were explicitly reviewed; neither
 the release number nor elapsed time predetermines the manifest version.

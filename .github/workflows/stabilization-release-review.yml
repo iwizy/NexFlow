@@ -5,6 +5,10 @@ on:
       - 'release/0.9/**'
       - 'docs/0.9/**'
       - 'rfcs/RFC-0026-stable-version-support-and-compatibility.md'
+      - 'rfcs/reviews/2026-12-01-stable-support-policy-adoption.*'
+      - 'docs/versioning.md'
+      - 'docs/compatibility.md'
+      - 'docs/governance.md'
       - 'scripts/release-0-9-*.mjs'
       - '.github/workflows/stabilization-release-review.yml'
   push:
@@ -13,6 +17,10 @@ on:
       - 'release/0.9/**'
       - 'docs/0.9/**'
       - 'rfcs/RFC-0026-stable-version-support-and-compatibility.md'
+      - 'rfcs/reviews/2026-12-01-stable-support-policy-adoption.*'
+      - 'docs/versioning.md'
+      - 'docs/compatibility.md'
+      - 'docs/governance.md'
       - 'scripts/release-0-9-*.mjs'
       - '.github/workflows/stabilization-release-review.yml'
 permissions:
@@ -43,7 +51,7 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund --update-notifier=false --proxy=false --https-proxy=false --registry=https://registry.npmjs.org/
           npm ci --prefix packages/validation --ignore-scripts --no-audit --no-fund --update-notifier=false --proxy=false --https-proxy=false --registry=https://registry.npmjs.org/
-      - name: Rehearse extracted source and retain the mandatory release blocker
+      - name: Verify adopted policy and rehearse extracted source
         shell: bash
         env:
           NEXFLOW_REHEARSAL_TARGET: ${{ matrix.target }}

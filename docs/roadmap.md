@@ -42,10 +42,11 @@ now records remaining core decisions, all existing deprecated fields and
 experimental/out-of-core limits. Their migration/removal decisions remain
 pending; no manifest/package version or stable claim changes.
 [NF-123 qualification](0.9/stabilization-qualification.md) adds retained-route
-migration and restoration observations while keeping the stable support-policy
-gate open for the final 0.9 review.
-0.9 [review preparation](../release/0.9/review.md) now includes Draft RFC-0026
-and native source archive rehearsals; policy adoption still blocks release.
+migration and restoration observations and recorded the originally open stable
+support-policy criterion for the subsequent 0.9 review.
+0.9 [review preparation](../release/0.9/review.md) now records explicit
+RFC-0026 adoption and native source archive rehearsals. Technical readiness
+retains notes and requires final-head CI; publication remains separate.
 The completed
 0.8 source review provides a common corpus,
 independent implementation comparison and explicit limitations/migration results.

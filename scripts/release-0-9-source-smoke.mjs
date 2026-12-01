@@ -61,10 +61,13 @@ try{
   execFileSync('git',['read-tree','HEAD'],{cwd:extracted,env});
   const run=args=>execFileSync(process.execPath,args,{cwd:extracted,env,encoding:'utf8',maxBuffer:16*1024*1024});
   run(['packages/validation/scripts/build.mjs']);run(['packages/cli/scripts/build.mjs']);
-  const checks=[];
+  const checks=[];let reviewOutcome=null;
   for(const file of ['scripts/validate-schemas.mjs','scripts/interoperability-corpus-smoke.mjs','scripts/stabilization-migrations-smoke.mjs','scripts/release-0-9-readiness-smoke.mjs']){
     const output=run([file]);checks.push({command:file,exitCode:0,outputSha256:sha(output)});
-    if(file.endsWith('release-0-9-readiness-smoke.mjs'))assert.equal(JSON.parse(output).releaseReady,false);
+    if(file.endsWith('release-0-9-readiness-smoke.mjs')){
+      reviewOutcome=JSON.parse(output);assert.equal(reviewOutcome.releaseReady,true);
+      assert.equal(reviewOutcome.policyAccepted,true);assert.equal(reviewOutcome.publicationAuthorized,false);
+    }
     if(file.endsWith('stabilization-migrations-smoke.mjs')){
       const result=JSON.parse(output);assert.equal(result.sourceRevision,revision);assert.equal(result.observations.length,24);assert.equal(result.rollback.length,6);
     }
@@ -78,7 +81,7 @@ try{
   const report={task:'NF-124',revision,target,environment:{platform:process.platform,architecture:process.arch,osRelease:os.release(),systemVersion,cpuClass:os.cpus()[0].model,node:process.versions.node,requestedRunner:runners[target],agreedOSMatches,cohort:agreedOSMatches?'declared-target-OS':'supplemental-host-drift'},
     sourceArchiveSha256:sha(archive),sourceArchiveBytes:archive.length,gitBlobs:tree.length,gitTree:git('rev-parse','HEAD^{tree}').toString().trim(),
     sourceBeforeAndAfter:'all Git blobs identical',prerequisites:'Locked dependencies and full Git objects provisioned separately; compiled outputs generated from extracted source',
-    checks,prepublicationRehearsal:true,publicDownloadVerified:false,nativePackageLifecycleVerified:false,osContainmentClaimed:false,signaturesVerified:false,releaseReady:false,publicationAuthorized:false};
+    checks,prepublicationRehearsal:true,publicDownloadVerified:false,nativePackageLifecycleVerified:false,osContainmentClaimed:false,signaturesVerified:false,releaseReady:reviewOutcome.releaseReady,releaseOutcome:reviewOutcome.releaseOutcome,policyAccepted:true,publicationAuthorized:false};
   mkdirSync(path.dirname(path.resolve(out)),{recursive:true});writeFileSync(out,JSON.stringify(report,null,2)+'\n');
-  console.log(JSON.stringify({target,revision,gitBlobs:tree.length,checks:checks.length,preparation:'passed',releaseReady:false}));
+  console.log(JSON.stringify({target,revision,gitBlobs:tree.length,checks:checks.length,preparation:'passed',releaseReady:reviewOutcome.releaseReady,publicationAuthorized:false}));
 }finally{rmSync(scratch,{recursive:true,force:true});}

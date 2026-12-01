@@ -333,16 +333,19 @@ separate work; this inventory does not publish 0.9.
 [NF-123 qualification](0.9/stabilization-qualification.md) exercises the
 retained Draft authoring routes and byte restoration, with unsafe/unsupported
 cases kept explicit. No replacement proposed by NF-122 is adopted by those
-tests. The stable-release support-policy criterion below remains pending
-owning core decisions, not passed by source CI; NF-124 must retain that gate
-when reviewing any proposed 0.9 source milestone.
+tests. NF-123 recorded the stable-support-policy criterion as pending; NF-124
+resolves it through the later explicit adoption and affected evidence below.
+Source CI never substitutes for that decision. The remaining included-contract
+choices for 1.0 stay separate.
 
-The [NF-124 review](../release/0.9/review.md) prepares concrete
-[Draft support rules](../rfcs/RFC-0026-stable-version-support-and-compatibility.md),
-source archive rehearsals and release notes. The policy criterion remains
-**blocked pending explicit revision-bound adoption**; preparation and green CI
-do not waive it or publish 0.9. The review separately identifies remaining 1.0
-contract decisions and optional implementation expansions.
+The [NF-124 review](../release/0.9/review.md) records the
+[explicit 2026-12-01 adoption](../rfcs/reviews/2026-12-01-stable-support-policy-adoption.md)
+of [RFC-0026 P1-P6](../rfcs/RFC-0026-stable-version-support-and-compatibility.md),
+synchronized support/version documents, source archive rehearsals and notes.
+The policy criterion is resolved through that real decision and affected
+qualification, not waived by CI. Technical source readiness remains scoped,
+with final-head CI and separate publication authority. Remaining 1.0 contract
+decisions and optional implementation expansions stay distinct.
 
 Release readiness:
 

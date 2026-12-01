@@ -2,6 +2,29 @@
 
 NexFlow compatibility is about preserving the meaning of manifests across tools and time.
 
+## Adopted Support Boundary
+
+[RFC-0026 P1-P6](../rfcs/RFC-0026-stable-version-support-and-compatibility.md)
+and its [2026-12-01 adoption](../rfcs/reviews/2026-12-01-stable-support-policy-adoption.md)
+define the future stable support/change policy. Current 0.1 Draft snapshots and
+published alpha packages keep their existing exact-snapshot and best-effort
+limits; no field is retired, input dialect introduced or runtime activated.
+
+A future stable scope must name its supported contracts and exclusions. Active
+correction support covers the latest patch of the latest minor in one maintained
+major, explicitly listed in the matrix; older patches/minors do not gain a
+backport promise. Compatible new minors preserve older supported input meaning.
+The next major requires a separate transition/retirement decision, not a silent
+EOL or indefinite parallel support. There is no SLA or invented response deadline.
+
+Deprecated forms need announced coexistence/removal conditions and migration/
+restoration evidence. Retaining a form is allowed; a stable breaking removal
+requires its own major/contract decision and the adopted compatibility window.
+Unknown policy or approval intent stops for review. Restoring bytes and their
+paired schemas does not restore grants or undo remote effects. Current D01-D10
+and C01-C18 dispositions still belong to their owning guides/decisions; policy
+adoption alone does not settle them or promise stable tooling.
+
 [Accepted RFC-0025](../rfcs/RFC-0025-reference-implementation-architecture.md)
 and its [revision-bound decision](../evaluation/architecture/revised/decision.json)
 select TypeScript/layout B for the developer architecture. The

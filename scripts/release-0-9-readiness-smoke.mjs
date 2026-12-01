@@ -20,10 +20,18 @@ assert.equal(git('rev-parse',e.sourceBaseline.revision+'^{tree}').toString().tri
 assert.equal(r.candidate.proposedTag,'v0.9.0');assert.equal(r.candidate.specVersion,'0.1');
 assert.equal(e.scope.manifestSpecVersion,'0.1');assert.equal(e.scope.specificationStatus,'Draft');
 assert.equal(e.scope.distribution,'repository-source');
-for(const key of ['newManifestDialect','newPackagePublication','newRuntime','publicationAuthorized','personalApprovalClaimed','independentHumanReviewClaimed'])assert.equal(e.scope[key],false,key);
+for(const key of ['newManifestDialect','newPackagePublication','newRuntime','publicationAuthorized','personalReleaseApprovalClaimed','independentHumanReviewClaimed'])assert.equal(e.scope[key],false,key);
+assert.equal(e.scope.policyAcceptanceRecorded,true);
+const synchronized=new Map(e.policy.synchronizedInputs.map(pin=>[pin.path,pin]));
+assert.deepEqual([...synchronized.keys()].sort(),['docs/compatibility-matrix.md','docs/compatibility.md','docs/governance.md','docs/versioning.md']);
+for(const pin of synchronized.values())assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
 for(const pin of e.sourceInputs){
   assert.equal(sha(git('show',e.sourceBaseline.revision+':'+pin.path)),pin.sha256,pin.path);
-  assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
+  // The explicitly adopted version/support document advances through its own
+  // exact review pin. All other baseline source/schema/tool/lock pins stay exact.
+  const advanced=synchronized.get(pin.path);
+  if(advanced)assert.equal(pin.path,'docs/versioning.md');
+  assert.equal(sha(read(pin.path)),advanced?.sha256??pin.sha256,pin.path);
 }
 assert.equal(e.sourceInputs.length,93);
 for(const pin of e.reviewInputs)assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
@@ -31,23 +39,36 @@ for(const p of e.prerequisites){
   git('merge-base','--is-ancestor',p.revision,e.sourceBaseline.revision);
   assert(p.ci.length>=11&&p.ci.every(c=>c.headSha===p.revision&&c.conclusion==='success'));
 }
-const proposal=read(e.policy.rfc).toString();
-assert.match(proposal,/^## Status\s+Draft\b/mu);
-assert.equal(e.policy.accepted,false);assert.equal(e.policy.maintainerDecision,null);
-assert.equal(sha(read(e.policy.rfc)),e.policy.proposalSha256);
-assert.equal(r.decision.outcome,'blocked');
-assert.equal(r.checks['compatibility-migrations'].status,'blocked');
-assert.equal(r.checks['rfc-governance'].status,'blocked');
-assert.deepEqual(r.blockers.map(b=>b.id),['stable-version-support-policy']);
+const currentRfc=read(e.policy.rfc),decision=json(e.policy.maintainerDecision);
+assert.match(currentRfc.toString(),/^## Status\s+Accepted\b/mu);
+assert.equal(e.policy.accepted,true);assert.equal(decision.status,'accepted');
+assert.equal(decision.acceptedBy,'Alexander Agafonov');assert.equal(decision.acceptedOn,'2026-12-01');
+assert.equal(decision.proposal.revision,'42fab29fb5ff14ab9d8f961481fa46a1e38f2a00');
+assert.equal(decision.proposal.path,e.policy.rfc);
+git('merge-base','--is-ancestor',decision.proposal.revision,'HEAD');
+const original=git('show',decision.proposal.revision+':'+decision.proposal.path);
+assert.equal(sha(original),decision.proposal.sha256);assert.equal(sha(original),e.policy.proposalSha256);
+const rules=bytes=>bytes.toString().split(/^## (?:Proposed|Adopted) Rules\n/mu)[1].split('## Ownership And Adoption\n')[0];
+assert.equal(rules(currentRfc),rules(original),'Adopted P1-P6 text must match the approved proposal');
+assert.equal(sha(Buffer.from(rules(currentRfc))),decision.proposal.policyTextSha256);
+assert.deepEqual(decision.proposal.rules,['P1','P2','P3','P4','P5','P6']);
+assert.equal(sha(currentRfc),e.policy.acceptedRfcSha256);
+assert.equal(decision.effectiveBoundary.releasePublicationAuthorized,false);
+assert.equal(decision.effectiveBoundary.stableCoreDecisionsAccepted,false);
+assert.equal(r.decision.outcome,'ready-with-notes');
+assert.equal(r.checks['compatibility-migrations'].status,'passed');
+assert.equal(r.checks['rfc-governance'].status,'passed');assert.deepEqual(r.blockers,[]);
 const plan=read('docs/release-plan.md').toString().replace(/\s+/gu,' ');
 assert.equal(e.releaseCriteria.length,5);
 for(const c of e.releaseCriteria){assert(plan.includes(c.criterion));assert(['passed','blocked'].includes(c.status));}
-assert.equal(e.releaseCriteria.filter(c=>c.status==='blocked').length,1);
+assert.equal(e.releaseCriteria.filter(c=>c.status==='blocked').length,0);
 assert.equal(e.releaseCriteria.at(-1).criterion,'version support and compatibility policy are ready for stable release');
-assert.equal(e.releaseCriteria.at(-1).status,'blocked');
-// The standard record must not advertise readiness while required checks block.
+assert.equal(e.releaseCriteria.at(-1).status,'passed');
+// Restoring a mandatory blocked check must still prevent a readiness claim.
 for(const outcome of ['ready','ready-with-notes']){
   const invalid=structuredClone(r);invalid.decision.outcome=outcome;
+  invalid.checks['compatibility-migrations'].status='blocked';
+  invalid.blockers=[{id:'stable-version-support-policy',summary:'Missing policy adoption'}];
   assert(!validate(invalid),'Blocked checks cannot become readiness notes');
 }
 const inventory=read('docs/0.9/breaking-change-inventory.md').toString();
@@ -74,5 +95,5 @@ assert.equal(retained.comparison.filter(c=>c.comparison==='different').length,5)
 assert.equal(e.retainedFindings.commonCases,141);assert.equal(e.retainedFindings.exactMatches,136);assert.equal(e.retainedFindings.outsideCommonScope,306);
 console.log(JSON.stringify({task:'NF-124',producerRevision:git('rev-parse','HEAD').toString().trim(),sourceBaseline:e.sourceBaseline.revision,
   evidenceSha256:sha(read('release/0.9/evidence.json')),policyProposalSha256:e.policy.proposalSha256,
-  preparationConsistent:true,releaseOutcome:r.decision.outcome,releaseReady:false,blockers:r.blockers,
+  preparationConsistent:true,releaseOutcome:r.decision.outcome,releaseReady:true,policyAccepted:true,blockers:r.blockers,
   manifestSpecVersion:'0.1',specificationStatus:'Draft',publicationAuthorized:false},null,2));

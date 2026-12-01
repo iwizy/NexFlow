@@ -1,7 +1,8 @@
 # 0.9 Stabilization Candidate Review
 
-NF-124, 2026-12-01. **Prepared; release blocked pending support-policy
-adoption.** Source input: `d554726af2e2877521473382a52021bb1c0f617c`, after
+NF-124, 2026-12-01. **Technical source readiness: ready-with-notes** after
+explicit support-policy adoption and affected qualification. Final-head CI and
+separate merge/publication authority remain required. Source input: `d554726af2e2877521473382a52021bb1c0f617c`, after
 NF-123 PR #167 and promotion PR #168. Review/CI producer revisions are recorded
 separately; this input commit is not substituted for their exact heads.
 
@@ -70,29 +71,36 @@ checks remain byte-exact and all three native targets are rerun on the repair.
 | --- | --- |
 | remaining breaking changes are listed | Passed for inventory: D01-D10, C01-C18, E01-E08 with owners/consumers/change gates. Listing does not accept a replacement. |
 | deprecations have migration notes | Passed for retained routes: owning guides, 24 observations, six file restorations and explicit ambiguity/unsupported results. No field removal date is invented. |
-| schemas, docs, examples, RFCs, and changelog are synchronized | Passed for this preparation: schema/example/implementation contracts unchanged; current docs and Draft RFC registry identify proposed versus accepted rules. |
+| schemas, docs, examples, RFCs, and changelog are synchronized | Passed: schema/example/implementation contracts unchanged; owning version/support documents, RFC/feature registries and changelog record explicit policy adoption while preserving current Draft limits. |
 | security and human-approval expectations are reviewed | Passed in the named source/static and exact evaluation-artifact scope, with dated dependency limits, existing owner and no fictional independent assurance. |
-| version support and compatibility policy are ready for stable release | **Blocked. RFC-0026 is Draft and has no explicit revision-bound adoption.** A proposal and green CI are not this decision. |
+| version support and compatibility policy are ready for stable release | Passed for the adopted policy: RFC-0026 P1-P6 accepted from exact proposal 42fab29 on 2026-12-01; owning support/version documents synchronized and affected checks verify that decision and unchanged rules. Actual 1.0 contract selection remains separate. |
 
 No mandatory criterion is moved to optional notes. The machine-readable
-[record](record.json) is `blocked`, with blocked governance/compatibility checks.
-The verifier rejects promoting it to `ready` or `ready-with-notes` while the
-policy blocker remains. CI success means the preparation/evidence is consistent,
-not that the release is approved.
+[record](record.json) is `ready-with-notes`: the prior policy blocker is resolved
+by actual authority, synchronized documents and affected qualification. The
+verifier binds the original proposal, exact adopted P1-P6 text and decision;
+restoring a blocked mandatory check still rejects a readiness claim. CI success
+and policy acceptance do not grant publication or certify stable core semantics.
+The original blocked preparation remains immutable at proposal revision 42fab29.
 
-## Concrete Policy Proposal For Maintainer Decision
+## Adopted Policy And Exact Maintainer Decision
 
 [RFC-0026](../../rfcs/RFC-0026-stable-version-support-and-compatibility.md)
-proposes P1-P6: explicit contract/scope identity, independent version domains,
+adopts P1-P6: explicit contract/scope identity, independent version domains,
 latest-corrective-patch support on one maintained stable line, no invented SLA,
 announced deprecation/removal conditions, fail-closed migration/rollback and
 explicit security correction/withdrawal treatment. Existing 0.1 forms remain.
 
-To unblock the 0.9 policy criterion, the maintainer must accept or amend that
-exact proposal in a written decision, synchronize the owning policy/support
-surfaces and rerun affected checks. Rejecting the proposal leaves the blocker
-open; it does not authorize weakening the release-plan criterion. This does not
-require accepting all other Draft RFCs or implementing optional experiments.
+Alexander Agafonov explicitly accepted the linked proposal unchanged on
+2026-12-01. The [decision](../../rfcs/reviews/2026-12-01-stable-support-policy-adoption.md)
+pins proposal `42fab29fb5ff14ab9d8f961481fa46a1e38f2a00`, its full SHA-256
+and exact P1-P6 bytes. Versioning, compatibility, governance and the support
+matrix are synchronized. The baseline versioning document advances under this
+specific adoption with an exact forward review pin; all other source/schema/
+implementation/lock inputs remain exact. Historical 0.7/0.8 verifiers preserve
+their original versioning bytes rather than attributing the new policy to old
+reviews. Current 0.9 checks qualify the adopted text separately. No other Draft
+RFC or optional experiment is accepted by this decision.
 
 ## Ownership And Transition To 1.0
 
@@ -102,20 +110,22 @@ Use the adopted single-maintainer policy revision
 Alexander Agafonov owns validation/CLI, security/dependencies and release/CI
 within those acknowledged best-effort limits. Future runtime ownership remains
 design-only; signing/distribution coordination supplies no key or certificate.
-This technical assessment is not a signature, personal approval or independent
-human review, and creates no responder or support-hours promise.
+This technical assessment is not a personal release signature or independent
+human review. The separate actual policy acceptance is recorded above; it
+creates no new responder, support-hours or publication promise.
 
 [Evidence](evidence.json) enumerates all C01-C18 blockers with their owning
 inventory titles. Before 1.0, select included scope/dialect/schema identity and
 claim vocabulary; settle meanings of included actor/definition/reference/graph/
 policy/provider/event/extension contracts; separately qualify any stable
 diagnostic/API/CLI promise. Excluded experiments need no automatic implementation.
-The current 0.9 blocker and these future 1.0 conditions remain distinct.
+The resolved 0.9 policy criterion and these future 1.0 conditions remain distinct.
 
 ## Release Actions Still Required
 
-1. Review and explicitly resolve RFC-0026 adoption; retain the exact proposal,
-   decision, policy/support synchronization and affected CI receipts.
+1. Verify the recorded RFC-0026 adoption, unchanged P1-P6 text, synchronized
+   policy/support documents and affected final-head CI receipts. Amendments
+   require a new explicit decision; the existing adoption is not re-requested.
 2. Reassess the exact final candidate and dated advisory inputs; merge reviewed
    preparation through develop, then promote develop to main with green CI.
 3. Obtain separate tag/publication authority. Use the reviewed source-only notes,

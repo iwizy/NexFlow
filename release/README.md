@@ -14,9 +14,10 @@ while keeping the record, check output, and review attached to the exact tag.
 
 NF-124's [review](0.9/review.md), [record](0.9/record.json) and
 [evidence](0.9/evidence.json) prepare a source-only milestone, still 0.1 Draft.
-Release status is **blocked pending explicit support-policy adoption**;
-[Draft RFC-0026](../rfcs/RFC-0026-stable-version-support-and-compatibility.md)
-is a concrete proposal, not an accepted rule. Native CI rehearses local source
+Technical review status is **ready-with-notes** after explicit
+[RFC-0026 adoption](../rfcs/reviews/2026-12-01-stable-support-policy-adoption.md).
+Current Draft/alpha support and all recorded limits remain. Final-head CI and
+separate release authority are still required. Native CI rehearses local source
 archives; [publication and real download verification](0.9/publication.md)
 remain separate actions. No 0.9 release, tag or package is published.
 

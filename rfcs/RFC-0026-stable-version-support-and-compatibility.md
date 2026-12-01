@@ -2,17 +2,18 @@
 
 ## Status
 
-Draft
+Accepted
 
-NF-124 proposal for maintainer review, 2026-12-01. No adoption, signature or
-stable contract is inferred from this file, CI, merge or a repository tag.
-The current 0.1 Draft contract and support policy remain in force. A separate
-written maintainer decision must name the exact proposal revision before the
-0.9 stable-support-policy release criterion can be marked passed.
+Alexander Agafonov directly accepted P1-P6 on 2026-12-01 from exact proposal
+`42fab29fb5ff14ab9d8f961481fa46a1e38f2a00`, SHA-256 `f88f352ef4f08b4adf627d240b74004987533a4b70d9994636f6ec7768a9564a`.
+The [adoption record](reviews/2026-12-01-stable-support-policy-adoption.md)
+binds the original proposal and unchanged rule text. Current manifest 0.1
+remains Draft; this adopts the support/change policy, not a stable core,
+implementation expansion, signing authority or release publication.
 
 ## Summary
 
-Propose a support and change policy for an explicitly selected future stable
+Adopt a support and change policy for an explicitly selected future stable
 core, while preserving the ten existing compatibility forms and all recorded
 draft limitations. Keep source releases, manifest language, schema artifacts,
 implementation/API, output, profile and claim versions independent.
@@ -39,7 +40,7 @@ The existing [versioning](../docs/versioning.md),
 proposed stable support boundary and removal conditions concrete; it does not
 silently replace those rules before adoption.
 
-## Proposed Rules
+## Adopted Rules
 
 ### P1: Name Every Supported Contract
 
@@ -155,7 +156,7 @@ is invented here.
 Adoption requires a written decision on an exact proposal commit, stating the
 accepted P1-P6 text, review mode/conflict, support limits and effective boundary.
 Then synchronize owning policy/support documents and the 0.9 review record;
-rerun affected checks. Acceptance of this policy would not accept every Draft
+rerun affected checks. Acceptance of this policy does not accept every Draft
 RFC, stabilize current diagnostics or settle C01-C18. Each included 1.0 contract
 still requires its own disposition and evidence before that release.
 
@@ -176,11 +177,11 @@ are already stable.
 
 ## Open Decisions
 
-- Explicit maintainer adoption of this revision and P1-P6.
 - C01-C18 dispositions for the contracts actually included in 1.0.
 - Exact future maintained line, schema artifact identity and stable claim
   boundary at the first stable publication; no invented current 1.0 support.
 
-The first item blocks the 0.9 policy-readiness criterion. The remaining items
-are mandatory before claiming the corresponding 1.0 scope; they are not
+The adoption decision is recorded above. Owning policy/support synchronization
+and affected qualification resolve the 0.9 policy criterion. The remaining
+items stay mandatory before claiming the corresponding 1.0 scope; they are not
 optional notes or automatic implementation tasks for every experiment.

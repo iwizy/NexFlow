@@ -1,0 +1,58 @@
+{
+  "formatVersion": "1",
+  "rfc": "RFC-0026",
+  "status": "accepted",
+  "acceptedBy": "Alexander Agafonov",
+  "acceptedOn": "2026-12-01",
+  "proposal": {
+    "revision": "42fab29fb5ff14ab9d8f961481fa46a1e38f2a00",
+    "path": "rfcs/RFC-0026-stable-version-support-and-compatibility.md",
+    "sha256": "f88f352ef4f08b4adf627d240b74004987533a4b70d9994636f6ec7768a9564a",
+    "policyTextSha256": "fc2132377cb2afd9ab2aa516adce40b5032f9679273c668822a4ff118e74de1d",
+    "policyTextBoundary": "Exact UTF-8 bytes after the Proposed/Adopted Rules heading and before Ownership And Adoption; no whitespace normalization.",
+    "rules": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ]
+  },
+  "authority": {
+    "basis": "direct-maintainer-acceptance-after-recommendation-of-this-exact-linked-proposal",
+    "scope": "Adopt RFC-0026 P1-P6 in the proposed form and synchronize owning support/version policy and the 0.9 review.",
+    "privateConversationCopied": false,
+    "otherPersonConsentInferred": false,
+    "cryptographicSignature": null
+  },
+  "reviewMode": {
+    "mode": "single-maintainer",
+    "adoptedPolicyRevision": "2cd3b442d4549f0e5c1cd4c4363f9449796010df",
+    "conflict": "Sole project maintainer accepting policy for own project; no independent assurance claimed.",
+    "independentHumanReviewClaimed": false
+  },
+  "effectiveBoundary": {
+    "policyAccepted": true,
+    "currentManifestSpecVersion": "0.1",
+    "specificationStatus": "Draft",
+    "currentStableProductSupportInstantiated": false,
+    "existingDeprecatedFormsRemoved": false,
+    "newSchemaOrImplementationContract": false,
+    "stableCoreDecisionsAccepted": false,
+    "newSigningOrOperationalAuthority": false,
+    "releasePublicationAuthorized": false
+  },
+  "owningSurfaces": [
+    "docs/versioning.md",
+    "docs/compatibility.md",
+    "docs/governance.md",
+    "docs/compatibility-matrix.md"
+  ],
+  "nextSteps": [
+    "Synchronize owning policy/support documents and registry statuses.",
+    "Repeat affected qualification and exact-head CI before claiming 0.9 technical readiness.",
+    "Retain all 1.0 scope/semantic gates and source-only limitations.",
+    "Keep merge/main promotion and publication under separate authority."
+  ]
+}

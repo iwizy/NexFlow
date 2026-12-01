@@ -21,9 +21,10 @@ interoperability, retained differences and migration.
 
 ## Status
 
-The [0.9 source review](release/0.9/review.md) is prepared with an explicit
-support-policy adoption blocker. Its Draft proposal and successful source
-checks do not publish a release or make the core stable.
+The [0.9 source review](release/0.9/review.md) records the explicit adoption of
+[RFC-0026](rfcs/RFC-0026-stable-version-support-and-compatibility.md) and technical
+readiness with retained limitations. Final candidate CI, merge and publication
+remain separate; manifest 0.1 stays Draft.
 
 Latest published release: [GitHub release history](https://github.com/iwizy/NexFlow/releases/latest).
 Current source release: [**`v0.8.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.8.0).

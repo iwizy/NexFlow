@@ -6,18 +6,18 @@
     "specVersion": "0.1",
     "proposedTag": "v0.9.0",
     "commit": "d554726af2e2877521473382a52021bb1c0f617c",
-    "evaluatedAt": "2026-12-01T09:03:12.659851+00:00",
+    "evaluatedAt": "2026-12-01T09:38:22.205899+00:00",
     "changelog": "release-notes.md"
   },
   "decision": {
-    "outcome": "blocked",
-    "decidedBy": "NF-124 technical preparation for maintainer review; no personal acceptance claimed",
-    "rationale": "Four release-plan criteria have scoped evidence. The mandatory stable-support-policy criterion is blocked because RFC-0026 remains an unadopted proposal. Successful CI and source-only labeling cannot waive that gate."
+    "outcome": "ready-with-notes",
+    "decidedBy": "NF-124 technical review under the separately recorded maintainer policy adoption; no publication approval claimed",
+    "rationale": "All five 0.9 release-plan criteria have scoped evidence. Alexander Agafonov adopted RFC-0026 P1-P6 from exact proposal 42fab29; owning support/version documents and affected checks verify that real decision. Source-only Draft scope, retained findings and separate final-cut publication remain explicit."
   },
   "checks": {
     "documentation": {
       "status": "passed",
-      "summary": "Prepared review, proposal, labels, notes, owners and release/1.0 boundaries are synchronized; adoption is not claimed.",
+      "summary": "Current guides, support/version policy, RFC status, registry and notes are synchronized; adoption is bound to the exact approved proposal.",
       "evidence": [
         {
           "type": "document",
@@ -64,8 +64,8 @@
       ]
     },
     "rfc-governance": {
-      "status": "blocked",
-      "summary": "RFC-0026 is Draft; separate written adoption on an exact proposal revision is missing.",
+      "status": "passed",
+      "summary": "Direct maintainer adoption of RFC-0026 P1-P6 is recorded on exact proposal 42fab29 with disclosed single-maintainer review and no independent/release signature claim.",
       "evidence": [
         {
           "type": "document",
@@ -76,8 +76,8 @@
       ]
     },
     "compatibility-migrations": {
-      "status": "blocked",
-      "summary": "The mandatory stable-release version-support/compatibility policy criterion is not passed until its owning adoption and synchronized policy evidence.",
+      "status": "passed",
+      "summary": "Adopted stable support/change policy and synchronized owning documents resolve the mandatory 0.9 policy criterion. Current 0.1 Draft forms, actual migration/rollback limits and future 1.0 contract gates remain.",
       "evidence": [
         {
           "type": "document",
@@ -119,15 +119,8 @@
     "Affected build-only glob remains; scoped applicability is not a repair or general npm safety claim.",
     "New native package lifecycle, trusted signing/notarization and complete native/CPE vulnerability coverage are not established.",
     "Local source rehearsals are not verification of public downloadable release bytes.",
-    "Single-maintainer technical review; no personal signature, independent human audit, SLA, fixed hours or new responder.",
+    "Explicit policy adoption with single-maintainer technical review; no cryptographic/release signature, independent human audit, SLA, fixed hours or new responder.",
     "No release/tag/package publication authority."
   ],
-  "blockers": [
-    {
-      "id": "stable-version-support-policy",
-      "summary": "Explicit revision-bound adoption of RFC-0026 and synchronized owning policy/support evidence are required before the 0.9 stable-policy criterion can pass.",
-      "owner": "Alexander Agafonov",
-      "evidence": "../../rfcs/RFC-0026-stable-version-support-and-compatibility.md"
-    }
-  ]
+  "blockers": []
 }

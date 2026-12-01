@@ -2,10 +2,10 @@
 
 Preparation only. No tag, release, upload or paid infrastructure is authorized.
 
-1. Resolve the mandatory support-policy adoption blocker on the exact RFC-0026
-   proposal revision. Synchronize version/support documents and update the
-   blocked readiness record only from that real decision and affected evidence.
-   Successful source CI cannot override it.
+1. Verify the already adopted RFC-0026 proposal revision, exact P1-P6 bytes and
+   dated maintainer decision. Check synchronized version/support documents and
+   affected evidence; changed policy scope requires its own new decision. Do not
+   re-request the recorded adoption or replace it with a CI/merge inference.
 2. Reconcile the exact approved candidate with the source/input pins and current
    advisory policy. Changed artifacts, dependency/caller/target or authority
    inputs require affected qualification. Preserve all prior failures and dates.

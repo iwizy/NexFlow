@@ -4,7 +4,7 @@
   "sourceBaseline": {
     "revision": "d554726af2e2877521473382a52021bb1c0f617c",
     "tree": "2ec5ce89a81886ed5665e3d0290ed74ad5429bfd",
-    "scope": "Merged NF-123 source input, not a substitute for the later review/CI producer revision"
+    "scope": "Merged NF-123 implementation/schema/tool/lock baseline, not a later review/CI producer revision. Versioning documentation advances under the exact adopted-policy forward pin; other baseline inputs remain exact."
   },
   "scope": {
     "distribution": "repository-source",
@@ -15,8 +15,9 @@
     "newPackagePublication": false,
     "newRuntime": false,
     "publicationAuthorized": false,
-    "personalApprovalClaimed": false,
-    "independentHumanReviewClaimed": false
+    "independentHumanReviewClaimed": false,
+    "personalReleaseApprovalClaimed": false,
+    "policyAcceptanceRecorded": true
   },
   "sourceInputs": [
     {
@@ -395,43 +396,43 @@
   "reviewInputs": [
     {
       "path": "README.md",
-      "sha256": "8fc99fa3819e8e9b10c35a99762166624e12cd74c7c8f245a6fefb2ae4394c70"
+      "sha256": "63a9237dbcc4c14e87ff7d6b6357ad24099b7dc67b090672967d52c6e8708c9d"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "f8ed1685b864e74a1b2d701e69ab53d891bf1931ccf3e2be041b7a637438c3b3"
+      "sha256": "b2467ee246c8a85160102868eb994605df2c6ece2e182abc0f0c881737e88856"
     },
     {
       "path": "rfcs/README.md",
-      "sha256": "90c66150cf9d7e4cb3c2c616cb01afc1cfc874514b5e2532e293329b3815c3f6"
+      "sha256": "9119fdb14ec77a13d3174f32f84041362db91d2fb2a4bdf2233526114a6eb2ff"
     },
     {
       "path": "rfcs/RFC-0026-stable-version-support-and-compatibility.md",
-      "sha256": "f88f352ef4f08b4adf627d240b74004987533a4b70d9994636f6ec7768a9564a"
+      "sha256": "d78141c3e867c67b344df192449987a5c731c3dc76a58f9bd7ad743c4241b9b7"
     },
     {
       "path": "docs/feature-status-registry.md",
-      "sha256": "8451b2756f840050f96e3498d6838c6574cc11553f82ed78a3346fbf86f6967a"
+      "sha256": "3b724e2a07170b4600af2353ea439bf4fe4553cf86c1ccb0c2f9094f572824d8"
     },
     {
       "path": "docs/index.md",
-      "sha256": "c0251a6e5eae94191b1e6dc456b461a8b64d3b4ff18ce5bca85c85e40dfbcda1"
+      "sha256": "3e741001f3b3ed1ec404fbbb1b71c5a5ab0546258bc514c737e3d9184e261e0f"
     },
     {
       "path": "docs/roadmap.md",
-      "sha256": "0d139d110adac59d748c18283fcb8eb77cb6446a5744bbaa092f030971193608"
+      "sha256": "da694ec8e841c2a9b199ccee6fdb398da5fabbf120bf286614dbf6780ba71169"
     },
     {
       "path": "docs/release-plan.md",
-      "sha256": "ac332a22a2fb18bdb03b3aaa5ae8ef5e021c43dc509221543afea6c09ec8ce1b"
+      "sha256": "78b973b92951ebde1d6b50096aa0a2199873842898b7365374a535bcf7a24e7d"
     },
     {
       "path": "docs/compatibility-matrix.md",
-      "sha256": "591d0853b80092f1fa9481b63f62c198f88384f7d2ae34371b866b463650d993"
+      "sha256": "2043e5d1017235ef8a616ee843ec2228d57e112580403842305385f00dcd8263"
     },
     {
       "path": "docs/0.9/version-decision.md",
-      "sha256": "dbf29ca9df24df063aaa4a0b4f9518282a2f095bfa8f78550480646b2eb4e179"
+      "sha256": "26232da38853ccf52b934b630ef2449188ef43c61f4981ff5c3814770feac813"
     },
     {
       "path": "fixtures/stabilization/migrations.json",
@@ -439,35 +440,35 @@
     },
     {
       "path": "release/README.md",
-      "sha256": "5844ed4d7fac55cdb2e89d02949e7ae9c004e12eab7977c4f227844bbc7e85e9"
+      "sha256": "fe96ef47697be692ea0f3303448c4c7580a61bac4afe6ce3221d6c125133d5e1"
     },
     {
       "path": "release/0.9/review.md",
-      "sha256": "b7d5a83bfb0c9c3049b9d8f5ea41f26b333fe64440e91ca6bb4119fd318c137e"
+      "sha256": "c85bd92fa65a0d429c24852fc254c99f7b32d8347cab806b36ed7e53d48a696e"
     },
     {
       "path": "release/0.9/record.json",
-      "sha256": "f52ebbc538255d8606d7b88d7e6b9dbed509cc4fb5df6e2e81967ab7d9310023"
+      "sha256": "76f24486076d9a5968a1f7f6b6df574836287ecbf1e054410f12ec9b0f353bd8"
     },
     {
       "path": "release/0.9/release-notes.md",
-      "sha256": "6d3c2f1395b8230244ddf296d0babf464147abc8a3402ced5634e61bc5fc5ba3"
+      "sha256": "3ad5595eb6338429c754e3482c11d7ecf7a96f13b9a04b2fa2e77bdce621eb4c"
     },
     {
       "path": "release/0.9/publication.md",
-      "sha256": "34130e6751723216c9b7b4c13805f3b398fb129a692f8469bb022bcd817ab179"
+      "sha256": "7f950375f0cf89d595c19cba77e41960d14287769476d20416d06f4d63ca9dd3"
     },
     {
       "path": "scripts/release-0-9-readiness-smoke.mjs",
-      "sha256": "003df2752ecce49310a23083a193691b801375d578e0e0c75b0b3c8f71b5ea94"
+      "sha256": "1784d1c2da6b443a1406eb534219f90136adf764ce7eb71fa8c22f4382ea511f"
     },
     {
       "path": "scripts/release-0-9-source-smoke.mjs",
-      "sha256": "92cf717dac0582e97237566d0d28b3ea53d351db9bbef6cae70c1145c0221754"
+      "sha256": "ba9ed90a225121fd2760241f11c86695bc3e97e7bb22474203805be52e30e435"
     },
     {
       "path": ".github/workflows/stabilization-release-review.yml",
-      "sha256": "be31f52f1ba7f58f7e0e5e34d3b91cc639b835cf91019ba675989fd30350e231"
+      "sha256": "22d8b3b5175dd1f11f72e2b3b6905634ee37fa13764109526c854b851f92b7db"
     },
     {
       "path": "release/0.9/inputs/nf123-package-checks.json",
@@ -484,14 +485,63 @@
     {
       "path": "release/0.9/inputs/nf123-provenance.json",
       "sha256": "689ad731378712949a91e12aaed381b3b037cd32d84e0608bff60ba4f4445ba1"
+    },
+    {
+      "path": "docs/versioning.md",
+      "sha256": "2a2a2cfc27971e89705f743fe44aa6bbcd9460d2cc3253abc34cee91ca54a16f"
+    },
+    {
+      "path": "docs/compatibility.md",
+      "sha256": "8c326a6f35e608a533e9112f249bfacb13efac41b338bf38e2ac80c0281f54cf"
+    },
+    {
+      "path": "docs/governance.md",
+      "sha256": "3fb6358f70819940f653715c0299db03e30c547e41773225bb7fad8c4fae3ce7"
+    },
+    {
+      "path": "rfcs/reviews/2026-12-01-stable-support-policy-adoption.md",
+      "sha256": "999ecdaafcd6b6205e5f422567aa22a54ebf67b910edea53db33921614eb7317"
+    },
+    {
+      "path": "rfcs/reviews/2026-12-01-stable-support-policy-adoption.json",
+      "sha256": "2661f875330c391284d784356fc95076b077b241caff81829b7013f88d71f4ef"
+    },
+    {
+      "path": "scripts/release-0-7-readiness-smoke.mjs",
+      "sha256": "0640aa336f9ecfe0e9dbd04f57f06fe19744151e4b9f271f4e22a3be10482b4f"
+    },
+    {
+      "path": "scripts/release-0-8-readiness-smoke.mjs",
+      "sha256": "04daa7c24f2ee2b2bffc80cf7a51c2f5e4cef03af067b9e84e280ee0a3ef9480"
     }
   ],
   "policy": {
     "rfc": "rfcs/RFC-0026-stable-version-support-and-compatibility.md",
     "proposalSha256": "f88f352ef4f08b4adf627d240b74004987533a4b70d9994636f6ec7768a9564a",
-    "accepted": false,
-    "maintainerDecision": null,
-    "requiredCriterion": "version support and compatibility policy are ready for stable release"
+    "accepted": true,
+    "maintainerDecision": "rfcs/reviews/2026-12-01-stable-support-policy-adoption.json",
+    "requiredCriterion": "version support and compatibility policy are ready for stable release",
+    "proposalRevision": "42fab29fb5ff14ab9d8f961481fa46a1e38f2a00",
+    "acceptedRfcSha256": "d78141c3e867c67b344df192449987a5c731c3dc76a58f9bd7ad743c4241b9b7",
+    "synchronizedInputs": [
+      {
+        "path": "docs/versioning.md",
+        "sha256": "2a2a2cfc27971e89705f743fe44aa6bbcd9460d2cc3253abc34cee91ca54a16f"
+      },
+      {
+        "path": "docs/compatibility.md",
+        "sha256": "8c326a6f35e608a533e9112f249bfacb13efac41b338bf38e2ac80c0281f54cf"
+      },
+      {
+        "path": "docs/governance.md",
+        "sha256": "3fb6358f70819940f653715c0299db03e30c547e41773225bb7fad8c4fae3ce7"
+      },
+      {
+        "path": "docs/compatibility-matrix.md",
+        "sha256": "2043e5d1017235ef8a616ee843ec2228d57e112580403842305385f00dcd8263"
+      }
+    ],
+    "effectiveBoundary": "Adopted future stable support/change policy; current 0.1 Draft, experimental tooling and all 1.0 contract gates retained. No release publication authority."
   },
   "releaseCriteria": [
     {
@@ -516,7 +566,7 @@
     },
     {
       "criterion": "version support and compatibility policy are ready for stable release",
-      "status": "blocked",
+      "status": "passed",
       "evidence": "review.md"
     }
   ],

@@ -127,6 +127,11 @@ unsupported cases and differences; a verified report is not a conformance pass.
 For the 0.8 source review and its subsequent maintenance, also run
 `node scripts/release-0-8-readiness-smoke.mjs` and follow the
 [release review](release/0.8/review.md) and its publication boundary.
+For the 0.9 source review and maintenance, also run
+`node scripts/stabilization-migrations-smoke.mjs` and
+`node scripts/release-0-9-readiness-smoke.mjs`. Preserve frozen evidence and
+separate current documentation from the exact published
+[0.9 source verification](release/0.9/publication-result.md).
 
 Root maintenance checks require Node.js 20 or newer. The validator checks schema
 JSON and example YAML syntax, rejects aliases and duplicate mapping keys, verifies manifest-kind

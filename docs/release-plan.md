@@ -1,6 +1,6 @@
 # Release Plan
 
-Current source release: [**`v0.8.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.8.0).
+Current source release: [**`v0.9.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.9.0).
 
 NexFlow is specification-first. Releases describe specification maturity, validation coverage, examples, governance, and future implementation boundaries. They do not imply that a runtime engine exists.
 
@@ -14,7 +14,7 @@ The completed NF-103 review and [v0.4.0 publication receipt](../release/0.4-publ
 cover the released source/decision/evidence milestone. The separate
 [0.5 CLI implementation profile](0.5-cli-contract.md) led to the published
 [v0.5.0-alpha.1](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1)
-CLI/library preview. The 0.6, 0.7 and 0.8 source milestones have their own release
+CLI/library preview. The 0.6, 0.7, 0.8 and 0.9 source milestones have their own release
 reviews and public-download verification. Project signing/notarization remains
 unperformed; architecture or scope adoption alone is not a release decision.
 
@@ -55,9 +55,10 @@ backdate releases, or rewrite published history.
 `2026-10-01`. `v0.4.0` runtime decision readiness was separately published and
 download-verified on `2026-10-28`. `v0.5.0-alpha.1` was published on
 `2026-11-12`, `v0.6.0` on `2026-11-15`, `v0.7.0` on `2026-11-26`,
-and `v0.8.0` on `2026-11-29`. The next line is `0.9` Stabilization Candidate;
-publication does not start its implementation. The
-[0.8 publication receipt](https://github.com/iwizy/NexFlow/releases/download/v0.8.0/PUBLICATION.json)
+`v0.8.0` on `2026-11-29`, and `v0.9.0` on `2026-12-01`. The next line is
+`1.0` Stable Core Specification; publication does not start its tasks or accept
+its remaining contract decisions. The
+[0.9 publication receipt](https://github.com/iwizy/NexFlow/releases/download/v0.9.0/PUBLICATION.json)
 records exact source/archive/native-check results.
 The [0.2 review packet](../release/0.2-release-review.md) and
 [0.3 review packet](../release/0.3-release-review.md) map the existing evidence
@@ -73,7 +74,7 @@ reviews keep their original outcomes. Completing that milestone does not make
 the repository prototype or beta checklist an installable `0.5` CLI.
 
 Repository release tags and manifest `specVersion` are separate identifiers.
-The published snapshots through `v0.8.0` continue to accept only
+The published snapshots through `v0.9.0` continue to accept only
 `specVersion: "0.1"`; they do not introduce corresponding new manifest dialects.
 See [Versioning](versioning.md).
 
@@ -345,7 +346,11 @@ synchronized support/version documents, source archive rehearsals and notes.
 The policy criterion is resolved through that real decision and affected
 qualification, not waived by CI. Technical source readiness remains scoped,
 with final-head CI and separate publication authority. Remaining 1.0 contract
-decisions and optional implementation expansions stay distinct.
+decisions and optional implementation expansions stay distinct. The separately
+authorized [v0.9.0 publication](../release/0.9/publication-result.md) records
+the exact released source and real archive checks on all three native targets.
+Prepared review files remain historical; no new dialect, package, runtime or
+full conformance claim follows from publication.
 
 Release readiness:
 

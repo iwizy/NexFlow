@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Verify the prepared review. A passing verifier is not a release approval.
+// Verify the published review snapshot and unchanged current source contracts.
+// Passing this historical verifier grants no future release authority.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
@@ -22,9 +23,16 @@ assert.equal(e.scope.manifestSpecVersion,'0.1');assert.equal(e.scope.specificati
 assert.equal(e.scope.distribution,'repository-source');
 for(const key of ['newManifestDialect','newPackagePublication','newRuntime','publicationAuthorized','personalReleaseApprovalClaimed','independentHumanReviewClaimed'])assert.equal(e.scope[key],false,key);
 assert.equal(e.scope.policyAcceptanceRecorded,true);
+const publishedReview='c7e9e06c062450ac02faea63423bb35e5c64490c';
+git('merge-base','--is-ancestor',publishedReview,'HEAD');
+const reviewed=file=>git('show',publishedReview+':'+file);
 const synchronized=new Map(e.policy.synchronizedInputs.map(pin=>[pin.path,pin]));
 assert.deepEqual([...synchronized.keys()].sort(),['docs/compatibility-matrix.md','docs/compatibility.md','docs/governance.md','docs/versioning.md']);
-for(const pin of synchronized.values())assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
+for(const pin of synchronized.values()){
+  assert.equal(sha(reviewed(pin.path)),pin.sha256,pin.path);
+  // Only the non-normative current-release matrix summary advances.
+  if(pin.path!=='docs/compatibility-matrix.md')assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
+}
 for(const pin of e.sourceInputs){
   assert.equal(sha(git('show',e.sourceBaseline.revision+':'+pin.path)),pin.sha256,pin.path);
   // The explicitly adopted version/support document advances through its own
@@ -34,7 +42,13 @@ for(const pin of e.sourceInputs){
   assert.equal(sha(read(pin.path)),advanced?.sha256??pin.sha256,pin.path);
 }
 assert.equal(e.sourceInputs.length,93);
-for(const pin of e.reviewInputs)assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
+// Current release summaries advance after publication; original reviewed bytes
+// remain exact Git blobs. All other review inputs stay byte-exact today.
+const forwardStatus=new Set(['README.md','CHANGELOG.md','docs/index.md','docs/roadmap.md','docs/release-plan.md','docs/compatibility-matrix.md','release/README.md','scripts/release-0-9-readiness-smoke.mjs']);
+for(const pin of e.reviewInputs){
+  assert.equal(sha(reviewed(pin.path)),pin.sha256,pin.path);
+  if(!forwardStatus.has(pin.path))assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
+}
 for(const p of e.prerequisites){
   git('merge-base','--is-ancestor',p.revision,e.sourceBaseline.revision);
   assert(p.ci.length>=11&&p.ci.every(c=>c.headSha===p.revision&&c.conclusion==='success'));
@@ -94,6 +108,6 @@ const retained=json('docs/0.8/nf-120-evidence/summary.json');
 assert.equal(retained.comparison.filter(c=>c.comparison==='different').length,5);
 assert.equal(e.retainedFindings.commonCases,141);assert.equal(e.retainedFindings.exactMatches,136);assert.equal(e.retainedFindings.outsideCommonScope,306);
 console.log(JSON.stringify({task:'NF-124',producerRevision:git('rev-parse','HEAD').toString().trim(),sourceBaseline:e.sourceBaseline.revision,
-  evidenceSha256:sha(read('release/0.9/evidence.json')),policyProposalSha256:e.policy.proposalSha256,
+  reviewedReleaseRevision:publishedReview,evidenceSha256:sha(read('release/0.9/evidence.json')),policyProposalSha256:e.policy.proposalSha256,
   preparationConsistent:true,releaseOutcome:r.decision.outcome,releaseReady:true,policyAccepted:true,blockers:r.blockers,
   manifestSpecVersion:'0.1',specificationStatus:'Draft',publicationAuthorized:false},null,2));

@@ -330,6 +330,13 @@ consumers and migration/rollback conditions. It preserves the 0.8 findings and
 removal deadline. Migration/support preparation and final release review remain
 separate work; this inventory does not publish 0.9.
 
+[NF-123 qualification](0.9/stabilization-qualification.md) exercises the
+retained Draft authoring routes and byte restoration, with unsafe/unsupported
+cases kept explicit. No replacement proposed by NF-122 is adopted by those
+tests. The stable-release support-policy criterion below remains pending
+owning core decisions, not passed by source CI; NF-124 must retain that gate
+when reviewing any proposed 0.9 source milestone.
+
 Release readiness:
 
 - remaining breaking changes are listed

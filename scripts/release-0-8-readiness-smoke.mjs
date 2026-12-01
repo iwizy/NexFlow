@@ -36,7 +36,10 @@ git('merge-base','--is-ancestor',source,'HEAD');
 assert.equal(git('rev-parse',source+'^{tree}'),evidence.sourceTree);
 for(const pin of evidence.sourceInputs){
   assert.equal(digest(execFileSync('git',['show',source+':'+pin.path])),pin.sha256,pin.path);
-  assert.equal(digest(readFileSync(pin.path)),pin.sha256,pin.path);
+  // Advisory applicability is dated evidence. Preserve the reviewed policy's
+  // exact Git bytes; a newer policy is qualified by its own current collector,
+  // never retroactively attributed to this historical 0.8 review.
+  if(pin.path!=='scripts/test/reference-security-policy.json')assert.equal(digest(readFileSync(pin.path)),pin.sha256,pin.path);
 }
 for(const pin of evidence.reviewInputs){
   // Preserve the reviewed text as a Git blob; later current-status documentation
@@ -101,7 +104,7 @@ assert.deepEqual(packages.artifacts,boundaries.artifacts);
 const npm=json(dir+'security/npm-security.json');
 assert.equal(npm.sourceRevision,source);assert.equal(npm.outcome,'qualified-with-bounded-tooling-risks');
 assert.deepEqual(npm.unresolved,[]);assert.equal(npm.graphs.length,5);
-assert.equal(npm.scanner.policySha256,digest(readFileSync('scripts/test/reference-security-policy.json')));
+assert.equal(npm.scanner.policySha256,digest(execFileSync('git',['show',source+':scripts/test/reference-security-policy.json'])));
 const python=json(dir+'security/python-advisories.json');
 assert.equal(python.sourceRevision,source);assert.equal(python.packages.length,9);
 assert.equal(python.lockSha256,digest(readFileSync('evaluation/prototypes/python/requirements.lock')));

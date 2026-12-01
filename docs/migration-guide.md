@@ -10,6 +10,12 @@ provide an automatic migration command. A concrete migration must identify its
 accepted decision, exact source and target revisions, affected version domain,
 support window, validation evidence, and rollback boundary.
 
+For concrete qualification of existing 0.1 Draft routes, see
+[NF-123 migration and rollback results](0.9/stabilization-qualification.md).
+That record retains the historical credential-policy incompatibility and the
+open stable-core support decisions. It does not announce a new language change
+or provide an automatic converter.
+
 ## When A Migration Record Is Required
 
 Use a migration record when a change does any of the following:

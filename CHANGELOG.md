@@ -8,6 +8,15 @@ This project follows a specification-first process. Breaking changes must includ
 
 ### Added
 
+- Recorded explicit 2026-12-01 acceptance of RFC-0026 P1-P6 from proposal
+  42fab29, preserving the approved rule bytes and bounded single-maintainer
+  support. Synchronized versioning, compatibility, governance and registries;
+  resolved the 0.9 policy criterion while retaining 0.1 Draft, all 1.0 contract
+  decisions, historical failures and separate publication authority.
+- Prepared NF-124's source-bound 0.9 review, source archive rehearsal on three
+  native targets, release notes and publication procedure. Manifest 0.1 / Draft,
+  current support and retained failures stay unchanged. Corrected the credential
+  migration's inventory citation to C09 without changing its test values or oracle.
 - Added NF-123 qualification of retained 0.1 Draft authoring migrations:
   24 schema observations covering all ten deprecations, six byte-exact file
   restorations, the historical credential-policy rejection and explicit

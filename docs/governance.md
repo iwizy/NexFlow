@@ -96,6 +96,16 @@ Breaking changes require:
 
 Deprecated fields should remain documented for at least one minor spec cycle unless they create an unsafe ambiguity.
 
+The adopted [RFC-0026](../rfcs/RFC-0026-stable-version-support-and-compatibility.md)
+and [exact decision](../rfcs/reviews/2026-12-01-stable-support-policy-adoption.md)
+make the future stable boundary explicit: announced coexistence/migration and
+restoration conditions, at least one subsequent compatible minor specification
+cycle before announced removal, and an owning breaking-major/contract decision.
+An explicitly reviewed unsafe ambiguity may require immediate containment;
+its compatibility/security impact must still be recorded. No existing 0.1
+deprecation is automatically removed at 0.9 or 1.0. Best-effort ownership remains
+unchanged, with no new SLA, backup responder or signing authority.
+
 Deprecation notices should include:
 
 - replacement field or pattern

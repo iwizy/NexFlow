@@ -1,0 +1,268 @@
+{
+  "task": "NF-107",
+  "sourceRevision": "74c4e4ccd407a577a269245ed5a61810346d11e4",
+  "node": "26.13.1",
+  "npm": "11.20.0",
+  "environment": {
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "artifacts": [
+    {
+      "name": "@nexflow/validation",
+      "version": "0.5.0-alpha.1",
+      "file": "nexflow-validation-0.5.0-alpha.1.tgz",
+      "sha256": "6b37d9c947fde20d0f401704ae3deb5bec029b0048576962e87875571680c1c7",
+      "bytes": 356742,
+      "schemaIndex": "nexflow-validation-0.5.0-alpha.1.schemas.json",
+      "schemaIndexSha256": "0050cbef09aafe2cc753f4072dc194534b6d60c3952bb3f1ae384bcbcf56a9d9",
+      "files": 577,
+      "inventorySha256": "1794a96ce33fe5f2b75e06513740305aa22f87195443d4c3f37d774f832c508e"
+    },
+    {
+      "name": "@nexflow/cli",
+      "version": "0.5.0-alpha.1",
+      "file": "nexflow-cli-0.5.0-alpha.1.tgz",
+      "sha256": "d0f4f0c58caef9a87b0f0b781c952ca2f9c59a273dad63fbdd8a59e33766b9d7",
+      "bytes": 400694,
+      "schemaIndex": "nexflow-cli-0.5.0-alpha.1.schemas.json",
+      "schemaIndexSha256": "b1c86febf4a308d5a0d8e4cf700418635cc9499de23b8058dac83bf1380ec6e7",
+      "files": 619,
+      "inventorySha256": "c0d1cec2dd90d8064ed2d86457f757f827f796cce6ef6c96d9d09d2cd564b3ec"
+    }
+  ],
+  "verifierSha256": "b4ec5f714948f142fb33b357bec47ed4fa14631c9b737c0e71b5f0037e026eac",
+  "provenanceSha256": "689ad731378712949a91e12aaed381b3b037cd32d84e0608bff60ba4f4445ba1",
+  "records": [
+    {
+      "name": "two clean builds produce identical actual tarballs and provenance",
+      "result": "passed"
+    },
+    {
+      "name": "detached checksums, indexes and archive inventories match exact bytes",
+      "result": "passed"
+    },
+    {
+      "name": "archive preflight rejects duplicate paths and links before extraction",
+      "result": "passed"
+    },
+    {
+      "name": "offline clean npm install from empty cache: validation",
+      "result": "passed"
+    },
+    {
+      "name": "installed inventory and offline schema closure: validation",
+      "result": "passed"
+    },
+    {
+      "name": "shipped verifier runs without network or write effects: validation",
+      "result": "passed"
+    },
+    {
+      "name": "offline clean npm install from empty cache: cli",
+      "result": "passed"
+    },
+    {
+      "name": "installed inventory and offline schema closure: cli",
+      "result": "passed"
+    },
+    {
+      "name": "shipped verifier runs without network or write effects: cli",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin --help",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin --version",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin validate/enterprise-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin inspect/enterprise-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin graph/enterprise-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin validate/minimal-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin inspect/minimal-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin graph/minimal-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin validate/open-source-maintainer",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin inspect/open-source-maintainer",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin graph/open-source-maintainer",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin validate/product-delivery-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin inspect/product-delivery-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin graph/product-delivery-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin validate/research-lab",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin inspect/research-lab",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin graph/research-lab",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin validate/software-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin inspect/software-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin graph/software-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin validate/solo-developer",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin inspect/solo-developer",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin graph/solo-developer",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin validate/startup-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin inspect/startup-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin graph/startup-team",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case discover-directory-project",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case discover-explicit-files",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case validate-project-hints",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case inspect-valid-project",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case graph-valid-project",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case reject-yaml-syntax",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case reject-schema-invalid-project",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case reject-unsupported-version",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case reject-unsupported-kind",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case reject-ambiguous-project-entry",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case reject-source-outside-root",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case reject-source-kind-mismatch",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case init-bounded-starter",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case reject-init-conflict",
+      "result": "passed"
+    },
+    {
+      "name": "installed bin historical case reject-runtime-command",
+      "result": "passed"
+    },
+    {
+      "name": "separately installed pure public package import",
+      "result": "passed"
+    },
+    {
+      "name": "consumer rejects modified, unlisted and missing schema files",
+      "result": "passed"
+    },
+    {
+      "name": "closed index rejects unknown fields, unsafe paths, wrong version and incomplete catalog",
+      "result": "passed"
+    },
+    {
+      "name": "input examples and frozen contracts/sources remain unchanged",
+      "result": "passed"
+    }
+  ],
+  "offlineInstall": {
+    "initialCache": "empty for each package",
+    "scripts": "disabled",
+    "network": "offline npm flag plus application-level network denial",
+    "sourceCheckoutDependency": false
+  },
+  "notTested": [
+    "artifact vulnerability acceptance",
+    "native three-target lifecycle",
+    "genuine predecessor upgrade/rollback",
+    "publisher signature",
+    "release publication",
+    "OS sandbox enforcement"
+  ]
+}

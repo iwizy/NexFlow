@@ -169,7 +169,11 @@ try {
     assert.deepEqual(tree(path.join(root,"fixtures")),inputsBefore);assert.deepEqual(tree(path.join(root,"examples")),examplesBefore);
     const baseline=JSON.parse(readFileSync(path.join(root,"evaluation/baseline.json")));
     for(const item of baseline.corpus.files)assert.equal(hash(readFileSync(path.join(root,item.path))),item.sha256,item.path);
-    assert.equal(execFileSync("git",["diff","--name-only","5ee82f536984d54997cf7e514d730dd9d8e75c2a","--","schemas","evaluation/prototypes","evaluation/library-cases.json","scripts/lib","scripts/contracts/cli-output.schema.json","fixtures/cli"],{cwd:root,encoding:"utf8"}),"");
+    const frozenChanges=execFileSync("git",["diff","--name-only","5ee82f536984d54997cf7e514d730dd9d8e75c2a","--","schemas","evaluation/prototypes","evaluation/library-cases.json","scripts/lib","scripts/contracts/cli-output.schema.json","fixtures/cli"],{cwd:root,encoding:"utf8"}).trim().split("\n").filter(Boolean);
+    // NF-124 maintains only the historical review verifier after RFC-0026
+    // adoption. Pin that exact edit; no CLI/schema/candidate backend advances.
+    const reviewMaintenance={"scripts/lib/runtime-decision-bundle.mjs":"a8d1e18ba42d8636ba190295a94d08de6e8f798122adf59e260ea3e7625e3d16"};
+    for(const file of frozenChanges){assert.ok(Object.hasOwn(reviewMaintenance,file),file);assert.equal(hash(readFileSync(path.join(root,file))),reviewMaintenance[file],file);}
     // NF-108 repairs current library code/lock, not the frozen corpus or schemas.
     const libraryChanges=execFileSync("git",["diff","--name-only","5ee82f536984d54997cf7e514d730dd9d8e75c2a","--","packages/validation"],{cwd:root,encoding:"utf8"}).trim().split("\n").filter(Boolean);
     assert.ok(libraryChanges.every(file=>["packages/validation/src/schema.ts","packages/validation/package-lock.json","packages/validation/package.json","packages/validation/README.md"].includes(file)));

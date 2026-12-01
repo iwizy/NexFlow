@@ -45,9 +45,10 @@ assert.equal(git(["rev-parse", source + "^{tree}"]), evidence.sourceTree);
 for (const input of evidence.sourceInputs) {
   const archived = execFileSync("git", ["show", source + ":" + input.path]);
   assert.equal(sha256(archived), input.sha256, input.path);
-  // A dated applicability policy can advance under a new review. Its original
-  // bytes above remain pinned; current package CI qualifies the current policy.
-  if (input.path !== "scripts/test/reference-security-policy.json") assert.equal(sha256(readFileSync(input.path)), input.sha256, input.path);
+  // Dated applicability and version/support guidance can advance under their
+  // own review/adoption. Original Git bytes above remain exact; this does not
+  // qualify the changed current documents or waive current package/security CI.
+  if (!["scripts/test/reference-security-policy.json", "docs/versioning.md"].includes(input.path)) assert.equal(sha256(readFileSync(input.path)), input.sha256, input.path);
 }
 for (const tree of evidence.implementationTrees) {
   assert.equal(git(["rev-parse", source + ":" + tree.path]), tree.tree);

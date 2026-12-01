@@ -36,10 +36,10 @@ git('merge-base','--is-ancestor',source,'HEAD');
 assert.equal(git('rev-parse',source+'^{tree}'),evidence.sourceTree);
 for(const pin of evidence.sourceInputs){
   assert.equal(digest(execFileSync('git',['show',source+':'+pin.path])),pin.sha256,pin.path);
-  // Advisory applicability is dated evidence. Preserve the reviewed policy's
-  // exact Git bytes; a newer policy is qualified by its own current collector,
-  // never retroactively attributed to this historical 0.8 review.
-  if(pin.path!=='scripts/test/reference-security-policy.json')assert.equal(digest(readFileSync(pin.path)),pin.sha256,pin.path);
+  // Dated advisory and version/support guidance retain their exact historical
+  // Git bytes above. Current policy advances through its own adoption/review,
+  // never retroactively attributed to the 0.8 technical assessment.
+  if(!['scripts/test/reference-security-policy.json','docs/versioning.md'].includes(pin.path))assert.equal(digest(readFileSync(pin.path)),pin.sha256,pin.path);
 }
 for(const pin of evidence.reviewInputs){
   // Preserve the reviewed text as a Git blob; later current-status documentation

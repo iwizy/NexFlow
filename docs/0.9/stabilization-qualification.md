@@ -154,6 +154,19 @@ rerun affected migration, packaging, security and target checks against the
 new bytes. Final release/security review at the publication cut remains
 NF-124's job; this preparation does not approve stale future scans.
 
+The policy edit also activates the historical 0.7 compatibility workflow.
+Its first rerun on `8c504ad144cf1a42712031ca6bb5841908e32d10` failed because
+the old verifier compared the dated policy with the current file. That failure
+is retained in [run 46608496062](https://github.com/iwizy/NexFlow/actions/runs/46608496062).
+The verifier now binds its policy to the original source and its 19 reviewed
+documents to published `eb1a6cbe0c1a753c88b7d07119df74ced53ced56`; all original
+hashes still match. The current CLI/library README status guides may evolve;
+other current implementation-tree drift remains rejected. The workflow
+continues to download the actual published
+alpha packages and rerun their current offline extension fixtures. This is
+historical-evidence maintenance, not a rescan of old release bytes or a waiver
+of current candidate security checks.
+
 ## Version Support And Stable-Core Gate
 
 Current support is the exact 0.1 Draft snapshot plus explicitly documented

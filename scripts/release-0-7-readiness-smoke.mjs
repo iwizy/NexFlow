@@ -45,15 +45,25 @@ assert.equal(git(["rev-parse", source + "^{tree}"]), evidence.sourceTree);
 for (const input of evidence.sourceInputs) {
   const archived = execFileSync("git", ["show", source + ":" + input.path]);
   assert.equal(sha256(archived), input.sha256, input.path);
-  assert.equal(sha256(readFileSync(input.path)), input.sha256, input.path);
+  // A dated applicability policy can advance under a new review. Its original
+  // bytes above remain pinned; current package CI qualifies the current policy.
+  if (input.path !== "scripts/test/reference-security-policy.json") assert.equal(sha256(readFileSync(input.path)), input.sha256, input.path);
 }
 for (const tree of evidence.implementationTrees) {
   assert.equal(git(["rev-parse", source + ":" + tree.path]), tree.tree);
   assert.equal(git(["rev-parse", evidence.previousMilestone.revision + ":" + tree.path]), tree.tree);
-  assert.equal(git(["diff", "--name-only", source, "--", tree.path]), "", tree.path);
+  // Current package status guides evolved after publication; executable,
+  // schema and lock drift still invalidates reuse of this source evidence.
+  const changed = git(["diff", "--name-only", source, "--", tree.path]).split("\n").filter(Boolean);
+  const statusGuides = new Set(["packages/cli/README.md", "packages/validation/README.md"]);
+  assert.deepEqual(changed.filter(file => !statusGuides.has(file)), [], tree.path);
 }
+// Published 0.7 contains these exact reviewed documents. Later status corrections
+// and dated policy reviews must not be retroactively attributed to that review.
+const publishedReview = "eb1a6cbe0c1a753c88b7d07119df74ced53ced56";
+execFileSync("git", ["merge-base", "--is-ancestor", publishedReview, "HEAD"]);
 for (const input of evidence.reviewInputs) {
-  assert.equal(sha256(readFileSync(input.path)), input.sha256, input.path);
+  assert.equal(sha256(execFileSync("git", ["show", publishedReview + ":" + input.path])), input.sha256, input.path);
 }
 for (const prerequisite of evidence.prerequisites) {
   execFileSync("git", ["merge-base", "--is-ancestor", prerequisite.mergeRevision, source]);
@@ -92,7 +102,7 @@ assert.equal(evidence.security.sourceRevision, source);
 assert.equal(evidence.security.outcome, "qualified-with-bounded-tooling-risks");
 assert.deepEqual(evidence.security.unresolved, []);
 assert.equal(evidence.security.graphs.length, 5);
-assert.equal(evidence.security.policySha256, sha256(readFileSync("scripts/test/reference-security-policy.json")));
+assert.equal(evidence.security.policySha256, sha256(execFileSync("git", ["show", source + ":scripts/test/reference-security-policy.json"])));
 
 console.log(JSON.stringify({ task: "NF-118", outcome: record.decision.outcome,
   sourceRevision: source, reviewRevision: git(["rev-parse", "HEAD"]),

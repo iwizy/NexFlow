@@ -18,8 +18,9 @@ This project follows a specification-first process. Breaking changes must includ
 - Refreshed the build-only glob advisory applicability review after the first
   NF-123 CI correctly stopped on changed cancellation and new ignore-pattern
   records. Retained failed evidence and affected-tool limitations; no dependency
-  repair is claimed. Historical 0.8 verification pins its own dated policy bytes,
-  while current package CI scans against the new reviewed policy.
+  repair is claimed. Historical 0.7/0.8 verification pins its own dated policy
+  and review bytes, while current package CI scans against the new reviewed
+  policy; published-package extension fixtures continue to run.
 - Added NF-122's pre-1.0 change inventory: ten existing deprecated fields,
   eighteen pending core contract decisions and eight experimental/out-of-core
   groups, each with owning evidence, consumers, migration and rollback gates.

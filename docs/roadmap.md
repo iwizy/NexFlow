@@ -40,7 +40,10 @@ The next release line is **0.9 Stabilization Candidate**; its work is not
 started by publication. Its [NF-122 change inventory](0.9/breaking-change-inventory.md)
 now records remaining core decisions, all existing deprecated fields and
 experimental/out-of-core limits. Their migration/removal decisions remain
-pending; no manifest/package version or stable claim changes. The completed
+pending; no manifest/package version or stable claim changes.
+[NF-123 qualification](0.9/stabilization-qualification.md) adds retained-route
+migration and restoration observations while keeping the stable support-policy
+gate open for the final 0.9 review. The completed
 0.8 source review provides a common corpus,
 independent implementation comparison and explicit limitations/migration results.
 The specification version and Draft status were explicitly reviewed; neither

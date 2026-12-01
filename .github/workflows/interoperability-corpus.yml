@@ -26,10 +26,14 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Verify corpus integrity, migration boundaries and observation protocol
         run: node scripts/interoperability-corpus-smoke.mjs > "$RUNNER_TEMP/nf-119-corpus-check.json"
+      - name: Qualify retained authoring migrations and rollback boundaries
+        run: node scripts/stabilization-migrations-smoke.mjs > "$RUNNER_TEMP/nf-123-migration-check.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: nf-119-corpus-check
-          path: ${{ runner.temp }}/nf-119-corpus-check.json
+          path: |
+            ${{ runner.temp }}/nf-119-corpus-check.json
+            ${{ runner.temp }}/nf-123-migration-check.json
           if-no-files-found: error
           retention-days: 90

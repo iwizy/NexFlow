@@ -1,6 +1,6 @@
 # NexFlow Release Evidence
 
-Current source release: [**`v0.8.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.8.0).
+Current source release: [**`v0.9.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.9.0).
 
 This directory contains standalone artifacts for recording release decisions.
 They are repository maintenance records, not NexFlow project manifests, release
@@ -10,16 +10,20 @@ Completed commit-bound records may be published as GitHub release assets. This
 avoids embedding a self-referential commit hash in the commit being evaluated
 while keeping the record, check output, and review attached to the exact tag.
 
-## 0.9 Stabilization Candidate Preparation
+## 0.9 Stabilization Candidate
 
 NF-124's [review](0.9/review.md), [record](0.9/record.json) and
-[evidence](0.9/evidence.json) prepare a source-only milestone, still 0.1 Draft.
-Technical review status is **ready-with-notes** after explicit
+[evidence](0.9/evidence.json) retain the exact prepared source review and
+ready-with-notes outcome after explicit
 [RFC-0026 adoption](../rfcs/reviews/2026-12-01-stable-support-policy-adoption.md).
-Current Draft/alpha support and all recorded limits remain. Final-head CI and
-separate release authority are still required. Native CI rehearses local source
-archives; [publication and real download verification](0.9/publication.md)
-remain separate actions. No 0.9 release, tag or package is published.
+[v0.9.0](https://github.com/iwizy/NexFlow/releases/tag/v0.9.0) is published.
+Its [publication result](0.9/publication-result.md),
+[PUBLICATION.json](https://github.com/iwizy/NexFlow/releases/download/v0.9.0/PUBLICATION.json)
+and [SHA256SUMS](https://github.com/iwizy/NexFlow/releases/download/v0.9.0/SHA256SUMS)
+record actual source/archive/native verification. Prepared notes/procedure keep
+their historical authority boundaries. Manifest 0.1 Draft, published tooling
+0.5.0-alpha.1 and all retained limitations remain; no stable core, new runtime,
+installer or trusted signature is claimed.
 
 ## 0.8 Interoperability Review
 

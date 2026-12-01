@@ -21,48 +21,38 @@ adds a provider-neutral policy profile and offline validation evidence.
 Provider bindings, live issue operations, synchronization, and inbound events
 remain unimplemented; this does not advance a release or CLI readiness gate.
 
-## Current Checkpoint: `v0.8.0`
+## Current Checkpoint: `v0.9.0`
 
-Current source release: [**`v0.8.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.8.0).
-The source Interoperability Review milestone is published and
-[download-verified](https://github.com/iwizy/NexFlow/releases/download/v0.8.0/PUBLICATION.json). The published sequence is
-0.1 foundation, 0.2 validation/conformance, 0.3 semantic consistency, 0.4 runtime
-decision readiness, 0.5.0-alpha.1 tooling, 0.6 offline fixture host and 0.7
-extension/integration metadata hardening, followed by 0.8 interoperability review.
+Current source release: [**`v0.9.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.9.0).
+The Stabilization Candidate source milestone is published and
+[download-verified](../release/0.9/publication-result.md) on Linux AMD64,
+macOS ARM64 and Windows AMD64. The published sequence is 0.1 foundation,
+0.2 validation/conformance, 0.3 semantic consistency, 0.4 decision readiness,
+0.5.0-alpha.1 tooling, 0.6 fixture host, 0.7 extension hardening,
+0.8 interoperability review and 0.9 stabilization source review.
 
-The [published CLI/library preview](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1) retains manifest
-`specVersion: "0.1"`, Node 26.13.1 and its existing commands. The host remains a
-single-operation synthetic offline source fixture. Live integrations, executable
-extension loading, a production runtime and broad conformance remain deferred.
-The [0.8 review](../release/0.8/review.md) remains ready-with-notes.
+The [0.9 review](../release/0.9/review.md) remains ready-with-notes. Its
+[NF-122 inventory](0.9/breaking-change-inventory.md) records ten existing
+deprecations, eighteen pending included-core decisions and eight optional
+experimental groups. [NF-123 qualification](0.9/stabilization-qualification.md)
+retains 24 migration observations and six byte restorations.
+[RFC-0026](../rfcs/RFC-0026-stable-version-support-and-compatibility.md) P1-P6
+is explicitly accepted; current Draft/alpha support remains best effort.
 
-The next release line is **0.9 Stabilization Candidate**; its work is not
-started by publication. Its [NF-122 change inventory](0.9/breaking-change-inventory.md)
-now records remaining core decisions, all existing deprecated fields and
-experimental/out-of-core limits. Their migration/removal decisions remain
-pending; no manifest/package version or stable claim changes.
-[NF-123 qualification](0.9/stabilization-qualification.md) adds retained-route
-migration and restoration observations and recorded the originally open stable
-support-policy criterion for the subsequent 0.9 review.
-0.9 [review preparation](../release/0.9/review.md) now records explicit
-RFC-0026 adoption and native source archive rehearsals. Technical readiness
-retains notes and requires final-head CI; publication remains separate.
-The completed
-0.8 source review provides a common corpus,
-independent implementation comparison and explicit limitations/migration results.
-The specification version and Draft status were explicitly reviewed; neither
-the release number nor elapsed time predetermines the manifest version.
-The [NF-119 corpus](0.8/interoperability-corpus.md) is prepared with 447 cases
-and all eight existing teams. Its [version review](0.8/specification-version-review.md)
-retains a concrete schema-acceptance narrowing; comparison inputs use the
-implemented 0.1 Draft snapshot. The [NF-120 comparison](0.8/interoperability-comparison.md)
-records 136 exact matches and five retained differences in 141 shared cases;
-306 cases stay outside common support. The [NF-121 source review](../release/0.8/review.md)
-is ready-with-notes and explicitly selects [manifest 0.1 / Draft](0.8/version-decision.md).
-The [publication receipt](../release/0.8/publication-result.md) records actual
-public-archive checks; the original differences and unsupported profiles remain.
-Merge, promotion and publication remain separate actions for future work.
-The dated preparation snapshots below retain their original outcomes.
+Manifest **0.1 / Draft** remains selected for the unchanged language. The
+[0.8 comparison](0.8/interoperability-comparison.md) retains 136 exact matches
+and five differences in 141 shared cases, with 306 outside common support.
+The [published tooling](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1)
+keeps its existing commands and exact Node 26.13.1 prerequisites. The host
+remains a single-operation synthetic offline source fixture. Live integrations,
+executable extension loading, production runtime and full conformance remain
+deferred; public source checks do not expand installer or signing support.
+
+The next release line is **1.0 Stable Core Specification**. Included scope,
+contract/dialect identity, semantic/diagnostic/CLI promises and remaining
+qualification must be decided and evidenced before stability is claimed.
+Publication of 0.9 does not start those tasks or accept C01-C18. The dated
+preparation/review snapshots below retain their original scope and outcomes.
 
 The dated [0.2 validation/conformance checkpoint](0.2-validation-checkpoint.md)
 consolidates later source evidence and remaining gaps. It does not rewrite the

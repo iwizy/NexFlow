@@ -6,6 +6,23 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+### Changed
+
+- Updated current documentation after verified v0.9.0 publication; original
+  release bytes and prepared review evidence stay immutable.
+
+## [0.9.0] - 2026-12-01
+
+Published Stabilization Candidate as a repository source milestone from
+`c7e9e06c062450ac02faea63423bb35e5c64490c`, after all fourteen main CI workflows
+passed. Both public archives match all 1,224 Git blobs and passed offline
+source checks natively on Linux AMD64, macOS ARM64 and Windows AMD64.
+The [publication result](release/0.9/publication-result.md) records exact hashes,
+raw reports and scoped verification controls. RFC-0026 P1-P6 is Accepted;
+manifest 0.1 / Draft, tooling 0.5.0-alpha.1, five interoperability differences,
+306 outside-common cases and pending 1.0 decisions remain. Readiness is
+ready-with-notes; no new package/runtime, trusted signing or full conformance.
+
 ### Added
 
 - Recorded explicit 2026-12-01 acceptance of RFC-0026 P1-P6 from proposal
@@ -36,7 +53,7 @@ This project follows a specification-first process. Breaking changes must includ
   Mapped all seventeen manifest kinds and the semantic inventory's nineteen
   Partial/Gap rows plus its deferred prompt-target field. Existing 0.8 findings,
   manifest 0.1 / Draft, compatibility forms and independent version domains
-  remain unchanged; no removal deadline or new release is adopted.
+  remain unchanged; the inventory adopts no removal deadline or replacement.
 
 ## [0.8.0] - 2026-11-29
 

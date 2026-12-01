@@ -463,7 +463,7 @@
     },
     {
       "path": "scripts/release-0-9-source-smoke.mjs",
-      "sha256": "2ee2bdc54b54dc5a77e2ba58eecef4ff306f572291d1212a8ac19d490b221de2"
+      "sha256": "0522d31a25e165a3619f1f25204086911c53f689e557707674d8533c08de7677"
     },
     {
       "path": ".github/workflows/stabilization-release-review.yml",

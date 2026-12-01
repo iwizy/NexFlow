@@ -48,7 +48,7 @@ try{
       return stat.isDirectory()?files(file,relative+'/'):[relative];
     });
   }
-  assert.deepEqual(files(extracted),tree.map(x=>x.path).sort());verifyBlobs();
+  assert.deepEqual(files(extracted).sort(),tree.map(x=>x.path).sort());verifyBlobs();
   // Dependencies and Git objects are explicit prerequisites; authored source
   // files always remain the extracted archive's bytes.
   cpSync(path.join(source,'node_modules'),path.join(extracted,'node_modules'),{recursive:true});

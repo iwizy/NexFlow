@@ -104,8 +104,11 @@ reviews. The first adoption CI at `5b489d6` retained a failure in the
 it compared current versioning text with the old frozen narrative. Its index
 still derives and verifies exact archived bytes; only that current narrative
 comparison now follows the existing forward-document rule. Candidate inputs,
-all eleven old blocked gates and old bundle bytes remain unchanged. Current
-0.9 checks qualify the adopted text separately. No other Draft
+all eleven old blocked gates and old bundle bytes remain unchanged. The
+[reference CLI guard](https://github.com/iwizy/NexFlow/actions/runs/46619967266)
+also exposed that review-only edit under its broad frozen `scripts/lib` tree;
+it now permits only the exact pinned review-verifier hash, while all other
+CLI/schema/candidate backend files stay frozen. Current 0.9 checks qualify the adopted text separately. No other Draft
 RFC or optional experiment is accepted by this decision.
 
 ## Ownership And Transition To 1.0

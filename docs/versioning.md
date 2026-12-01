@@ -16,6 +16,43 @@ NexFlow uses semantic versioning for stable releases:
 
 Draft versions may use `0.x` until the specification stabilizes.
 
+## Adopted Stable Support And Change Policy
+
+[RFC-0026 P1-P6](../rfcs/RFC-0026-stable-version-support-and-compatibility.md)
+were explicitly adopted on 2026-12-01; the
+[revision-bound decision](../rfcs/reviews/2026-12-01-stable-support-policy-adoption.md)
+preserves the approved text. These rules govern a future explicitly selected
+stable contract, not an automatic stabilization of current 0.1 Draft inputs.
+
+- Name included scope, exclusions and the exact language/schema/tool and public
+  interface tuple before a stable claim. Source, language, schema artifact,
+  package/API, output, profile and claim versions remain independent.
+- Preserve supported acceptance, meaning and authority within a stable major.
+  Optional compatible additions belong in a minor; compatible corrections in a
+  patch. Breaking changes require an explicit owning decision and a new major
+  or independently versioned contract as applicable.
+- Correction support covers the latest corrective patch of the latest stable
+  minor in one explicitly maintained major. Older patches/minors are not
+  promised backport branches. A later major needs an explicit support transition
+  and retirement notice; no implicit simultaneous multi-major commitment.
+- Announce deprecation, coexistence, diagnostics, migration/restoration and the
+  removal boundary. Keep at least one subsequent compatible minor specification
+  cycle before an announced breaking removal, subject to the reviewed unsafe-
+  ambiguity containment exception. No current deprecated field receives a
+  removal version merely because 0.9 or 1.0 appears.
+- Migration stops on unknown identity, target or authority intent. Rollback
+  restores original files and their compatible tool/schema pair; it cannot
+  itself compensate external effects or reactivate unsafe authority.
+- Security containment/corrections must disclose changed compatibility and
+  support/version treatment. Affected code is not called repaired because its
+  exposure is bounded; legitimate narrowing cannot be silently called compatible.
+
+Maintenance remains best effort at available sessions, without SLA, fixed hours,
+response/fix deadline or new responder. Current Draft/alpha support is unchanged.
+The first stable publication must still select actual included contracts,
+dialect/schema identity, maintained line and evidence under C01-C18; adoption
+does not create those implementations or claims.
+
 For public release readiness criteria across `0.1` through `1.0`, see the [Release Plan](release-plan.md).
 
 For the currently tested pairing of spec version, schemas, examples, validators, CLI, runtime, and extensions, see the [Compatibility Matrix](compatibility-matrix.md).

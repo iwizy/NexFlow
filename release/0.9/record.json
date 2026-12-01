@@ -1,0 +1,126 @@
+{
+  "recordVersion": "0.1",
+  "kind": "NexFlowCandidateReadiness",
+  "candidate": {
+    "label": "0.9 Stabilization Candidate (proposed repository source milestone)",
+    "specVersion": "0.1",
+    "proposedTag": "v0.9.0",
+    "commit": "d554726af2e2877521473382a52021bb1c0f617c",
+    "evaluatedAt": "2026-12-01T09:38:22.205899+00:00",
+    "changelog": "release-notes.md"
+  },
+  "decision": {
+    "outcome": "ready-with-notes",
+    "decidedBy": "NF-124 technical review under the separately recorded maintainer policy adoption; no publication approval claimed",
+    "rationale": "All five 0.9 release-plan criteria have scoped evidence. Alexander Agafonov adopted RFC-0026 P1-P6 from exact proposal 42fab29; owning support/version documents and affected checks verify that real decision. Source-only Draft scope, retained findings and separate final-cut publication remain explicit."
+  },
+  "checks": {
+    "documentation": {
+      "status": "passed",
+      "summary": "Current guides, support/version policy, RFC status, registry and notes are synchronized; adoption is bound to the exact approved proposal.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Source-bound review and exact input/evidence index",
+          "location": "evidence.json",
+          "revision": "d554726af2e2877521473382a52021bb1c0f617c"
+        }
+      ]
+    },
+    "schemas": {
+      "status": "passed",
+      "summary": "18 unchanged schemas/17 kinds and maintained examples retain their acceptance boundary.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Source-bound review and exact input/evidence index",
+          "location": "evidence.json",
+          "revision": "d554726af2e2877521473382a52021bb1c0f617c"
+        }
+      ]
+    },
+    "examples": {
+      "status": "passed",
+      "summary": "109 maintained manifests, eight teams, 447 frozen cases and the original oracle remain unchanged.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Source-bound review and exact input/evidence index",
+          "location": "evidence.json",
+          "revision": "d554726af2e2877521473382a52021bb1c0f617c"
+        }
+      ]
+    },
+    "validation": {
+      "status": "passed",
+      "summary": "Bounded structural/static evidence retains 24 migration observations, 6 file restorations, 136 exact matches, 5 differences and 306 outside-common cases.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Source-bound review and exact input/evidence index",
+          "location": "evidence.json",
+          "revision": "d554726af2e2877521473382a52021bb1c0f617c"
+        }
+      ]
+    },
+    "rfc-governance": {
+      "status": "passed",
+      "summary": "Direct maintainer adoption of RFC-0026 P1-P6 is recorded on exact proposal 42fab29 with disclosed single-maintainer review and no independent/release signature claim.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Source-bound review and exact input/evidence index",
+          "location": "evidence.json",
+          "revision": "d554726af2e2877521473382a52021bb1c0f617c"
+        }
+      ]
+    },
+    "compatibility-migrations": {
+      "status": "passed",
+      "summary": "Adopted stable support/change policy and synchronized owning documents resolve the mandatory 0.9 policy criterion. Current 0.1 Draft forms, actual migration/rollback limits and future 1.0 contract gates remain.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Source-bound review and exact input/evidence index",
+          "location": "evidence.json",
+          "revision": "d554726af2e2877521473382a52021bb1c0f617c"
+        }
+      ]
+    },
+    "security-limitations": {
+      "status": "passed",
+      "summary": "Named source/static review and exact retained evaluation archives disclose affected build-tool applicability, no independent audit and no runtime/trust claim. Fresh final-head package/security CI remains required.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Source-bound review and exact input/evidence index",
+          "location": "evidence.json",
+          "revision": "d554726af2e2877521473382a52021bb1c0f617c"
+        }
+      ]
+    },
+    "release-evidence": {
+      "status": "passed",
+      "summary": "Source-bound evidence and publication procedure prepared. Native local-archive rehearsals emit exact-head reports in CI; public download verification remains a separate post-publication phase.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Source-bound review and exact input/evidence index",
+          "location": "evidence.json",
+          "revision": "d554726af2e2877521473382a52021bb1c0f617c"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Manifest 0.1 and specification status Draft; no new dialect or stable core.",
+    "Five retained interoperability differences; 306 cases outside common support.",
+    "No automatic converter, arbitrary policy equivalence, runtime/state rollback or external-effect compensation.",
+    "Affected build-only glob remains; scoped applicability is not a repair or general npm safety claim.",
+    "New native package lifecycle, trusted signing/notarization and complete native/CPE vulnerability coverage are not established.",
+    "Local source rehearsals are not verification of public downloadable release bytes.",
+    "Explicit policy adoption with single-maintainer technical review; no cryptographic/release signature, independent human audit, SLA, fixed hours or new responder.",
+    "No release/tag/package publication authority."
+  ],
+  "blockers": []
+}

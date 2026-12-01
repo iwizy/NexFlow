@@ -140,6 +140,8 @@ uncataloged documentation pages, and missing top-level guide links.
 | [0.8 Specification Version Review](0.8/specification-version-review.md) | Preliminary alternatives, measured compatibility and retained acceptance narrowing; final release decision belongs to NF-121. |
 | [Pre-1.0 Breaking Changes And Deprecations](0.9/breaking-change-inventory.md) | NF-122 source-bound inventory of remaining core decisions, existing deprecated fields, out-of-core experiments and per-change migration/rollback conditions. |
 | [Stabilization, Migration And Safety Qualification](0.9/stabilization-qualification.md) | NF-123 retained authoring fixtures, actual rollback limits, candidate/target evidence and the open stable-core support gate. |
+| [0.9 Version And Status Decision](0.9/version-decision.md) | NF-124 retains 0.1 Draft for unchanged language and records explicit stable support-policy adoption. |
+| [0.9 Release Review](../release/0.9/review.md) | Source-milestone technical readiness with notes, adopted support policy, native source rehearsal and remaining conditions for 1.0; publication separate. |
 | [Release Plan](release-plan.md) | Public readiness criteria from `0.1` draft through `1.0`. |
 | [0.4 Alpha Preparation Checkpoint](0.4-alpha-checkpoint.md) | Records the gate-by-gate CLI alpha readiness assessment, evidence inventory, blockers, claim ceiling, and current `not-ready` decision. |
 | [0.1 Candidate Scope](0.1-scope.md) | Freezes the 17-kind baseline, RFC-backed feature treatment, deferred work, and remaining candidate blockers. |

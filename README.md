@@ -21,6 +21,10 @@ interoperability, retained differences and migration.
 
 ## Status
 
+The [0.9 source review](release/0.9/review.md) is prepared with an explicit
+support-policy adoption blocker. Its Draft proposal and successful source
+checks do not publish a release or make the core stable.
+
 Latest published release: [GitHub release history](https://github.com/iwizy/NexFlow/releases/latest).
 Current source release: [**`v0.8.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.8.0).
 The Interoperability Review source milestone was published on 2026-11-29;

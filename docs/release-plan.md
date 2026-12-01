@@ -337,6 +337,13 @@ tests. The stable-release support-policy criterion below remains pending
 owning core decisions, not passed by source CI; NF-124 must retain that gate
 when reviewing any proposed 0.9 source milestone.
 
+The [NF-124 review](../release/0.9/review.md) prepares concrete
+[Draft support rules](../rfcs/RFC-0026-stable-version-support-and-compatibility.md),
+source archive rehearsals and release notes. The policy criterion remains
+**blocked pending explicit revision-bound adoption**; preparation and green CI
+do not waive it or publish 0.9. The review separately identifies remaining 1.0
+contract decisions and optional implementation expansions.
+
 Release readiness:
 
 - remaining breaking changes are listed

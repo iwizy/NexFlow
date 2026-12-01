@@ -8,6 +8,12 @@ This project follows a specification-first process. Breaking changes must includ
 
 ### Added
 
+- Prepared NF-124's source-bound 0.9 review, source archive rehearsal on three
+  native targets, release notes and publication procedure. Proposed future
+  stable support/change rules in Draft RFC-0026; the mandatory policy criterion
+  remains blocked until explicit adoption. Manifest 0.1 / Draft, current support
+  and retained failures stay unchanged. Corrected the credential migration's
+  inventory citation to C09 without changing its test values or oracle.
 - Added NF-123 qualification of retained 0.1 Draft authoring migrations:
   24 schema observations covering all ten deprecations, six byte-exact file
   restorations, the historical credential-policy rejection and explicit

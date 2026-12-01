@@ -9,7 +9,7 @@
     {"id":"training-use","inventory":["D09"],"before":"training-use-before","after":"training-use-after","conflict":"training-use-conflict","limit":"Only reviewed false-to-prohibited policy; true or unknown intent requires human review."},
     {"id":"workflow-hints","inventory":["C02"],"before":"workflow-hint-before","after":"workflow-hint-after","conflict":"workflow-hint-conflict","limit":"One explicit source remains one source; no runtime execution or inferred identity."},
     {"id":"approval-targets","inventory":["D08"],"before":"approval-target-before","after":"approval-target-after","conflict":"approval-target-conflict","limit":"A human must select target kind and scope; structural validity is not approval."},
-    {"id":"credential-policy","inventory":["C10"],"before":"credential-policy-opaque-before","after":"credential-policy-deny-after","conflict":"credential-policy-allow-conflict","limit":"Unknown opaque intent has no automatic equivalent. Foundation acceptance is retained, not restored as authority."}
+    {"id":"credential-policy","inventory":["C09"],"before":"credential-policy-opaque-before","after":"credential-policy-deny-after","conflict":"credential-policy-allow-conflict","limit":"Unknown opaque intent has no automatic equivalent. Foundation acceptance is retained, not restored as authority."}
   ],
   "identity": {
     "inventory": ["D01","D02","D03","D04","D05","D06","D07"],

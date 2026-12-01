@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+// Verify the prepared review. A passing verifier is not a release approval.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
+
+const read=p=>readFileSync(p),json=p=>JSON.parse(read(p));
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const git=(...args)=>execFileSync('git',args);
+const e=json('release/0.9/evidence.json'),r=json('release/0.9/record.json');
+const ajv=new Ajv2020({strict:false,allErrors:true});addFormats(ajv);
+const validate=ajv.compile(json('release/candidate-readiness.schema.json'));
+assert(validate(r),JSON.stringify(validate.errors));
+assert.equal(e.task,'NF-124');assert.equal(r.candidate.commit,e.sourceBaseline.revision);
+git('merge-base','--is-ancestor',e.sourceBaseline.revision,'HEAD');
+assert.equal(git('rev-parse',e.sourceBaseline.revision+'^{tree}').toString().trim(),e.sourceBaseline.tree);
+assert.equal(r.candidate.proposedTag,'v0.9.0');assert.equal(r.candidate.specVersion,'0.1');
+assert.equal(e.scope.manifestSpecVersion,'0.1');assert.equal(e.scope.specificationStatus,'Draft');
+assert.equal(e.scope.distribution,'repository-source');
+for(const key of ['newManifestDialect','newPackagePublication','newRuntime','publicationAuthorized','personalApprovalClaimed','independentHumanReviewClaimed'])assert.equal(e.scope[key],false,key);
+for(const pin of e.sourceInputs){
+  assert.equal(sha(git('show',e.sourceBaseline.revision+':'+pin.path)),pin.sha256,pin.path);
+  assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
+}
+assert.equal(e.sourceInputs.length,93);
+for(const pin of e.reviewInputs)assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
+for(const p of e.prerequisites){
+  git('merge-base','--is-ancestor',p.revision,e.sourceBaseline.revision);
+  assert(p.ci.length>=11&&p.ci.every(c=>c.headSha===p.revision&&c.conclusion==='success'));
+}
+const proposal=read(e.policy.rfc).toString();
+assert.match(proposal,/^## Status\s+Draft\b/mu);
+assert.equal(e.policy.accepted,false);assert.equal(e.policy.maintainerDecision,null);
+assert.equal(sha(read(e.policy.rfc)),e.policy.proposalSha256);
+assert.equal(r.decision.outcome,'blocked');
+assert.equal(r.checks['compatibility-migrations'].status,'blocked');
+assert.equal(r.checks['rfc-governance'].status,'blocked');
+assert.deepEqual(r.blockers.map(b=>b.id),['stable-version-support-policy']);
+const plan=read('docs/release-plan.md').toString().replace(/\s+/gu,' ');
+assert.equal(e.releaseCriteria.length,5);
+for(const c of e.releaseCriteria){assert(plan.includes(c.criterion));assert(['passed','blocked'].includes(c.status));}
+assert.equal(e.releaseCriteria.filter(c=>c.status==='blocked').length,1);
+assert.equal(e.releaseCriteria.at(-1).criterion,'version support and compatibility policy are ready for stable release');
+assert.equal(e.releaseCriteria.at(-1).status,'blocked');
+// The standard record must not advertise readiness while required checks block.
+for(const outcome of ['ready','ready-with-notes']){
+  const invalid=structuredClone(r);invalid.decision.outcome=outcome;
+  assert(!validate(invalid),'Blocked checks cannot become readiness notes');
+}
+const inventory=read('docs/0.9/breaking-change-inventory.md').toString();
+const ids=[...inventory.matchAll(/^### (C\d{2}): (.+)$/gmu)].map(m=>({id:m[1],title:m[2]}));
+assert.deepEqual(e.stableCoreDecisions.map(({id,title})=>({id,title})),ids);
+assert.equal(ids.length,18);assert(e.stableCoreDecisions.every(d=>d.status==='pending-for-included-stable-contract'));
+const fixture=json('fixtures/stabilization/migrations.json');
+const before=JSON.parse(git('show',e.sourceBaseline.revision+':fixtures/stabilization/migrations.json'));
+before.routes.find(route=>route.id==='credential-policy').inventory=['C09'];
+assert.deepEqual(fixture,before,'Only the credential-route inventory citation changes');
+const q=json('release/0.9/inputs/nf123-package-checks.json'),s=json('release/0.9/inputs/nf123-installed-boundaries.json');
+const n=json('release/0.9/inputs/nf123-security-report.json'),p=json('release/0.9/inputs/nf123-provenance.json');
+assert.equal(q.sourceRevision,e.retainedQualification.revision);assert.equal(s.candidateSourceRevision,q.sourceRevision);
+assert.equal(n.sourceRevision,q.sourceRevision);assert.equal(p.sourceRevision,q.sourceRevision);
+assert.equal(q.records.length,54);assert(q.records.every(x=>x.result==='passed'));
+assert.equal(s.records.length,30);assert(s.records.every(x=>x.result==='passed'));
+assert.deepEqual(q.artifacts,s.artifacts);assert.deepEqual(q.artifacts,n.artifacts);assert.deepEqual(q.artifacts,p.artifacts);
+assert.deepEqual(n.unresolved,[]);assert.equal(n.outcome,'qualified-with-bounded-tooling-risks');assert.equal(n.graphs.length,5);
+assert.equal(n.scanner.policySha256,sha(read('scripts/test/reference-security-policy.json')));
+assert.equal(e.reviewMode.adoptedPolicyRevision,'2cd3b442d4549f0e5c1cd4c4363f9449796010df');
+assert.equal(e.previousMilestone.tag,'v0.8.0');assert.equal(e.previousMilestone.published,true);
+const retained=json('docs/0.8/nf-120-evidence/summary.json');
+assert.equal(retained.comparison.filter(c=>c.comparison==='different').length,5);
+assert.equal(e.retainedFindings.commonCases,141);assert.equal(e.retainedFindings.exactMatches,136);assert.equal(e.retainedFindings.outsideCommonScope,306);
+console.log(JSON.stringify({task:'NF-124',producerRevision:git('rev-parse','HEAD').toString().trim(),sourceBaseline:e.sourceBaseline.revision,
+  evidenceSha256:sha(read('release/0.9/evidence.json')),policyProposalSha256:e.policy.proposalSha256,
+  preparationConsistent:true,releaseOutcome:r.decision.outcome,releaseReady:false,blockers:r.blockers,
+  manifestSpecVersion:'0.1',specificationStatus:'Draft',publicationAuthorized:false},null,2));

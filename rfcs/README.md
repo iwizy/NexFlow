@@ -36,6 +36,7 @@ schema or prototype implementation does not change a Draft RFC to Accepted.
 | [RFC-0023](RFC-0023-runtime-architecture-decision.md) | Runtime Architecture Decision | Draft; historical not-ready discussion, current developer/design direction recorded separately in RFC-0025 |
 | [RFC-0024](RFC-0024-single-maintainer-governance.md) | Single-Maintainer Governance | Accepted; explicit maintainer adoption on 2026-10-11, technical gates unchanged |
 | [RFC-0025](RFC-0025-reference-implementation-architecture.md) | Reference Implementation Architecture | Accepted; revision-bound TypeScript/layout B developer/design direction, unsigned evaluation only, no runtime implementation or release |
+| [RFC-0026](RFC-0026-stable-version-support-and-compatibility.md) | Stable Version Support And Compatibility | Draft; NF-124 proposal, explicit adoption required before the 0.9 support-policy criterion passes |
 
 The [0.1 Candidate Scope](../docs/0.1-scope.md) records how each RFC is treated
 by the frozen candidate boundary. That treatment does not change an RFC's stage

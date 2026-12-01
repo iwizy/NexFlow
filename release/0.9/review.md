@@ -56,6 +56,14 @@ lifecycle, signatures or OS containment. Runtime effects and native package
 upgrade/downgrade are not claimed. Public ZIP/TAR.GZ must be downloaded and
 verified on those targets only after separately authorized publication.
 
+The first native rehearsal on `70e3ae763415ecf2a016059155c10d2da78f2009`
+passed Linux/macOS but rejected Windows archive bytes before execution in
+[run 46613585625](https://github.com/iwizy/NexFlow/actions/runs/46613585625).
+Windows Git's CRLF conversion changed a source blob; the original observation
+is retained. Archive creation now explicitly disables that conversion rather
+than normalizing the comparison or replacing extracted files. All Git-blob
+checks remain byte-exact and all three native targets are rerun on the repair.
+
 ## Release-Plan Criteria
 
 | Criterion | Outcome and evidence |

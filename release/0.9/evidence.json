@@ -443,7 +443,7 @@
     },
     {
       "path": "release/0.9/review.md",
-      "sha256": "ec6598ce6582e8fce5abbdd7220ce6c76bf71518ad3a9bca92b1e53d0dd91f8c"
+      "sha256": "b7d5a83bfb0c9c3049b9d8f5ea41f26b333fe64440e91ca6bb4119fd318c137e"
     },
     {
       "path": "release/0.9/record.json",
@@ -463,7 +463,7 @@
     },
     {
       "path": "scripts/release-0-9-source-smoke.mjs",
-      "sha256": "0522d31a25e165a3619f1f25204086911c53f689e557707674d8533c08de7677"
+      "sha256": "92cf717dac0582e97237566d0d28b3ea53d351db9bbef6cae70c1145c0221754"
     },
     {
       "path": ".github/workflows/stabilization-release-review.yml",

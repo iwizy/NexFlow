@@ -97,9 +97,15 @@ pins proposal `42fab29fb5ff14ab9d8f961481fa46a1e38f2a00`, its full SHA-256
 and exact P1-P6 bytes. Versioning, compatibility, governance and the support
 matrix are synchronized. The baseline versioning document advances under this
 specific adoption with an exact forward review pin; all other source/schema/
-implementation/lock inputs remain exact. Historical 0.7/0.8 verifiers preserve
+implementation/lock inputs remain exact. Historical architecture and 0.7/0.8 verifiers preserve
 their original versioning bytes rather than attributing the new policy to old
-reviews. Current 0.9 checks qualify the adopted text separately. No other Draft
+reviews. The first adoption CI at `5b489d6` retained a failure in the
+[historical Draft-bundle check](https://github.com/iwizy/NexFlow/actions/runs/46619082792):
+it compared current versioning text with the old frozen narrative. Its index
+still derives and verifies exact archived bytes; only that current narrative
+comparison now follows the existing forward-document rule. Candidate inputs,
+all eleven old blocked gates and old bundle bytes remain unchanged. Current
+0.9 checks qualify the adopted text separately. No other Draft
 RFC or optional experiment is accepted by this decision.
 
 ## Ownership And Transition To 1.0

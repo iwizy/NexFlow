@@ -444,7 +444,7 @@
     },
     {
       "path": "release/0.9/review.md",
-      "sha256": "c85bd92fa65a0d429c24852fc254c99f7b32d8347cab806b36ed7e53d48a696e"
+      "sha256": "73b8d39198ec4a02a7d4a924a26bf3a67afd9c61ba7d1caefcd226f4c3a552d4"
     },
     {
       "path": "release/0.9/record.json",
@@ -513,6 +513,10 @@
     {
       "path": "scripts/release-0-8-readiness-smoke.mjs",
       "sha256": "04daa7c24f2ee2b2bffc80cf7a51c2f5e4cef03af067b9e84e280ee0a3ef9480"
+    },
+    {
+      "path": "scripts/lib/runtime-decision-bundle.mjs",
+      "sha256": "a8d1e18ba42d8636ba190295a94d08de6e8f798122adf59e260ea3e7625e3d16"
     }
   ],
   "policy": {

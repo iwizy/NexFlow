@@ -1,0 +1,173 @@
+{
+  "task": "NF-123",
+  "reviewedOn": "2026-12-01",
+  "assessment": "source-based applicability within existing fixed-command scope; not a dependency repair or independent human audit",
+  "failedEvidence": {
+    "sourceRevision": "40a344ebaf19e255a89a8dd77bdb31d0de76451d",
+    "run": "https://github.com/iwizy/NexFlow/actions/runs/46607372938",
+    "artifactId": 15466746962,
+    "artifactZipSha256": "dc58965cf3c0990c74aece52f5756a3ef7525edd067c42c4451b1ab348ce66ed",
+    "securityReportSha256": "ef5cb50f932dc60bee358777d68aa7fa351c087f971680461de62b0ce119a4cc",
+    "outcome": "requires-review",
+    "unresolved": 2
+  },
+  "policy": {
+    "path": "scripts/test/reference-security-policy.json",
+    "previousSha256": "242fbc0657c16c8503c6d5279c0cec41d2c3498e57a8b0ee2055ed88033faaf2",
+    "currentSha256": "8335be995abf50138c4da388303473f505d46c5a166d9d7a5186f78f6bd28cf2"
+  },
+  "subject": {
+    "graph": "npm-tool",
+    "npm": "11.20.0",
+    "package": "glob",
+    "version": "13.0.6",
+    "directParent": "npm",
+    "otherParents": [
+      "@npmcli/map-workspaces",
+      "@npmcli/package-json",
+      "cacache"
+    ],
+    "notDelivered": true,
+    "locksChanged": false
+  },
+  "advisories": [
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "url": "https://github.com/isaacs/node-glob/security/advisories/GHSA-3g3m-2fjr-6pw4",
+      "canonicalResponseSha256": "778ed657e063af28e04f3c80f014aea4a1ea53499761f8128f98796a743d0cab",
+      "reportedSeverity": "MODERATE",
+      "affected": [
+        {
+          "package": {
+            "name": "glob",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/glob"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "14.0.0"
+                },
+                {
+                  "fixed": "14.0.2"
+                }
+              ]
+            }
+          ],
+          "database_specific": {
+            "last_known_affected_version_range": "<= 14.0.1",
+            "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/10/GHSA-3g3m-2fjr-6pw4/GHSA-3g3m-2fjr-6pw4.json"
+          }
+        },
+        {
+          "package": {
+            "name": "glob",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/glob"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "9.0.0"
+                },
+                {
+                  "fixed": "13.0.7"
+                }
+              ]
+            }
+          ],
+          "database_specific": {
+            "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/10/GHSA-3g3m-2fjr-6pw4/GHSA-3g3m-2fjr-6pw4.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qxr8-q827-836c",
+      "url": "https://github.com/isaacs/node-glob/security/advisories/GHSA-qxr8-q827-836c",
+      "canonicalResponseSha256": "ccc467ae717439a98661c11e9d9f52b06dd91d00629cff4d64314ce7b7f9d15d",
+      "reportedSeverity": "MODERATE",
+      "affected": [
+        {
+          "package": {
+            "name": "glob",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/glob"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "13.0.5"
+                },
+                {
+                  "fixed": "14.0.6"
+                }
+              ]
+            }
+          ],
+          "database_specific": {
+            "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2026/12/GHSA-qxr8-q827-836c/GHSA-qxr8-q827-836c.json",
+            "last_known_affected_version_range": "<= 14.0.5"
+          }
+        }
+      ]
+    }
+  ],
+  "reviewedCallerFiles": [
+    {
+      "component": "npm",
+      "version": "11.20.0",
+      "path": "lib/commands/help-search.js",
+      "sha256": "427065a122af378f3da15865130dbf20eeca2aad9c0b48ab7b40a2d4c5998985"
+    },
+    {
+      "component": "npm",
+      "version": "11.20.0",
+      "path": "lib/commands/help.js",
+      "sha256": "480b8f616dafc6685176f2e063692419777db428d59afb60252d37557acadedb"
+    },
+    {
+      "component": "@npmcli/map-workspaces",
+      "version": "5.0.3",
+      "path": "lib/index.js",
+      "sha256": "1deb734fa3b190cfe235f2c3bbffbd269f85496feadbd2d3e495cd07850bb4dd"
+    },
+    {
+      "component": "@npmcli/package-json",
+      "version": "7.0.5",
+      "path": "lib/normalize.js",
+      "sha256": "ba75d512103e404d6125fb658211069f3eb0db0d6687d499130cd86a2b817014"
+    },
+    {
+      "component": "cacache",
+      "version": "20.0.4",
+      "path": "lib/rm.js",
+      "sha256": "5155f5560ed63bea74732c87d6a10732d5c6e5639785dcfdcdcf93a01943abf6"
+    },
+    {
+      "component": "cacache",
+      "version": "20.0.4",
+      "path": "lib/util/glob.js",
+      "sha256": "a9fd56a76f0b4c39ffd94785128e79ddbc337210b9feb4b09530616948adeb69"
+    },
+    {
+      "component": "cacache",
+      "version": "20.0.4",
+      "path": "lib/verify.js",
+      "sha256": "ebcf90260890644ab7c8760f7858c6cf90f6c2e55f7de7cd9f6175050183445e"
+    }
+  ],
+  "disposition": {
+    "cancellation": "Existing bounded-tooling-risk retained; cancellation is not a security budget in qualified commands.",
+    "ignorePatterns": "Bounded-not-applicable to fixed qualified inputs; no authored/untrusted ignore or workspace patterns reach these npm callers.",
+    "actualUpgrade": "Not performed. 13.0.7 addresses cancellation; the new ignore advisory names 14.0.6. A parent/toolchain upgrade requires separate qualification.",
+    "openExposure": "Affected code remains in external npm. New caller, metadata, pattern, command, target or toolchain invalidates applicability assumptions."
+  },
+  "historicalEvidence": "0.8 policy bytes and report remain pinned to their historical Git source; current policy requires a fresh exact-head collector run."
+}

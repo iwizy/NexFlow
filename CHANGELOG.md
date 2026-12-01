@@ -15,6 +15,11 @@ This project follows a specification-first process. Breaking changes must includ
   schema/input hashes without changing the frozen interoperability oracle.
   Stable-core support decisions remain open; this is not release readiness,
   an automatic converter, a new package or a manifest-version change.
+- Refreshed the build-only glob advisory applicability review after the first
+  NF-123 CI correctly stopped on changed cancellation and new ignore-pattern
+  records. Retained failed evidence and affected-tool limitations; no dependency
+  repair is claimed. Historical 0.8 verification pins its own dated policy bytes,
+  while current package CI scans against the new reviewed policy.
 - Added NF-122's pre-1.0 change inventory: ten existing deprecated fields,
   eighteen pending core contract decisions and eight experimental/out-of-core
   groups, each with owning evidence, consumers, migration and rollback gates.

@@ -23,7 +23,7 @@ form would require its owning decision and a new qualification.
 Manifest `specVersion: "0.1"`, Draft, schema IDs and all 17 kinds remain.
 Package `0.5.0-alpha.1`, output/profile/claim versions and source milestone
 numbers remain independent. Inputs labeled 0.2 are still rejected. No schema,
-example, implementation, dependency lock, oracle or RFC status changes here.
+example, shipped implementation, dependency lock, oracle or RFC status changes here.
 There is no general compatibility claim between all historical 0.1 snapshots.
 
 ## Concrete Authoring Observations
@@ -120,8 +120,19 @@ library, delivered CLI, maintenance tools, validation build and npm tool.
 The report's source revision, package SHA-256 and all dependency inputs must
 match the selected artifact; green status is not a universal npm safety claim.
 
-The unchanged security policy retains bounded tooling risks, not repairs of
-the affected build tool. New/unavailable or changed advisory input fails that
+The security policy retains bounded tooling risks, not repairs of
+the affected build tool. The first candidate's scan correctly stopped on two
+glob 13.0.6 inputs: updated cancellation advisory GHSA-3g3m-2fjr-6pw4 and new
+ignore-pattern advisory GHSA-qxr8-q827-836c. The
+[source-bound applicability review](npm-tool-applicability.json) retains the
+failed run and hashes, records exact caller files and updates only the dated
+policy. Neither delivered graph includes glob. The new ignore-pattern path
+has no untrusted pattern source in the qualified fixed ci/pack/local-install
+commands; unreviewed workspace/package/ignore metadata and other commands
+invalidate that assessment. The old cancellation risk remains bounded, not
+repaired. No dependency or toolchain upgrade is performed.
+
+New/unavailable or changed advisory input still fails the
 collector until reviewed. Current exact-candidate CI and downloaded evidence
 are the receipts; the dated 0.8 scan is not relabeled as a current scan.
 
@@ -132,8 +143,12 @@ are the receipts; the dated 0.8 scan is not relabeled as a current scan.
 | Current PR-head native package upgrade/rollback or trusted signing | Not tested by this task; no new package distribution is proposed. | Separate exact-artifact/target qualification required before a distribution or lifecycle claim. No signing/notarization authority is inferred. |
 | Production runtime/live integration/state migration | Unsupported; not run. | No full runtime, security containment or semantic conformance claim. |
 
-The existing 0.8 readiness verifier checks all 93 frozen source-input hashes
-and retained findings. Relevant source checks and final PR CI supplement that
+The 0.8 readiness verifier preserves all 93 historical source-input hashes and
+retained findings. **92 current input hashes remain identical**; its dated
+applicability policy is now compared with the exact historical Git bytes,
+while the changed current policy requires its own fresh exact-head collector
+result. Historical reports are not rewritten to claim the new policy was
+reviewed in November. Relevant source checks and final PR CI supplement that
 reuse. If package/schema/implementation/locks or authority change later,
 rerun affected migration, packaging, security and target checks against the
 new bytes. Final release/security review at the publication cut remains

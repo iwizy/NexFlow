@@ -1,6 +1,6 @@
 {
   "task": "NF-108",
-  "reviewedOn": "2026-11-20",
+  "reviewedOn": "2026-12-01",
   "reviewMode": "single-maintainer; code/data boundary and dependency/distribution lenses; no independent human audit",
   "scope": "Exact candidate, reviewed repository commands and Node 26.13.1/npm 11.20.0; reassess before release, changed input, version, command, network/proxy configuration or schema authority",
   "dispositions": [
@@ -123,13 +123,26 @@
       "disposition": "bounded-not-applicable",
       "basis": "The npm dependency's direct consumer is node-gyp/lib/download.js. Required --ignore-scripts disables dependency lifecycle/native downloads; fixed HTTPS npm provisioning does not use WebSocket/EventSource/custom TLS callbacks. Local packing/install is offline. Node's embedded undici is a distinct 8.12.2 component scanned separately.",
       "limits": "Affected npm code remains. Enabling node-gyp/lifecycle scripts, arbitrary downloads, custom TLS/proxy policy or WebSocket/EventSource requires a new review. No generic npm or network-stack safety claim."
+    },
+    {
+      "graphs": [
+        "npm-tool"
+      ],
+      "name": "glob",
+      "version": "13.0.6",
+      "advisories": [
+        "GHSA-qxr8-q827-836c"
+      ],
+      "disposition": "bounded-not-applicable",
+      "basis": "The exact npm 11.20.0 callers are reviewed fixed ci/pack/local-install inputs. @npmcli/map-workspaces returns before glob when workspaces are absent; all candidate/build/consumer package roots omit workspaces. @npmcli/package-json uses fixed gyp/readme/man/bin patterns without caller ignore patterns. cacache walks fixed private cache paths without ignore patterns; npm help/help-search are not qualified commands. Authored project manifests enter validation after installation and cannot supply npm ignore/workspace metadata. glob is absent from both delivered graphs.",
+      "limits": "The affected glob implementation remains, not repaired. This assessment excludes unreviewed npm/package/workspace/ignore metadata, user-selected patterns, help/cache-maintenance commands and arbitrary working directories. Reassess caller/source hashes, commands, tool versions, cache paths and input authority before reuse; no general npm or glob safety claim."
     }
   ],
   "reviewedAdvisorySha256": {
     "GHSA-2m5v-pch6-74hx": "f055f6ee0a10ce9b269a89799a3cdfefbfb66846d4a842fe95f89cda8918e350",
     "GHSA-2vr4-cq9g-pvrc": "55afe11c7fdaaaadbbbf641f7313239adc7a39986838cb8959481d323e96e870",
     "GHSA-333x-w4r6-6crp": "614e7909b8c3dfe316829245279689a1e471860da7be214d4c4aa7cf303ec6b0",
-    "GHSA-3g3m-2fjr-6pw4": "6edf5d57639de7d490f68b26caa3414f291369227e0af01474a2615fefeadcbe",
+    "GHSA-3g3m-2fjr-6pw4": "778ed657e063af28e04f3c80f014aea4a1ea53499761f8128f98796a743d0cab",
     "GHSA-3wwx-pv8p-q78v": "0a5d3751918d06aa1c858e03f6460dddc09d4fdedcd3f1dc97a60a601e2c8cc2",
     "GHSA-4qv8-2p9j-2685": "97814c112cbe7fee30d04a819eaf53553bfa394f40d18ab37995b043b8018b4d",
     "GHSA-6j4f-fj2g-mc7p": "b30c68090ff9cdba60443e25488851d655923f18062deacfdb1b3a72d93802e0",
@@ -149,7 +162,8 @@
     "GHSA-w74x-v6f9-j3xg": "48cb589e95121f0829648f0e9e6ea6a561357f0af76fadfc32dec1695e89e981",
     "GHSA-wjr9-j795-jxcr": "54f3fb91824671bf5f2325f10fa29997341da8b2d4e0f5f802c53beb3c6ec4bd",
     "GHSA-xhq7-xmqj-769h": "06ecce398747bb7f816ebf5eeb6d5cb5899f6f5d9627c51a8ddda54a1b7264f8",
-    "GHSA-xjj6-f33q-929c": "7a38d608b34904dc6648687e0791ba88674b2a3a985659846707b29c4b76770f"
+    "GHSA-xjj6-f33q-929c": "7a38d608b34904dc6648687e0791ba88674b2a3a985659846707b29c4b76770f",
+    "GHSA-qxr8-q827-836c": "ccc467ae717439a98661c11e9d9f52b06dd91d00629cff4d64314ce7b7f9d15d"
   },
   "advisoryRefreshes": [
     {
@@ -165,6 +179,13 @@
       "previousCanonicalSha256": "88abf5b2382db287c3b2b22b656720d55bfa75b90ca67ba219242cccbb8dc54f",
       "currentCanonicalSha256": "256d69a1ebdc0346f66a72ccc975adca0dde1d98605de583028d1aa1d8ab437e",
       "basis": "The previous CI response reported this advisory on 2026-11-18. The current OSV record retains the affected range with withdrawn=2026-11-18T15:38:56Z; its exact-version query returns no matches on 2026-11-20. The upstream notice says the report is not a security issue. Static review independently bounds the sole npm-tool consumer to node-gyp's fixed Windows build-file patterns and disabled lifecycle scripts."
+    },
+    {
+      "id": "GHSA-3g3m-2fjr-6pw4",
+      "reviewedOn": "2026-12-01",
+      "previousCanonicalSha256": "6edf5d57639de7d490f68b26caa3414f291369227e0af01474a2615fefeadcbe",
+      "currentCanonicalSha256": "778ed657e063af28e04f3c80f014aea4a1ea53499761f8128f98796a743d0cab",
+      "basis": "Upstream now lists the 13.0.7 backport and splits affected ranges. The installed 13.0.6 remains affected; qualified fixed workloads do not rely on AbortSignal cancellation as a security/resource budget. Existing bounded-tooling-risk disposition retained, not repaired."
     }
   ]
 }

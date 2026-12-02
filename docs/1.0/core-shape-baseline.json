@@ -42,7 +42,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -224,7 +224,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -355,7 +355,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -409,7 +409,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -796,7 +796,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -891,7 +891,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -939,7 +939,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -979,7 +979,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -1023,7 +1023,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -1070,7 +1070,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -1143,7 +1143,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -1185,7 +1185,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -1245,7 +1245,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -1316,7 +1316,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -1424,7 +1424,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -1500,7 +1500,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -1544,7 +1544,7 @@
       ],
       "requiredAndClosedObjectSites": [
         {
-          "pointer": "/",
+          "pointer": "",
           "required": [
             "specVersion",
             "kind",
@@ -2582,5 +2582,6 @@
     "retainedDifferences": 5,
     "outsideCommonScope": 306,
     "futureStableQualification": "not-tested"
-  }
+  },
+  "pointerNotation": "JSON Pointer; the empty string identifies the schema root."
 }

@@ -101,6 +101,8 @@ Previously acknowledged ownership and accepted RFC-0026 P1-P6 remain bounded.
   not native target or 1.0 implementation qualification.
 - Cross-audited all **72 source pins**, 18 schemas, 134 required/closed-object
   sites, 86 field rows and ten deprecations against immutable baseline Git blobs.
+  All 134 catalog locations also resolve back to the same required/closed
+  constraints in their pinned schema; root uses the correct empty JSON Pointer.
   Current schema/implementation/locks/corpus/oracle remain byte-exact. The current
   conformance status paragraph advances; its preceding normative text is exact.
 - Retained semantic coverage is **67 Checked / 6 Partial / 13 Gap** reference
@@ -114,7 +116,7 @@ Previously acknowledged ownership and accepted RFC-0026 P1-P6 remain bounded.
   was rerun correctly and passed; the first log is retained locally. It was an
   invocation error, not a product test failure or a hidden expected-output change.
 - Proposal SHA-256: `706826cf06c44eeba8b15f2f0eaa0a07c50ac10150026c7cdcb35fb7f884a868`.
-- Baseline catalog SHA-256: `e7b8520f35cd4be8d744c58e05695d3b15bf28ffad2ba038cb3a1282ad90aa32`.
+- Baseline catalog SHA-256: `54ed8863c586e4194006a5849fd8bd56d1a5a922fc6a0ec3e68d119b9746ad7d`.
 
 Exact published PR head and subsequent CI receipts are recorded in the PR and
 canonical task card; this source-bound review does not forge its own commit hash.

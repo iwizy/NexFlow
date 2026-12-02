@@ -34,11 +34,11 @@
     {
       "path": "node_modules/pacote/lib/fetcher.js",
       "beforeSha256": "97dbf9a402ad3329c517aa35928da4c115a2e3a77b51f513729a8e253ee1144a",
-      "afterSha256": "91383de2f1d6f97daca0c6b066d94b3f165de8a9906c350c5af265c268f750a7",
+      "afterSha256": "696233e808f4bb956eb51cd8f6538e158990783252f4b19bedee76f7f612ed5d",
       "replacements": [
         {
           "before": "    const extractor = tar.x(this.#tarxOptions({ cwd: dest }))\n    const p = new Promise((resolve, reject) => {\n      extractor.on('end', () => {\n        resolve({\n          resolved: this.resolved,\n          integrity: this.integrity && String(this.integrity),\n          from: this.from,\n        })\n      })\n\n      extractor.on('error', er => {\n        log.warn('tar', er.message)\n        log.silly('tar', er)\n        reject(er)\n      })\n\n      tarball.on('error', er => reject(er))\n    })\n\n    tarball.pipe(extractor)\n    return p",
-          "after": "    return tar.x({ ...this.#tarxOptions({ cwd: dest }), input: tarball })\n      .then(() => ({\n        resolved: this.resolved,\n        integrity: this.integrity && String(this.integrity),\n        from: this.from,\n      }))\n      .catch(er => {\n        log.warn('tar', er.message)\n        log.silly('tar', er)\n        throw er\n      })"
+          "after": "    // tar 8 may stop at the TAR terminator before the input is complete.\n    // Await the integrity/cache stream's own EOF and preserve late errors.\n    const completed = tarball.promise()\n    const extracted = tar.x({ ...this.#tarxOptions({ cwd: dest }), input: tarball })\n      .then(() => tarball.resume())\n    return Promise.all([completed, extracted])\n      .then(() => ({\n        resolved: this.resolved,\n        integrity: this.integrity && String(this.integrity),\n        from: this.from,\n      }))\n      .catch(er => {\n        if (!tarball.destroyed) {\n          tarball.destroy(er)\n        }\n        log.warn('tar', er.message)\n        log.silly('tar', er)\n        throw er\n      })"
         }
       ]
     }

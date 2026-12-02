@@ -16,10 +16,10 @@ const write=(file,value)=>writeFileSync(file,JSON.stringify(value,null,2)+"\n");
 const run=(args,cwd=repository)=>execFileSync(process.execPath,args,{cwd,encoding:"utf8",stdio:["ignore","pipe","pipe"]});
 export const npm=process.env.npm_execpath||fileURLToPath(new URL("../lib/node_modules/npm/bin/npm-cli.js",pathToFileURL(process.execPath)));
 const npmRoot=path.resolve(path.dirname(npm),"..");
+export const buildToolchain=verifyBuildNpm(npm);
 const require=createRequire(pathToFileURL(path.join(npmRoot,"package.json")));
 const tar=require("tar");
 assert.equal(require("tar/package.json").version,"8.0.2");
-export const buildToolchain=verifyBuildNpm(npm);
 export function archiveEntries(file) {
   const entries=[],seen=new Set();let size=0;
   tar.listSync({file,strict:true,onReadEntry:entry=>{

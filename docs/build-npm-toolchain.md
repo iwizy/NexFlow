@@ -21,7 +21,8 @@ tar 8 changes the stream and sync APIs. Three exact-source
 pacote's extraction and directory packing, and npm's tarball-content listing:
 
 - Registry/local archive input goes to tar 8's asynchronous `input` API;
-  extraction completion and errors propagate through the existing promise.
+  extraction and complete input integrity/cache EOF are both awaited; late
+  input failures cannot become successful installations.
 - Packing adapts the web readable stream to a Node readable stream.
 - Content listing awaits completion before reporting package metadata.
 
@@ -68,7 +69,10 @@ Actual upstream versions remain visible in the SBOM.
 
 The focused regression reproduces minimatch's literal-negation defect in the
 original hash-verified input and verifies literal `!`/`#` behavior with the
-replacement. A mutated private tool is refused. The existing package suite
+replacement. A mutated private tool is refused before executable dependencies are loaded.
+Chunked sources with a valid early TAR terminator and a delayed integrity or
+transport failure are rejected with and without cache; a valid full-stream
+control succeeds. The existing package suite
 checks reproducibility, real offline installs, hostile/corrupt archives and
 ordinary CLI/library behavior; installed security boundaries and fresh OSV
 results remain separate gates.

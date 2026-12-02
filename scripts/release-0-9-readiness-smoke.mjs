@@ -30,7 +30,7 @@ const synchronized=new Map(e.policy.synchronizedInputs.map(pin=>[pin.path,pin]))
 // Published 0.9 pins remain checked against their original Git blobs. The
 // separately qualified current build tool/CI route may advance after release.
 // Schema, implementation, locks and accepted policy guards remain exact.
-const currentBuildInputs=new Set(['scripts/reference-security-collect.mjs','.github/workflows/stabilization-release-review.yml']);
+const currentBuildInputs=new Set(['scripts/reference-security-collect.mjs','scripts/reference-cli-smoke.mjs','.github/workflows/stabilization-release-review.yml']);
 assert.deepEqual([...synchronized.keys()].sort(),['docs/compatibility-matrix.md','docs/compatibility.md','docs/governance.md','docs/versioning.md']);
 for(const pin of synchronized.values()){
   assert.equal(sha(reviewed(pin.path)),pin.sha256,pin.path);

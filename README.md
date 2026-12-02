@@ -21,6 +21,12 @@ retained authoring migrations and adopted version/support policy.
 
 ## Status
 
+[NF-125 / Draft RFC-0027](rfcs/RFC-0027-stable-core-contracts.md) prepares
+the normative core proposal for 1.0: declaration/reference/authority semantics,
+explicit unsupported behavior and a separate language/schema/migration choice.
+It does not accept a stable format, change current 0.1 Draft, promote tooling
+claims or publish 1.0. [Technical review](rfcs/reviews/2026-12-02-stable-core-review.md).
+
 The [0.9 source review](release/0.9/review.md) records the explicit adoption of
 [RFC-0026](rfcs/RFC-0026-stable-version-support-and-compatibility.md) and technical
 readiness with retained limitations. The separately authorized

@@ -48,7 +48,12 @@ remains a single-operation synthetic offline source fixture. Live integrations,
 executable extension loading, production runtime and full conformance remain
 deferred; public source checks do not expand installer or signing support.
 
-The next release line is **1.0 Stable Core Specification**. Included scope,
+The next release line is **1.0 Stable Core Specification**.
+[NF-125 / Draft RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) now prepares
+six proposed normative slices and C01-C18 dispositions with source-bound shape/
+reference evidence. Explicit scope adoption and a separate language/schema/
+migration decision remain pending; actual 1.0 support is not implemented.
+[Technical review](../rfcs/reviews/2026-12-02-stable-core-review.md). Included scope,
 contract/dialect identity, semantic/diagnostic/CLI promises and remaining
 qualification must be decided and evidenced before stability is claimed.
 Publication of 0.9 does not start those tasks or accept C01-C18. The dated

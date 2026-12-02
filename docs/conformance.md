@@ -392,21 +392,17 @@ The following behavior is non-conforming:
 
 ## Current Repository Status
 
-This repository currently provides:
+Current evidence includes the 0.1 Draft manifests/schemas, 109 maintained
+example manifests, the published reference validator/CLI
+[0.5.0-alpha.1](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1),
+limited semantic/reference checks and the source-only synthetic offline host.
+The [current matrix](compatibility-matrix.md) and
+[0.9 publication result](../release/0.9/publication-result.md) bound those claims.
+They do not establish complete NF-SEMANTIC, production runtime enforcement,
+live integration support or a stable public diagnostic/API contract.
 
-- `NF-MANIFEST` draft documentation
-- `NF-SCHEMA` draft schemas
-- reference examples
-- full schema validation for maintained examples
-- standalone machine-readable and human-readable conformance claim templates
-- limited semantic reference smoke checks that do not establish complete `NF-SEMANTIC` conformance
-- draft CloudEvents and OpenTelemetry event mapping documentation without an
-  encoder, importer, SDK, transport, collector, or storage implementation
-- validation guidance
-
-It does not currently provide:
-
-- semantic validation tooling
-- reference CLI
-- runtime enforcement
-- provider integrations
+[Draft RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) proposes future core
+rules and a separate language/schema/migration choice. Preparation does not
+adopt those rules, make current manifest kinds stable or qualify an implementation
+for them. Missing/unsupported/not-tested meanings remain explicit; conformance
+claim syntax alone is not certification or execution authority.

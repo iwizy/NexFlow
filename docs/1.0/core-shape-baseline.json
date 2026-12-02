@@ -1,0 +1,2586 @@
+{
+  "recordFormat": "nf125-proposal-baseline-1",
+  "task": "NF-125",
+  "recordedOn": "2026-12-02",
+  "status": "proposal-not-accepted",
+  "baseline": {
+    "revision": "6acb5096a3fa8780a9adeb76c0ca3a22005379f7",
+    "tree": "84683868bd9d4735fedfe10bd50975577a37811f",
+    "manifestSpecVersion": "0.1",
+    "specificationStatus": "Draft"
+  },
+  "purpose": "Exact existing shape/reference evidence for RFC-0027; not a new schema artifact, stable conformance result or implemented 1.0 dispatcher. Conditional schema constraints and local references remain authoritative in the pinned source schemas.",
+  "proposal": {
+    "rfc": "rfcs/RFC-0027-stable-core-contracts.md",
+    "slices": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "languageDecision": "pending-explicit-maintainer-decision",
+    "recommendedSpecVersion": "1.0",
+    "recommendedSchemaIdPrefix": "https://nexflow.dev/schemas/spec/1.0/",
+    "currentSchemasChanged": false,
+    "currentImplementationChanged": false,
+    "currentClaimsPromoted": false,
+    "publicationAuthorized": false
+  },
+  "schemaInputs": [
+    {
+      "path": "schemas/actors.schema.json",
+      "sha256": "fb376254763eaa670696618678629f049cb6f782b7816aa20e0216e9625c21a3",
+      "schemaId": "https://nexflow.dev/schemas/actors.schema.json",
+      "kind": "ActorSet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "actors"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "actors"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor",
+          "required": [
+            "id",
+            "kind",
+            "displayName",
+            "description",
+            "roles",
+            "responsibilities"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/0/not/anyOf/0",
+          "required": [
+            "agentRef"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/0/not/anyOf/1",
+          "required": [
+            "operatedBy"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/0/not/anyOf/2",
+          "required": [
+            "representedBy"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/0/not/anyOf/3",
+          "required": [
+            "integrationRef"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/1",
+          "required": [
+            "agentRef"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/1/not/anyOf/0",
+          "required": [
+            "operatedBy"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/1/not/anyOf/1",
+          "required": [
+            "representedBy"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/1/not/anyOf/2",
+          "required": [
+            "integrationRef"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/2",
+          "required": [
+            "operatedBy"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/2/not/anyOf/0",
+          "required": [
+            "agentRef"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/2/not/anyOf/1",
+          "required": [
+            "representedBy"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/2/not/anyOf/2",
+          "required": [
+            "integrationRef"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/3",
+          "required": [
+            "operatedBy"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/3/not/anyOf/0",
+          "required": [
+            "agentRef"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/3/not/anyOf/1",
+          "required": [
+            "representedBy"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/4",
+          "required": [
+            "representedBy"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/4/not/anyOf/0",
+          "required": [
+            "agentRef"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/4/not/anyOf/1",
+          "required": [
+            "operatedBy"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actor/oneOf/4/not/anyOf/2",
+          "required": [
+            "integrationRef"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "#/$defs/actor",
+        "common.schema.json#/$defs/actorReference",
+        "common.schema.json#/$defs/agentReference",
+        "common.schema.json#/$defs/extensionAttachment",
+        "common.schema.json#/$defs/extensionReference",
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/idList",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/nonEmptyString",
+        "common.schema.json#/$defs/specVersion",
+        "common.schema.json#/$defs/stringList"
+      ]
+    },
+    {
+      "path": "schemas/agent-definitions.schema.json",
+      "sha256": "0faad7750d9fd95914e09ee7ffbfb23236da303fbcfd211ce77c45589bfa68d7",
+      "schemaId": "https://nexflow.dev/schemas/agent-definitions.schema.json",
+      "kind": "AgentDefinitionSet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "agentDefinitions"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "agentDefinitions"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/agentDefinitions/items",
+          "required": [
+            "id",
+            "agentRef",
+            "definitionVersion",
+            "status",
+            "owner",
+            "description",
+            "components",
+            "autonomyLevel",
+            "review",
+            "audit"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/agentDefinitions/items/properties/review",
+          "required": [
+            "required"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/agentDefinitions/items/properties/review/properties",
+          "required": {
+            "type": "boolean"
+          },
+          "closed": false
+        },
+        {
+          "pointer": "/properties/agentDefinitions/items/allOf/0/if",
+          "required": [
+            "status"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/agentDefinitions/items/allOf/0/then",
+          "required": [
+            "changeSummary",
+            "compatibility"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/agentDefinitions/items/allOf/0/then/properties/components",
+          "required": [
+            "modelProfileRef",
+            "promptSetRef",
+            "retrievalProfileRef",
+            "permissionRefs",
+            "capabilityRefs",
+            "contextSourceRefs",
+            "memoryScopes",
+            "extensionRefs"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/agentDefinitions/items/allOf/0/then/properties/review",
+          "required": [
+            "required",
+            "state",
+            "approvers",
+            "approvalGate",
+            "activationCriteria"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/agentDefinitions/items/allOf/0/then/properties/review/properties",
+          "required": {
+            "const": true
+          },
+          "closed": false
+        },
+        {
+          "pointer": "/properties/agentDefinitions/items/allOf/0/then/properties/compatibility",
+          "required": [
+            "impact",
+            "notes"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/agentDefinitions/items/allOf/0/then/properties/audit",
+          "required": [
+            "recordAgentDefinitionRef",
+            "recordDefinitionVersion",
+            "recordComponentRefs",
+            "recordReviewState",
+            "recordChangeSummary",
+            "events"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "common.schema.json#/$defs/autonomyLevel",
+        "common.schema.json#/$defs/eventTypeList",
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/idList",
+        "common.schema.json#/$defs/memoryScope",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/specVersion",
+        "common.schema.json#/$defs/stringList"
+      ]
+    },
+    {
+      "path": "schemas/agents.schema.json",
+      "sha256": "7505ce0ad4ce18eb74a477982b31b77ca06d8069022300171c28e1ada419b24e",
+      "schemaId": "https://nexflow.dev/schemas/agents.schema.json",
+      "kind": "AgentSet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "agents"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "agents"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/agents/items",
+          "required": [
+            "id",
+            "displayName",
+            "role",
+            "description",
+            "responsibilities",
+            "skills"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/agents/items/properties/providerPreferences/items",
+          "required": [
+            "provider",
+            "priority"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "common.schema.json#/$defs/autonomyLevel",
+        "common.schema.json#/$defs/extensionAttachment",
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/idList",
+        "common.schema.json#/$defs/memoryScope",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/nonEmptyString",
+        "common.schema.json#/$defs/specVersion"
+      ]
+    },
+    {
+      "path": "schemas/capabilities.schema.json",
+      "sha256": "4fc446a356b2f7709bf259ad6fbf4632a64bc77800a43e77b81354710e5e3026",
+      "schemaId": "https://nexflow.dev/schemas/capabilities.schema.json",
+      "kind": "CapabilitySet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "capabilities"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "capabilities"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/capabilities/items",
+          "required": [
+            "id",
+            "description",
+            "risk"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/riskLevel",
+        "common.schema.json#/$defs/specVersion"
+      ]
+    },
+    {
+      "path": "schemas/common.schema.json",
+      "sha256": "a02f583325e2b20ffbb659efa451206579779a557a5fc89fbb412c10414630cc",
+      "schemaId": "https://nexflow.dev/schemas/common.schema.json",
+      "kind": null,
+      "rootRequired": [],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/$defs/typedReferenceScope",
+          "required": [
+            "kind",
+            "id"
+          ],
+          "closed": true
+        },
+        {
+          "pointer": "/$defs/typedReference",
+          "required": [
+            "kind",
+            "id"
+          ],
+          "closed": true
+        },
+        {
+          "pointer": "/$defs/approvalGateTarget/allOf/2/oneOf/1",
+          "required": [
+            "scope"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/actorReference/allOf/1/not",
+          "required": [
+            "scope"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/agentReference/allOf/1/not",
+          "required": [
+            "scope"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/extensionReference/allOf/1/not",
+          "required": [
+            "scope"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/credentialHandlingPolicy",
+          "required": [
+            "default",
+            "rules",
+            "controls",
+            "audit"
+          ],
+          "closed": true
+        },
+        {
+          "pointer": "/$defs/credentialHandlingPolicy/properties/rules/items",
+          "required": [
+            "id",
+            "description",
+            "credentialRef",
+            "kind",
+            "effect",
+            "actors",
+            "purposes",
+            "targets",
+            "lease"
+          ],
+          "closed": true
+        },
+        {
+          "pointer": "/$defs/credentialHandlingPolicy/properties/rules/items/properties/targets",
+          "required": [],
+          "closed": true
+        },
+        {
+          "pointer": "/$defs/credentialHandlingPolicy/properties/rules/items/properties/targets/anyOf/0",
+          "required": [
+            "domains"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/credentialHandlingPolicy/properties/rules/items/properties/targets/anyOf/1",
+          "required": [
+            "contextSources"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/credentialHandlingPolicy/properties/rules/items/properties/targets/anyOf/2",
+          "required": [
+            "providers"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/credentialHandlingPolicy/properties/rules/items/properties/targets/anyOf/3",
+          "required": [
+            "extensions"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/credentialHandlingPolicy/properties/rules/items/properties/lease",
+          "required": [
+            "scope",
+            "renewal"
+          ],
+          "closed": true
+        },
+        {
+          "pointer": "/$defs/credentialHandlingPolicy/properties/rules/items/allOf/0/if",
+          "required": [
+            "effect"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/credentialHandlingPolicy/properties/rules/items/allOf/0/then",
+          "required": [
+            "approvalGate"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/credentialHandlingPolicy/properties/rules/items/allOf/0/else/not",
+          "required": [
+            "approvalGate"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/credentialHandlingPolicy/properties/controls",
+          "required": [
+            "valuesInManifests",
+            "ambientDiscovery",
+            "directActorExposure",
+            "delegation",
+            "persistence"
+          ],
+          "closed": true
+        },
+        {
+          "pointer": "/$defs/credentialHandlingPolicy/properties/audit",
+          "required": [
+            "events",
+            "recordDecisions",
+            "recordActor",
+            "recordCredentialRef",
+            "recordTarget",
+            "redactValues"
+          ],
+          "closed": true
+        },
+        {
+          "pointer": "/$defs/networkAccessPolicy",
+          "required": [
+            "default",
+            "rules",
+            "transport",
+            "audit"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/networkAccessPolicy/properties/rules/items",
+          "required": [
+            "id",
+            "description",
+            "effect",
+            "actors",
+            "purposes",
+            "destinations"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/networkAccessPolicy/properties/rules/items/properties/destinations/anyOf/0",
+          "required": [
+            "domains"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/networkAccessPolicy/properties/rules/items/properties/destinations/anyOf/1",
+          "required": [
+            "contextSources"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/networkAccessPolicy/properties/rules/items/properties/destinations/anyOf/2",
+          "required": [
+            "providers"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/networkAccessPolicy/properties/rules/items/properties/destinations/anyOf/3",
+          "required": [
+            "extensions"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/networkAccessPolicy/properties/rules/items/allOf/0/if",
+          "required": [
+            "effect"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/networkAccessPolicy/properties/rules/items/allOf/0/then",
+          "required": [
+            "approvalGate"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/networkAccessPolicy/properties/rules/items/allOf/0/else/not",
+          "required": [
+            "approvalGate"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/networkAccessPolicy/properties/transport",
+          "required": [
+            "requireTls",
+            "allowPrivateNetworks",
+            "allowLoopback",
+            "followRedirects",
+            "maxRedirects"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/networkAccessPolicy/properties/audit",
+          "required": [
+            "events",
+            "recordDecisions",
+            "recordDestination",
+            "recordPurpose",
+            "redactQuery",
+            "redactHeaders"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/humanOverridePolicy",
+          "required": [
+            "authorities",
+            "operations",
+            "response",
+            "resume",
+            "audit"
+          ],
+          "closed": true
+        },
+        {
+          "pointer": "/$defs/humanOverridePolicy/properties/response",
+          "required": [
+            "blockNewActions",
+            "inFlightActions",
+            "onFailure"
+          ],
+          "closed": true
+        },
+        {
+          "pointer": "/$defs/humanOverridePolicy/properties/resume",
+          "required": [
+            "mode",
+            "approvalGate",
+            "requireReason"
+          ],
+          "closed": true
+        },
+        {
+          "pointer": "/$defs/humanOverridePolicy/properties/audit",
+          "required": [
+            "events",
+            "recordAuthority",
+            "recordReason",
+            "recordTarget",
+            "recordOutcome"
+          ],
+          "closed": true
+        },
+        {
+          "pointer": "/$defs/artifact",
+          "required": [
+            "id",
+            "type"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/approvalGate",
+          "required": [
+            "id",
+            "description"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/approvalGate/allOf/0/not",
+          "required": [
+            "targets",
+            "appliesTo"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/extensionAttachment",
+          "required": [
+            "namespace"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "#/$defs/actorReference",
+        "#/$defs/approvalGateTarget",
+        "#/$defs/approvalGateTargetKind",
+        "#/$defs/approvalGateTargetList",
+        "#/$defs/classification",
+        "#/$defs/credentialKind",
+        "#/$defs/credentialPurpose",
+        "#/$defs/eventType",
+        "#/$defs/eventTypeList",
+        "#/$defs/humanOverrideOperation",
+        "#/$defs/id",
+        "#/$defs/idList",
+        "#/$defs/nonEmptyString",
+        "#/$defs/permissionEffect",
+        "#/$defs/referenceTargetKind",
+        "#/$defs/resourceReference",
+        "#/$defs/typedReference",
+        "#/$defs/typedReferenceScope"
+      ]
+    },
+    {
+      "path": "schemas/context.schema.json",
+      "sha256": "ad0fc663f5e4bf92eb033d250e38c2ef914947834aa03fc257d601a6226ad7a8",
+      "schemaId": "https://nexflow.dev/schemas/context.schema.json",
+      "kind": "ContextSet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "contextSources"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "contextSources"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/contextSources/items",
+          "required": [
+            "id",
+            "type",
+            "description",
+            "access",
+            "classification"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/contextSources/items/properties/access",
+          "required": [
+            "default"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/contextSources/items/properties/mcp",
+          "required": [
+            "serverId",
+            "exposes"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/contextSources/items/allOf/0/if",
+          "required": [
+            "type"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/contextSources/items/allOf/0/then",
+          "required": [
+            "mcp"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/contextSources/items/allOf/1/if",
+          "required": [
+            "mcp"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/contextSources/items/allOf/1/if/properties/mcp",
+          "required": [
+            "exposes"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/contextSources/items/allOf/1/then/properties/mcp",
+          "required": [
+            "allowedTools",
+            "requiresApprovalForTools"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "common.schema.json#/$defs/accessMode",
+        "common.schema.json#/$defs/classification",
+        "common.schema.json#/$defs/extensionAttachment",
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/idList",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/specVersion"
+      ]
+    },
+    {
+      "path": "schemas/events.schema.json",
+      "sha256": "d08c9cce4106394c5bf53a034ff8a574bfe11ccf085ac53f508459d7a0e98a65",
+      "schemaId": "https://nexflow.dev/schemas/events.schema.json",
+      "kind": "EventSet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "events"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "events"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/envelope/properties",
+          "required": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "closed": false
+        },
+        {
+          "pointer": "/properties/events/items",
+          "required": [
+            "type",
+            "description",
+            "payload"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "common.schema.json#/$defs/eventType",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/specVersion"
+      ]
+    },
+    {
+      "path": "schemas/extensions.schema.json",
+      "sha256": "1c87855f8ec5eeba871981ab8d0feac4f026c508b943644bfbc350685270a31d",
+      "schemaId": "https://nexflow.dev/schemas/extensions.schema.json",
+      "kind": "ExtensionSet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "extensions"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "extensions"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/extensions/items",
+          "required": [
+            "id",
+            "namespace",
+            "displayName",
+            "lifecycle"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/idList",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/specVersion"
+      ]
+    },
+    {
+      "path": "schemas/handoffs.schema.json",
+      "sha256": "40af0a3c48b63f8709e8297badf4a9100fdcc3b22f66cc3c748b88628e5b1ab5",
+      "schemaId": "https://nexflow.dev/schemas/handoffs.schema.json",
+      "kind": "HandoffSet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "handoffs"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "handoffs"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/handoffs/items",
+          "required": [
+            "id",
+            "from",
+            "to",
+            "reason",
+            "status",
+            "nextAction"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "common.schema.json#/$defs/handoffStatus",
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/idList",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/specVersion",
+        "common.schema.json#/$defs/stringList"
+      ]
+    },
+    {
+      "path": "schemas/memory.schema.json",
+      "sha256": "75a655d9b1aa57be73c6ec738e10faea327837838ecf2a4b7a1031e28486fb59",
+      "schemaId": "https://nexflow.dev/schemas/memory.schema.json",
+      "kind": "MemorySet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "memoryScopes"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "memoryScopes"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/memoryScopes/items",
+          "required": [
+            "scope",
+            "retention",
+            "ownership",
+            "visibility",
+            "updateRules",
+            "sensitivity",
+            "allowedConsumers"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "common.schema.json#/$defs/classification",
+        "common.schema.json#/$defs/eventTypeList",
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/idList",
+        "common.schema.json#/$defs/memoryScope",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/specVersion",
+        "common.schema.json#/$defs/stringList"
+      ]
+    },
+    {
+      "path": "schemas/model-profiles.schema.json",
+      "sha256": "0503322e7f73d62d3bbcad226799d6615ffc36339c2e9d9afe951c542a57ed00",
+      "schemaId": "https://nexflow.dev/schemas/model-profiles.schema.json",
+      "kind": "ModelProfileSet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "modelProfiles"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "modelProfiles"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/modelProfiles/items",
+          "required": [
+            "id",
+            "description",
+            "modelClass",
+            "selection",
+            "audit"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/modelProfiles/items/properties/selection",
+          "required": [
+            "mode"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/modelProfiles/items/properties/selection/properties/pinnedModel",
+          "required": [
+            "providerRef",
+            "modelId"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/modelProfiles/items/properties/fallback",
+          "required": [
+            "allowed"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/modelProfiles/items/properties/review/properties",
+          "required": {
+            "type": "boolean"
+          },
+          "closed": false
+        }
+      ],
+      "references": [
+        "common.schema.json#/$defs/classification",
+        "common.schema.json#/$defs/eventTypeList",
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/idList",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/specVersion",
+        "common.schema.json#/$defs/stringList"
+      ]
+    },
+    {
+      "path": "schemas/permissions.schema.json",
+      "sha256": "64084ad81e53b3629dfc4ecab3faf4ebd765105a3072c5f627c5d31daee2fbb0",
+      "schemaId": "https://nexflow.dev/schemas/permissions.schema.json",
+      "kind": "PermissionSet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "permissions"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "permissions"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/permissions/items",
+          "required": [
+            "id",
+            "description",
+            "subjects",
+            "capabilities",
+            "effect"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/idList",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/permissionEffect",
+        "common.schema.json#/$defs/specVersion"
+      ]
+    },
+    {
+      "path": "schemas/project.schema.json",
+      "sha256": "586bc846277b846f723371a734952fc30cf29e8c916d6b52db1897ac32fc0778",
+      "schemaId": "https://nexflow.dev/schemas/project.schema.json",
+      "kind": "Project",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "project"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "project"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/project",
+          "required": [
+            "id",
+            "displayName",
+            "description"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/project/properties/maintainers/items",
+          "required": [
+            "id",
+            "name"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/manifests/allOf/0/not",
+          "required": [
+            "workflow",
+            "workflows"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "#/$defs/sourcePath",
+        "common.schema.json#/$defs/approvalGate",
+        "common.schema.json#/$defs/autonomyLevel",
+        "common.schema.json#/$defs/credentialHandlingPolicy",
+        "common.schema.json#/$defs/humanOverridePolicy",
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/networkAccessPolicy",
+        "common.schema.json#/$defs/specVersion"
+      ]
+    },
+    {
+      "path": "schemas/prompt-sets.schema.json",
+      "sha256": "feaff935c6337638e4bd2cffdcd54d7bad516958cad0d0407185261dc2439d02",
+      "schemaId": "https://nexflow.dev/schemas/prompt-sets.schema.json",
+      "kind": "PromptSet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "promptSets"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "promptSets"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/promptSets/items",
+          "required": [
+            "id",
+            "description",
+            "version",
+            "status",
+            "owner",
+            "prompts",
+            "review",
+            "audit"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/promptSets/items/properties/prompts/items",
+          "required": [
+            "id",
+            "kind",
+            "revision"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/promptSets/items/properties/review",
+          "required": [
+            "required",
+            "safetyReviewStatus"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/promptSets/items/properties/review/properties",
+          "required": {
+            "type": "boolean"
+          },
+          "closed": false
+        }
+      ],
+      "references": [
+        "common.schema.json#/$defs/classification",
+        "common.schema.json#/$defs/eventTypeList",
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/idList",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/specVersion",
+        "common.schema.json#/$defs/stringList"
+      ]
+    },
+    {
+      "path": "schemas/providers.schema.json",
+      "sha256": "e3b55c4fbc2a86c05a82be8a7b3ef8126e04a13d425d5654a0e2ee0bca31e4fb",
+      "schemaId": "https://nexflow.dev/schemas/providers.schema.json",
+      "kind": "ProviderSet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "providers"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "providers"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/providerConstraints/properties/dataRetention",
+          "required": [
+            "mode"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/providerConstraints/properties/dataRetention/allOf/0/if",
+          "required": [
+            "mode"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/providerConstraints/properties/dataRetention/allOf/0/then",
+          "required": [
+            "maxDuration"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/providerConstraints/allOf/0/not",
+          "required": [
+            "trainingUse",
+            "allowTrainingUse"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/providerConstraints/allOf/1/if",
+          "required": [
+            "allowedRegions"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/providerConstraints/allOf/1/then",
+          "required": [
+            "dataResidency"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/providerConstraints/allOf/2/if",
+          "required": [
+            "dataResidency"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/$defs/providerConstraints/allOf/2/then",
+          "required": [
+            "allowedRegions"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/providers/items",
+          "required": [
+            "id",
+            "type",
+            "description"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/providers/items/allOf/0/not",
+          "required": [
+            "features",
+            "capabilities"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "#/$defs/providerConstraints",
+        "#/$defs/providerFeature",
+        "#/$defs/providerFeatureList",
+        "common.schema.json#/$defs/classification",
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/idList",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/specVersion"
+      ]
+    },
+    {
+      "path": "schemas/retrieval-profiles.schema.json",
+      "sha256": "685bce372bc68e454b015afd39f412adc88c386f45c56144842fc11e4ff75ade",
+      "schemaId": "https://nexflow.dev/schemas/retrieval-profiles.schema.json",
+      "kind": "RetrievalProfileSet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "retrievalProfiles"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "retrievalProfiles"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/retrievalProfiles/items",
+          "required": [
+            "id",
+            "description",
+            "version",
+            "status",
+            "owner",
+            "sources",
+            "audit"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/retrievalProfiles/items/properties/sources/items",
+          "required": [
+            "contextSourceRef",
+            "purpose"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/retrievalProfiles/items/properties/sources/items/properties",
+          "required": {
+            "type": "boolean"
+          },
+          "closed": false
+        },
+        {
+          "pointer": "/properties/retrievalProfiles/items/properties/citations/properties",
+          "required": {
+            "type": "boolean"
+          },
+          "closed": false
+        },
+        {
+          "pointer": "/properties/retrievalProfiles/items/properties/review/properties",
+          "required": {
+            "type": "boolean"
+          },
+          "closed": false
+        }
+      ],
+      "references": [
+        "common.schema.json#/$defs/accessMode",
+        "common.schema.json#/$defs/classification",
+        "common.schema.json#/$defs/eventTypeList",
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/idList",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/specVersion",
+        "common.schema.json#/$defs/stringList"
+      ]
+    },
+    {
+      "path": "schemas/tasks.schema.json",
+      "sha256": "4cf1f1f35396240abf7da7e018e03a0e99b99c71cb9881c4f729c0175a07a250",
+      "schemaId": "https://nexflow.dev/schemas/tasks.schema.json",
+      "kind": "TaskSet",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "tasks"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "tasks"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/tasks/items",
+          "required": [
+            "id",
+            "title",
+            "status",
+            "owner",
+            "acceptanceCriteria"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "common.schema.json#/$defs/artifact",
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/idList",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/specVersion",
+        "common.schema.json#/$defs/stringList",
+        "common.schema.json#/$defs/taskStatus"
+      ]
+    },
+    {
+      "path": "schemas/workflow.schema.json",
+      "sha256": "1821ec6e26cc1e6060cd2388c22fc51c77a3678cf4ac8c1140934fe612a1b446",
+      "schemaId": "https://nexflow.dev/schemas/workflow.schema.json",
+      "kind": "Workflow",
+      "rootRequired": [
+        "specVersion",
+        "kind",
+        "metadata",
+        "workflow"
+      ],
+      "requiredAndClosedObjectSites": [
+        {
+          "pointer": "/",
+          "required": [
+            "specVersion",
+            "kind",
+            "metadata",
+            "workflow"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/workflow",
+          "required": [
+            "id",
+            "displayName",
+            "stages"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/workflow/properties/stages/items",
+          "required": [
+            "id",
+            "displayName",
+            "steps"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/workflow/properties/stages/items/properties/steps/items",
+          "required": [
+            "id",
+            "task"
+          ],
+          "closed": false
+        },
+        {
+          "pointer": "/properties/workflow/properties/dependencies/items",
+          "required": [
+            "from",
+            "to"
+          ],
+          "closed": false
+        }
+      ],
+      "references": [
+        "common.schema.json#/$defs/eventTypeList",
+        "common.schema.json#/$defs/id",
+        "common.schema.json#/$defs/idList",
+        "common.schema.json#/$defs/metadata",
+        "common.schema.json#/$defs/specVersion",
+        "common.schema.json#/$defs/stringList"
+      ]
+    }
+  ],
+  "owningSourceInputs": [
+    {
+      "path": "profiles/core.yaml",
+      "sha256": "15fce4d63e14db2991e59ba9cf9a93d33908cb0d0c7968a8cfbfa14b0f9383f5"
+    },
+    {
+      "path": "docs/0.9/breaking-change-inventory.md",
+      "sha256": "de7cff9c771dfb8a26c16f99b02dc29ec2c3efaae8391e7d39d7cdbd22319510"
+    },
+    {
+      "path": "docs/semantic-reference-inventory.md",
+      "sha256": "60825c7d20bffe8c7d97f998774efdefef82c207b04210e2696836dfcda1a175"
+    },
+    {
+      "path": "docs/manifest-reference.md",
+      "sha256": "5715445c13f46c6ea39036e992c6f3cea8dbe334931a5a4ca97d03be0cf908a9"
+    },
+    {
+      "path": "docs/core-profile.md",
+      "sha256": "eb85d2441d2499f4f2cfb9b8df1a47bcaf47d7c1c8687dc9df43862db49edff4"
+    },
+    {
+      "path": "docs/manifest-discovery.md",
+      "sha256": "07c3fb2030f37e77a7b2a5890d93583d0a89dde069fb82a54c8f71fdfc4761e8"
+    },
+    {
+      "path": "docs/typed-references.md",
+      "sha256": "fe9dcd8f1325c8c888b0a70866dddca283a2ced9c756c3d81363640db11aff25"
+    },
+    {
+      "path": "docs/work-reference-namespaces.md",
+      "sha256": "e719e9811904eaf4102f1d466d04212efd40136670cb30ecdb9d832c2cd8404a"
+    },
+    {
+      "path": "docs/actor-model.md",
+      "sha256": "11426d41cd9854d78063fdd235aa9c44e8c0f24ee3eb3242e4dd0a5b51285e5c"
+    },
+    {
+      "path": "docs/actor-model-migration.md",
+      "sha256": "c12ff898b13793bdc1c134acd5455ea404366a3d2da19a89ea43ae66e589441e"
+    },
+    {
+      "path": "docs/agent-identity-migration.md",
+      "sha256": "839e164ac2596159e7b48b9f6a4c75eec26e6a4c61dd4cccfd1403b41c8fd227"
+    },
+    {
+      "path": "docs/effective-agent-configuration.md",
+      "sha256": "7bb17efa7af4b542435c69cd010b40952aecd494c767098df79439c9770f0a3a"
+    },
+    {
+      "path": "docs/security-model.md",
+      "sha256": "19f86a6a554e3df3348f5a24b469f31fc4bf0fa13d0b4c2fdd0fcba277eb24ad"
+    },
+    {
+      "path": "docs/approval-gates.md",
+      "sha256": "bd32387023921307ffa96c04ca4b10bc24dca1840a93eace55f34984211c0146"
+    },
+    {
+      "path": "docs/approval-gate-targets.md",
+      "sha256": "803f98626c5cf8ca60f921b1de18d8a94ae38c1626b5cdc185cdec556ce558c1"
+    },
+    {
+      "path": "docs/human-override.md",
+      "sha256": "96e0b42dc7bf7f2c7ca23c4daefa383e0bf3d1b1f989b371eabd889229906990"
+    },
+    {
+      "path": "docs/credential-handling.md",
+      "sha256": "a717cffa53b237e39c865bd65576a55798473a4be8beca70b26b3764655e27b3"
+    },
+    {
+      "path": "docs/network-access-policy.md",
+      "sha256": "af0b7d449ecd63ae16c2148162685eaf7668066af40eb2a21903b1964dcc6227"
+    },
+    {
+      "path": "docs/context-model.md",
+      "sha256": "e2084794f8fcee673739572196cc7dca254313eb96bb5b84c87bcd7e96ee92cb"
+    },
+    {
+      "path": "docs/memory-model.md",
+      "sha256": "dce68603937759de90bb8dd84e8363b301af426f1c0346b17078cffc4b99b1c1"
+    },
+    {
+      "path": "docs/prompt-sets.md",
+      "sha256": "2d7af65d1565e7b1e5425d105c95c0e4aed6789a1ca4bde9c2239a4c37de6e22"
+    },
+    {
+      "path": "docs/retrieval-profiles.md",
+      "sha256": "5fcdd46b6e2d4fea033bad6937986ae8d0bf8c96c1236200b0be4e3be41a1080"
+    },
+    {
+      "path": "docs/provider-constraints.md",
+      "sha256": "ebc0c3f3a17c5995ea35ac5022cf50c302e73a79b79521e03e7355fcddb22c4a"
+    },
+    {
+      "path": "docs/provider-features.md",
+      "sha256": "c6c604d1aef87a7c25431a422e7dd7f94f57686bae3a890b4c552f593ebcbb5c"
+    },
+    {
+      "path": "docs/model-profiles.md",
+      "sha256": "8c2fe558be3af978d85ce4702511dcb442fc27f16d5e993e3876af9e57cee4f5"
+    },
+    {
+      "path": "docs/events.md",
+      "sha256": "de4c6b607483306720dcc9591f63c520ca766b24cd2bc1b86908f903b458daee"
+    },
+    {
+      "path": "docs/event-audit-storage-boundary.md",
+      "sha256": "0d4239ef153d8f7361de67cff7a80f9f576ecbd2cff3b95c07accf23fdfd626f"
+    },
+    {
+      "path": "docs/extensions.md",
+      "sha256": "49c5ad8826777db9c0d11f102c1cab26c611ec61c0321db637c529d4c0236d5c"
+    },
+    {
+      "path": "docs/extension-registry.md",
+      "sha256": "21fc48c24c2e91a3df81b61dfc89a82bcaeb7db2aae0a0cfce4d648b48931635"
+    },
+    {
+      "path": "docs/conformance.md",
+      "sha256": "fa6695787010d431d5216d38e2a2fafd3e00d342c9faeb98f2a158a9de949775"
+    },
+    {
+      "path": "docs/conformance-claims.md",
+      "sha256": "4a40818d8c7de04ae40f87a4073dbd6a739d60dbdd02daa56985b7db9ba5b913"
+    },
+    {
+      "path": "docs/versioning.md",
+      "sha256": "2a2a2cfc27971e89705f743fe44aa6bbcd9460d2cc3253abc34cee91ca54a16f"
+    },
+    {
+      "path": "docs/compatibility.md",
+      "sha256": "8c326a6f35e608a533e9112f249bfacb13efac41b338bf38e2ac80c0281f54cf"
+    },
+    {
+      "path": "docs/single-maintainer-governance.md",
+      "sha256": "230be6cfa166b6e66616be932bedd3d9e171601b047a82412c96d2801f886cbb"
+    },
+    {
+      "path": "rfcs/RFC-0002-core-manifest-model.md",
+      "sha256": "896e9376cd48b9e206d4723406f25b818042b6f70c130facb31ff7a5dd57a344"
+    },
+    {
+      "path": "rfcs/RFC-0003-conformance-levels.md",
+      "sha256": "d471ef202f53d368048a18be984759f4a5b90d8354b1589e9e6986d87e2c61fa"
+    },
+    {
+      "path": "rfcs/RFC-0004-agent-definition-versioning.md",
+      "sha256": "6f2a4ca1857ad628d860857c5220c74d1cde1f1d9cdd22c38fee9c8d79e11213"
+    },
+    {
+      "path": "rfcs/RFC-0005-validation-strategy.md",
+      "sha256": "d37d7163e20b64e848e8e901439280ebe8be1696b6b9ef380a79ab8fa8f64d99"
+    },
+    {
+      "path": "rfcs/RFC-0006-extension-namespaces.md",
+      "sha256": "00de03c8b4107c6ce201e78d3d0bff5b73c88d3dbd95d4d46a9d73f0befea5d9"
+    },
+    {
+      "path": "rfcs/RFC-0007-approval-gates.md",
+      "sha256": "2bdb706ecc255b6bc66a2277f5697216a70230799042fb07259ab3f39c298584"
+    },
+    {
+      "path": "rfcs/RFC-0008-memory-retention.md",
+      "sha256": "9addfc73fe966a6fb14210341fc1b108eb94c9592181c4f5e03ee463b7454787"
+    },
+    {
+      "path": "rfcs/RFC-0009-event-envelope.md",
+      "sha256": "6d45496bc5da9c67dd710a0760ee176574e7612027ee469f16e6b1c79facf249"
+    },
+    {
+      "path": "rfcs/RFC-0010-provider-selection.md",
+      "sha256": "f094ac4b967d494590be4ddb2a755ca7763f158790ccb69eddf2347b92f6d147"
+    },
+    {
+      "path": "rfcs/RFC-0013-actor-model.md",
+      "sha256": "acf3f156032d469fb5a9cebf6532058dd372441449202e85913e23f0b39ff603"
+    },
+    {
+      "path": "rfcs/RFC-0014-effective-agent-configuration.md",
+      "sha256": "eb221f6634e9b4f34988aee7796fb5309149e19edde916e083aae64589e2f708"
+    },
+    {
+      "path": "rfcs/RFC-0015-typed-references.md",
+      "sha256": "d15416a66f8300abc0c0a8595906812f41f754137b9059d955de9a5323dc4864"
+    },
+    {
+      "path": "rfcs/RFC-0016-core-profile-and-discovery.md",
+      "sha256": "a9833f744eaeb99bd09cfc74462be1e547ddf20c47e294ebf0a96f687301bf2f"
+    },
+    {
+      "path": "rfcs/RFC-0017-human-override.md",
+      "sha256": "8df4d1f448c7e6beedd58441c009d45c2797fda57f403cf671be5910d24134d2"
+    },
+    {
+      "path": "rfcs/RFC-0022-security-policy-composition.md",
+      "sha256": "1132fe31fa069b45a65f33cfbc0ba15cb75d68343a4428af10a72848ea36c128"
+    },
+    {
+      "path": "rfcs/RFC-0024-single-maintainer-governance.md",
+      "sha256": "70b7c18cc61631226c2c565b120063d6003ba7aae72ff06082b443559cb8e4ac"
+    },
+    {
+      "path": "rfcs/RFC-0026-stable-version-support-and-compatibility.md",
+      "sha256": "d78141c3e867c67b344df192449987a5c731c3dc76a58f9bd7ad743c4241b9b7"
+    },
+    {
+      "path": "docs/handoff-protocol.md",
+      "sha256": "15feaee0b1668c6b815a97587434562746426584bad4e5a206c0a93c8ba16444"
+    },
+    {
+      "path": "docs/0.9/stabilization-qualification.md",
+      "sha256": "7db0e3c087e7dd03567c135181628a84ad4355976006762900df0ae5b83bb7bb"
+    },
+    {
+      "path": "release/0.9/publication-result.md",
+      "sha256": "dc90d06c6f0aa0e421521d4052eed3da2eaf9d1ef4b0091d10170da102719cff"
+    }
+  ],
+  "semanticReferenceRows": [
+    {
+      "sourceLine": 89,
+      "sourceSection": "P0: Identity And Authority Roots",
+      "sourceFieldExpression": "Project.project.maintainers[].id",
+      "targetNamespace": "ActorSet.actors[].id` when ActorSet mode is active",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve each maintainer as an actor. Legacy projects without ActorSet keep the documented participant fallback."
+    },
+    {
+      "sourceLine": 90,
+      "sourceSection": "P0: Identity And Authority Roots",
+      "sourceFieldExpression": "Project.project.approvalGates[].requiredApprovers[]",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve every approver exactly; presence does not prove a valid approval decision."
+    },
+    {
+      "sourceLine": 91,
+      "sourceSection": "P0: Identity And Authority Roots",
+      "sourceFieldExpression": "ActorSet.actors[].agentRef",
+      "targetNamespace": "AgentSet.agents[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Require typed kind `agent`, exact assembly scope, one explicit bridge, and no implicit same-ID bridge."
+    },
+    {
+      "sourceLine": 92,
+      "sourceSection": "P0: Identity And Authority Roots",
+      "sourceFieldExpression": "ActorSet.actors[].operatedBy[]",
+      "targetNamespace": "ActorSet.actors[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Require typed kind `actor`; detect missing targets and relationship cycles."
+    },
+    {
+      "sourceLine": 93,
+      "sourceSection": "P0: Identity And Authority Roots",
+      "sourceFieldExpression": "ActorSet.actors[].representedBy[]",
+      "targetNamespace": "ActorSet.actors[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Require typed kind `actor`; detect missing targets and relationship cycles."
+    },
+    {
+      "sourceLine": 94,
+      "sourceSection": "P0: Identity And Authority Roots",
+      "sourceFieldExpression": "ActorSet.actors[].integrationRef",
+      "targetNamespace": "ExtensionSet.extensions[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Require typed kind `extension`; the reference does not activate or authorize the extension."
+    },
+    {
+      "sourceLine": 95,
+      "sourceSection": "P0: Identity And Authority Roots",
+      "sourceFieldExpression": "AgentDefinitionSet.agentDefinitions[].agentRef",
+      "targetNamespace": "AgentSet.agents[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve exact agent identity before definition selection."
+    },
+    {
+      "sourceLine": 96,
+      "sourceSection": "P0: Identity And Authority Roots",
+      "sourceFieldExpression": "Project.project.policies.humanOverride.authorities[]",
+      "targetNamespace": "ActorSet.actors[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Require typed actor references and verify each target is human or fully human-represented."
+    },
+    {
+      "sourceLine": 97,
+      "sourceSection": "P0: Identity And Authority Roots",
+      "sourceFieldExpression": "Project.project.policies.humanOverride.resume.approvalGate",
+      "targetNamespace": "Project.project.approvalGates[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve the gate; declaration does not satisfy it or implement resume."
+    },
+    {
+      "sourceLine": 110,
+      "sourceSection": "Effective Agent Configuration",
+      "sourceFieldExpression": "AgentDefinitionSet.agentDefinitions[].owner",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve the accountable owner; ownership does not grant behavior."
+    },
+    {
+      "sourceLine": 111,
+      "sourceSection": "Effective Agent Configuration",
+      "sourceFieldExpression": "components.modelProfileRef",
+      "targetNamespace": "ModelProfileSet.modelProfiles[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve the requested model profile exactly."
+    },
+    {
+      "sourceLine": 112,
+      "sourceSection": "Effective Agent Configuration",
+      "sourceFieldExpression": "components.promptSetRef",
+      "targetNamespace": "PromptSet.promptSets[].id",
+      "currentCoverage": "Partial",
+      "owningRequirement": "Resolve exactly; active definitions also require eligible lifecycle and approved safety review where required."
+    },
+    {
+      "sourceLine": 113,
+      "sourceSection": "Effective Agent Configuration",
+      "sourceFieldExpression": "components.retrievalProfileRef",
+      "targetNamespace": "RetrievalProfileSet.retrievalProfiles[].id",
+      "currentCoverage": "Partial",
+      "owningRequirement": "Resolve exactly; active definitions also require eligible lifecycle."
+    },
+    {
+      "sourceLine": 114,
+      "sourceSection": "Effective Agent Configuration",
+      "sourceFieldExpression": "components.permissionRefs[]",
+      "targetNamespace": "PermissionSet.permissions[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Select applicable permission policy; the reference does not grant permission."
+    },
+    {
+      "sourceLine": 115,
+      "sourceSection": "Effective Agent Configuration",
+      "sourceFieldExpression": "components.capabilityRefs[]",
+      "targetNamespace": "CapabilitySet.capabilities[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve requested technical actions; availability and authorization remain separate."
+    },
+    {
+      "sourceLine": 116,
+      "sourceSection": "Effective Agent Configuration",
+      "sourceFieldExpression": "components.contextSourceRefs[]",
+      "targetNamespace": "ContextSet.contextSources[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve requested sources; ContextSet allow and deny policy may narrow them."
+    },
+    {
+      "sourceLine": 117,
+      "sourceSection": "Effective Agent Configuration",
+      "sourceFieldExpression": "components.memoryScopes[]",
+      "targetNamespace": "MemorySet.memoryScopes[].scope",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve requested scopes; consumers, writers, sensitivity, and promotion policy may narrow them."
+    },
+    {
+      "sourceLine": 118,
+      "sourceSection": "Effective Agent Configuration",
+      "sourceFieldExpression": "components.extensionRefs[]",
+      "targetNamespace": "ExtensionSet.extensions[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve requested extension declarations without activating unknown behavior."
+    },
+    {
+      "sourceLine": 119,
+      "sourceSection": "Effective Agent Configuration",
+      "sourceFieldExpression": "review.approvers[]",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve declared reviewers; existence does not authenticate review evidence."
+    },
+    {
+      "sourceLine": 120,
+      "sourceSection": "Effective Agent Configuration",
+      "sourceFieldExpression": "review.approvalGate",
+      "targetNamespace": "Project.project.approvalGates[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve the activation gate; existence does not satisfy it."
+    },
+    {
+      "sourceLine": 121,
+      "sourceSection": "Effective Agent Configuration",
+      "sourceFieldExpression": "audit.events[]",
+      "targetNamespace": "EventSet.events[].type",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve declared audit event types without implying emission."
+    },
+    {
+      "sourceLine": 136,
+      "sourceSection": "Permissions, Context, And Memory",
+      "sourceFieldExpression": "PermissionSet.permissions[].subjects[]",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve policy subjects without treating actor presence as authority."
+    },
+    {
+      "sourceLine": 137,
+      "sourceSection": "Permissions, Context, And Memory",
+      "sourceFieldExpression": "PermissionSet.permissions[].capabilities[]",
+      "targetNamespace": "CapabilitySet.capabilities[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve the capability vocabulary before applying `allow`, `deny`, or `approval_required`."
+    },
+    {
+      "sourceLine": 138,
+      "sourceSection": "Permissions, Context, And Memory",
+      "sourceFieldExpression": "PermissionSet.permissions[].approvalGate",
+      "targetNamespace": "Project.project.approvalGates[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Require a resolvable gate when the permission contract calls for approval."
+    },
+    {
+      "sourceLine": 139,
+      "sourceSection": "Permissions, Context, And Memory",
+      "sourceFieldExpression": "Project.project.approvalGates[].targets[]",
+      "targetNamespace": "Kind-specific agent definition, capability, permission, context source, memory scope, provider, task, workflow, workflow stage, workflow step, or extension ID",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Require a typed target, exact kind-specific lookup, and explicit workflow scope for stages or steps. Target resolution does not satisfy the gate or grant access."
+    },
+    {
+      "sourceLine": 140,
+      "sourceSection": "Permissions, Context, And Memory",
+      "sourceFieldExpression": "ContextSet.contextSources[].access.allowedActors[]",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve allow-list entries; this does not override explicit deny or broader policy."
+    },
+    {
+      "sourceLine": 141,
+      "sourceSection": "Permissions, Context, And Memory",
+      "sourceFieldExpression": "ContextSet.contextSources[].access.deniedActors[]",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Gap",
+      "owningRequirement": "Resolve deny-list entries before calculating readable context."
+    },
+    {
+      "sourceLine": 142,
+      "sourceSection": "Permissions, Context, And Memory",
+      "sourceFieldExpression": "ContextSet.contextSources[].approvalGates[]",
+      "targetNamespace": "Project.project.approvalGates[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve every gate associated with source access."
+    },
+    {
+      "sourceLine": 143,
+      "sourceSection": "Permissions, Context, And Memory",
+      "sourceFieldExpression": "MemorySet.memoryScopes[].allowedConsumers[]",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve readers without implying write access."
+    },
+    {
+      "sourceLine": 144,
+      "sourceSection": "Permissions, Context, And Memory",
+      "sourceFieldExpression": "MemorySet.memoryScopes[].allowedWriters[]",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve writers independently from consumers."
+    },
+    {
+      "sourceLine": 145,
+      "sourceSection": "Permissions, Context, And Memory",
+      "sourceFieldExpression": "MemorySet.memoryScopes[].approvalGate",
+      "targetNamespace": "Project.project.approvalGates[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve the gate for approval-controlled updates or access."
+    },
+    {
+      "sourceLine": 146,
+      "sourceSection": "Permissions, Context, And Memory",
+      "sourceFieldExpression": "MemorySet.memoryScopes[].auditEvents[]",
+      "targetNamespace": "EventSet.events[].type",
+      "currentCoverage": "Gap",
+      "owningRequirement": "Resolve audit event types without implying persistence or emission."
+    },
+    {
+      "sourceLine": 152,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "credentialHandling.rules[].actors[]",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve requesters without granting use or proving an external credential binding."
+    },
+    {
+      "sourceLine": 153,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "credentialHandling.rules[].capabilities[]",
+      "targetNamespace": "CapabilitySet.capabilities[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve narrowing capability references; the credential rule does not grant them."
+    },
+    {
+      "sourceLine": 154,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "credentialHandling.rules[].targets.contextSources[]",
+      "targetNamespace": "ContextSet.contextSources[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve the exact protected context source without granting context or network access."
+    },
+    {
+      "sourceLine": 155,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "credentialHandling.rules[].targets.providers[]",
+      "targetNamespace": "ProviderSet.providers[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve the exact protected provider without selecting or authenticating it."
+    },
+    {
+      "sourceLine": 156,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "credentialHandling.rules[].targets.extensions[]",
+      "targetNamespace": "ExtensionSet.extensions[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve the exact protected extension without loading or authorizing it."
+    },
+    {
+      "sourceLine": 157,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "credentialHandling.rules[].approvalGate",
+      "targetNamespace": "Project.project.approvalGates[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve approval-required use; gate existence does not satisfy approval or bind a value."
+    },
+    {
+      "sourceLine": 158,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "credentialHandling.audit.events[]",
+      "targetNamespace": "EventSet.events[].type",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve redacted credential decision event types without implying emission or storage."
+    },
+    {
+      "sourceLine": 159,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "networkAccess.rules[].actors[]",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve the actors constrained by the rule."
+    },
+    {
+      "sourceLine": 160,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "networkAccess.rules[].capabilities[]",
+      "targetNamespace": "CapabilitySet.capabilities[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve required network-related capabilities; the rule does not grant them."
+    },
+    {
+      "sourceLine": 161,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "networkAccess.rules[].destinations.contextSources[]",
+      "targetNamespace": "ContextSet.contextSources[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve context-bound destinations without bypassing ContextSet policy."
+    },
+    {
+      "sourceLine": 162,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "networkAccess.rules[].destinations.providers[]",
+      "targetNamespace": "ProviderSet.providers[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve provider destinations without providing credentials or model eligibility."
+    },
+    {
+      "sourceLine": 163,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "networkAccess.rules[].destinations.extensions[]",
+      "targetNamespace": "ExtensionSet.extensions[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve extension destinations without activating integrations."
+    },
+    {
+      "sourceLine": 164,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "networkAccess.rules[].approvalGate",
+      "targetNamespace": "Project.project.approvalGates[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve approval-required network rules; existence does not authorize a request."
+    },
+    {
+      "sourceLine": 165,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "networkAccess.audit.events[]",
+      "targetNamespace": "EventSet.events[].type",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve required network decision event types."
+    },
+    {
+      "sourceLine": 166,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "humanOverride.audit.events[]",
+      "targetNamespace": "EventSet.events[].type",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve human-control audit event types."
+    },
+    {
+      "sourceLine": 167,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "Project.project.approvalGates[].events[]",
+      "targetNamespace": "EventSet.events[].type",
+      "currentCoverage": "Gap",
+      "owningRequirement": "Resolve gate lifecycle event types."
+    },
+    {
+      "sourceLine": 168,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "ModelProfileSet.modelProfiles[].selection.providerRefs[]",
+      "targetNamespace": "ProviderSet.providers[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve eligible providers."
+    },
+    {
+      "sourceLine": 169,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "selection.pinnedModel.providerRef",
+      "targetNamespace": "ProviderSet.providers[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve the provider while keeping `modelId` provider-local."
+    },
+    {
+      "sourceLine": 170,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "fallback.candidateProviderRefs[]",
+      "targetNamespace": "ProviderSet.providers[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve fallback candidates; policy still determines eligibility."
+    },
+    {
+      "sourceLine": 171,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "ModelProfileSet.modelProfiles[].audit.events[]",
+      "targetNamespace": "EventSet.events[].type",
+      "currentCoverage": "Gap",
+      "owningRequirement": "Resolve model selection audit event types."
+    },
+    {
+      "sourceLine": 172,
+      "sourceSection": "Credential, Network, Provider, Extension, And Audit",
+      "sourceFieldExpression": "ExtensionSet.extensions[].requiredCapabilities[]",
+      "targetNamespace": "CapabilitySet.capabilities[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve declared requirements; extension presence does not grant them."
+    },
+    {
+      "sourceLine": 178,
+      "sourceSection": "P2: Work Graph And Evidence",
+      "sourceFieldExpression": "TaskSet.tasks[].owner",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve one task owner."
+    },
+    {
+      "sourceLine": 179,
+      "sourceSection": "P2: Work Graph And Evidence",
+      "sourceFieldExpression": "TaskSet.tasks[].participants[]",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve collaborators without implying ownership or permission."
+    },
+    {
+      "sourceLine": 180,
+      "sourceSection": "P2: Work Graph And Evidence",
+      "sourceFieldExpression": "TaskSet.tasks[].dependsOn[]",
+      "targetNamespace": "TaskSet.tasks[].id",
+      "currentCoverage": "Partial",
+      "owningRequirement": "Resolve exact task edges; cycle, reachability, and terminal-state checks remain broader graph work."
+    },
+    {
+      "sourceLine": 181,
+      "sourceSection": "P2: Work Graph And Evidence",
+      "sourceFieldExpression": "TaskSet.tasks[].capabilitiesRequired[]",
+      "targetNamespace": "CapabilitySet.capabilities[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve requirements; task declaration does not grant capabilities."
+    },
+    {
+      "sourceLine": 182,
+      "sourceSection": "P2: Work Graph And Evidence",
+      "sourceFieldExpression": "TaskSet.tasks[].approvalGates[]",
+      "targetNamespace": "Project.project.approvalGates[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve task gates without satisfying them."
+    },
+    {
+      "sourceLine": 183,
+      "sourceSection": "P2: Work Graph And Evidence",
+      "sourceFieldExpression": "TaskSet.tasks[].artifacts[].producedBy",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Gap",
+      "owningRequirement": "Resolve the declared producer; producer identity does not prove that the artifact was created or accepted."
+    },
+    {
+      "sourceLine": 184,
+      "sourceSection": "P2: Work Graph And Evidence",
+      "sourceFieldExpression": "Workflow.workflow.stages[].steps[].task",
+      "targetNamespace": "TaskSet.tasks[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve the task represented by each step."
+    },
+    {
+      "sourceLine": 185,
+      "sourceSection": "P2: Work Graph And Evidence",
+      "sourceFieldExpression": "Workflow.workflow.stages[].steps[].dependsOn[]",
+      "targetNamespace": "Workflow-wide step ID in the containing workflow",
+      "currentCoverage": "Partial",
+      "owningRequirement": "Exact resolution and duplicate detection are checked; cycles, reachability, and terminal-state validity remain future work."
+    },
+    {
+      "sourceLine": 186,
+      "sourceSection": "P2: Work Graph And Evidence",
+      "sourceFieldExpression": "Workflow.workflow.dependencies[].from` and `.to",
+      "targetNamespace": "Workflow-wide step ID in the containing workflow",
+      "currentCoverage": "Partial",
+      "owningRequirement": "Exact endpoint resolution and duplicate detection are checked; cross-workflow ordering is unsupported."
+    },
+    {
+      "sourceLine": 187,
+      "sourceSection": "P2: Work Graph And Evidence",
+      "sourceFieldExpression": "Workflow.workflow.stages[].steps[].approvalGates[]",
+      "targetNamespace": "Project.project.approvalGates[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve gates attached to workflow steps."
+    },
+    {
+      "sourceLine": 188,
+      "sourceSection": "P2: Work Graph And Evidence",
+      "sourceFieldExpression": "Workflow.workflow.stages[].steps[].emits[]",
+      "targetNamespace": "EventSet.events[].type",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve declared event types without implying emission."
+    },
+    {
+      "sourceLine": 189,
+      "sourceSection": "P2: Work Graph And Evidence",
+      "sourceFieldExpression": "HandoffSet.handoffs[].from[]` and `.to[]",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve all handoff endpoints for one-to-one, one-to-many, and many-to-many transfers."
+    },
+    {
+      "sourceLine": 190,
+      "sourceSection": "P2: Work Graph And Evidence",
+      "sourceFieldExpression": "HandoffSet.handoffs[].artifacts[]",
+      "targetNamespace": "Assembly-wide artifact IDs declared by `TaskSet.tasks[].artifacts[]",
+      "currentCoverage": "Partial",
+      "owningRequirement": "Exact existence and duplicate declaration checks are implemented; producer order and acceptance evidence remain broader semantic checks."
+    },
+    {
+      "sourceLine": 201,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "AgentDefinitionSet.agentDefinitions[].replaces",
+      "targetNamespace": "Agent definition ID",
+      "currentCoverage": "Gap",
+      "owningRequirement": "Resolve a prior definition for the same agent and reject replacement cycles."
+    },
+    {
+      "sourceLine": 202,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "compatibility.affectedAgents[]",
+      "targetNamespace": "AgentSet.agents[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve affected stable agent identities."
+    },
+    {
+      "sourceLine": 203,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "compatibility.affectedWorkflows[]",
+      "targetNamespace": "Workflow ID",
+      "currentCoverage": "Gap",
+      "owningRequirement": "Resolve affected workflows once workflow identity and cardinality rules are accepted."
+    },
+    {
+      "sourceLine": 204,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "ModelProfileSet.modelProfiles[].review.approvers[]",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve reviewers without authenticating approval."
+    },
+    {
+      "sourceLine": 205,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "ModelProfileSet.modelProfiles[].recommendedFor[]",
+      "targetNamespace": "AgentSet.agents[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve advisory agent targets; recommendation does not select behavior."
+    },
+    {
+      "sourceLine": 206,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "PromptSet.promptSets[].owner",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve the prompt set owner."
+    },
+    {
+      "sourceLine": 207,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "PromptSet.promptSets[].review.approvers[]",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve prompt reviewers."
+    },
+    {
+      "sourceLine": 208,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "PromptSet.promptSets[].compatibility.replaces",
+      "targetNamespace": "Prompt set ID",
+      "currentCoverage": "Gap",
+      "owningRequirement": "Resolve the prior prompt set and reject replacement cycles."
+    },
+    {
+      "sourceLine": 209,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "compatibility.affectedAgents[]",
+      "targetNamespace": "AgentSet.agents[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve affected agents."
+    },
+    {
+      "sourceLine": 210,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "compatibility.affectedWorkflows[]",
+      "targetNamespace": "Workflow ID",
+      "currentCoverage": "Gap",
+      "owningRequirement": "Resolve affected workflows when the workflow identity contract is active."
+    },
+    {
+      "sourceLine": 211,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "PromptSet.promptSets[].audit.events[]",
+      "targetNamespace": "EventSet.events[].type",
+      "currentCoverage": "Gap",
+      "owningRequirement": "Resolve prompt audit event types."
+    },
+    {
+      "sourceLine": 212,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "PromptSet.promptSets[].recommendedFor[]",
+      "targetNamespace": "AgentSet.agents[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve advisory targets without selecting the prompt set."
+    },
+    {
+      "sourceLine": 213,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "RetrievalProfileSet.retrievalProfiles[].owner",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve the profile owner."
+    },
+    {
+      "sourceLine": 214,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "sources[].contextSourceRef",
+      "targetNamespace": "ContextSet.contextSources[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve retrieval sources before lifecycle or sensitivity checks."
+    },
+    {
+      "sourceLine": 215,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "review.approvers[]",
+      "targetNamespace": "Actor identity",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve retrieval reviewers."
+    },
+    {
+      "sourceLine": 216,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "compatibility.replaces",
+      "targetNamespace": "Retrieval profile ID",
+      "currentCoverage": "Gap",
+      "owningRequirement": "Resolve the prior profile and reject replacement cycles."
+    },
+    {
+      "sourceLine": 217,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "compatibility.affectedAgents[]",
+      "targetNamespace": "AgentSet.agents[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve affected agents."
+    },
+    {
+      "sourceLine": 218,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "compatibility.affectedWorkflows[]",
+      "targetNamespace": "Workflow ID",
+      "currentCoverage": "Gap",
+      "owningRequirement": "Resolve affected workflows when the workflow identity contract is active."
+    },
+    {
+      "sourceLine": 219,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "audit.events[]",
+      "targetNamespace": "EventSet.events[].type",
+      "currentCoverage": "Gap",
+      "owningRequirement": "Resolve retrieval audit event types."
+    },
+    {
+      "sourceLine": 220,
+      "sourceSection": "P3: Review, Lifecycle, And Migration Links",
+      "sourceFieldExpression": "recommendedFor[]",
+      "targetNamespace": "AgentSet.agents[].id",
+      "currentCoverage": "Checked",
+      "owningRequirement": "Resolve advisory targets without selecting the profile."
+    }
+  ],
+  "excludedSemanticFields": [
+    "PromptSet.promptSets[].prompts[].appliesTo[]"
+  ],
+  "deprecatedCompatibilityFields": [
+    {
+      "schema": "schemas/agents.schema.json",
+      "pointer": "/properties/agents/items/properties/permissions",
+      "retainedInCurrent01": true,
+      "proposedRemovalVersion": null
+    },
+    {
+      "schema": "schemas/agents.schema.json",
+      "pointer": "/properties/agents/items/properties/capabilities",
+      "retainedInCurrent01": true,
+      "proposedRemovalVersion": null
+    },
+    {
+      "schema": "schemas/agents.schema.json",
+      "pointer": "/properties/agents/items/properties/contextAccess",
+      "retainedInCurrent01": true,
+      "proposedRemovalVersion": null
+    },
+    {
+      "schema": "schemas/agents.schema.json",
+      "pointer": "/properties/agents/items/properties/memoryAccess",
+      "retainedInCurrent01": true,
+      "proposedRemovalVersion": null
+    },
+    {
+      "schema": "schemas/agents.schema.json",
+      "pointer": "/properties/agents/items/properties/autonomyLevel",
+      "retainedInCurrent01": true,
+      "proposedRemovalVersion": null
+    },
+    {
+      "schema": "schemas/agents.schema.json",
+      "pointer": "/properties/agents/items/properties/providerPreferences",
+      "retainedInCurrent01": true,
+      "proposedRemovalVersion": null
+    },
+    {
+      "schema": "schemas/agents.schema.json",
+      "pointer": "/properties/agents/items/properties/extensions",
+      "retainedInCurrent01": true,
+      "proposedRemovalVersion": null
+    },
+    {
+      "schema": "schemas/common.schema.json",
+      "pointer": "/$defs/approvalGate/properties/appliesTo",
+      "retainedInCurrent01": true,
+      "proposedRemovalVersion": null
+    },
+    {
+      "schema": "schemas/providers.schema.json",
+      "pointer": "/$defs/providerConstraints/properties/allowTrainingUse",
+      "retainedInCurrent01": true,
+      "proposedRemovalVersion": null
+    },
+    {
+      "schema": "schemas/providers.schema.json",
+      "pointer": "/properties/providers/items/properties/capabilities",
+      "retainedInCurrent01": true,
+      "proposedRemovalVersion": null
+    }
+  ],
+  "retainedEvidence": {
+    "sourceTag": "v0.9.0",
+    "sourceCommit": "c7e9e06c062450ac02faea63423bb35e5c64490c",
+    "publicationReceiptSha256": "51438c7d04be606250d1a2bab77c4acdf6a20c0a54684088bc9b50e596c56146",
+    "corpusSha256": "d080a4cf0cfc82a16d74b9b43f5d24b3f7949970b106b763f7922447f8af5439",
+    "cases": 447,
+    "sharedCases": 141,
+    "exactMatches": 136,
+    "retainedDifferences": 5,
+    "outsideCommonScope": 306,
+    "futureStableQualification": "not-tested"
+  }
+}

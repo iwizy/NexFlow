@@ -6,6 +6,14 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+### Added
+
+- Prepared NF-125 / Draft RFC-0027 with six proposed stable-core slices,
+  C01-C18 dispositions, exact required/reference baseline and compatibility/
+  safety review. Scope adoption and a separate language/schema/migration
+  decision remain pending; current 0.1 Draft, schemas, implementation and all
+  frozen evidence remain unchanged. This is not a stable format or 1.0 release.
+
 ### Changed
 
 - Updated current documentation after verified v0.9.0 publication; original

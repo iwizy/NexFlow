@@ -37,12 +37,19 @@ schema or prototype implementation does not change a Draft RFC to Accepted.
 | [RFC-0024](RFC-0024-single-maintainer-governance.md) | Single-Maintainer Governance | Accepted; explicit maintainer adoption on 2026-10-11, technical gates unchanged |
 | [RFC-0025](RFC-0025-reference-implementation-architecture.md) | Reference Implementation Architecture | Accepted; revision-bound TypeScript/layout B developer/design direction, unsigned evaluation only, no runtime implementation or release |
 | [RFC-0026](RFC-0026-stable-version-support-and-compatibility.md) | Stable Version Support And Compatibility | Accepted; explicit 2026-12-01 adoption of P1-P6 on proposal 42fab29, current 0.1 remains Draft |
+| [RFC-0027](RFC-0027-stable-core-contracts.md) | Stable Core Contracts | Draft; S1-S6 and C01-C18 dispositions prepared for explicit scope and separate language/schema/migration decisions |
 
 The [0.1 Candidate Scope](../docs/0.1-scope.md) records how each RFC is treated
 by the frozen candidate boundary. That treatment does not change an RFC's stage
 or imply that an implemented slice accepts the entire RFC.
 
 ## Cross-RFC Reviews
+
+- [NF-125 Stable Core Technical Review — 2026-12-02](reviews/2026-12-02-stable-core-review.md)
+  prepares six proposed normative slices, source-bound required/reference data,
+  C01-C18 dispositions and a separate 1.0 language/schema recommendation.
+  No slice, Draft parent RFC, schema version, implementation or release is
+  accepted by preparation; the maintainer decisions and qualification remain.
 
 - [0.5 CLI Preview Scope — 2026-10-28](reviews/2026-10-28-cli-preview-scope.md)
   records both technical lenses and a delegated, bounded implementation decision

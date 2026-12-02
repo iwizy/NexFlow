@@ -362,6 +362,12 @@ Release readiness:
 
 ## `1.0` Stable Core Specification
 
+[NF-125 / Draft RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) prepares
+the six proposed normative slices and all C01-C18 dispositions. Its
+[technical review](../rfcs/reviews/2026-12-02-stable-core-review.md) separates
+rule adoption, language/schema/migration choice, owning synchronization and
+NF-126 qualification. Current 0.1 stays Draft; 1.0 is not accepted or published.
+
 The `1.0` release should mean that the core NexFlow specification can be adopted with confidence by projects, validators, CLIs, and runtimes.
 
 Release readiness:

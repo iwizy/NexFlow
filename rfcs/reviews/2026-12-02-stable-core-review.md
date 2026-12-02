@@ -115,7 +115,7 @@ Previously acknowledged ownership and accepted RFC-0026 P1-P6 remain bounded.
   literally to the existing evaluation runner. The exact quoted workflow argv
   was rerun correctly and passed; the first log is retained locally. It was an
   invocation error, not a product test failure or a hidden expected-output change.
-- Proposal SHA-256: `706826cf06c44eeba8b15f2f0eaa0a07c50ac10150026c7cdcb35fb7f884a868`.
+- Proposal SHA-256: `8e04d279661151e474de73e6b5ae949b0eef9e8ace94b80b202a861cdf31120c`.
 - Baseline catalog SHA-256: `54ed8863c586e4194006a5849fd8bd56d1a5a922fc6a0ec3e68d119b9746ad7d`.
 
 Exact published PR head and subsequent CI receipts are recorded in the PR and

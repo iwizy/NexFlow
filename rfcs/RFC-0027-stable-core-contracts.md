@@ -230,7 +230,11 @@ inventory records gaps; a future claimant cannot hide those gaps as notes.
    from models, prompts, tools, retrieved documents or remote agents cannot
    modify local policy or supply human approval. Delegated/fallback/retried
    requests are evaluated in their actual new scope.
-4. Approvals MUST be authentic human decisions for the exact gated scope, not
+4. Destructive operations MUST require explicit human approval and audit before
+   the effect. Missing, unsupported or weaker authored policy cannot turn that
+   obligation into an allow; unknown destructive scope stays blocked until
+   classified. An override may block or cancel, never bypass a required gate.
+   Approvals MUST be authentic human decisions for the exact gated scope, not
    names in a manifest. Pending/rejected/expired/revoked/changed/out-of-scope
    decisions block; all required gates are conjunctive. Revalidate relevant
    identity/policy/configuration/input/target revisions at the effect boundary.

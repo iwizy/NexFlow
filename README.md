@@ -349,6 +349,7 @@ the complete documentation catalog.
 | Conformance | [Conformance Templates](conformance/README.md) | Support-claim schema, templates, fixtures, and publication workflow. |
 | Releases | [Release Evidence Guide](release/README.md), [Changelog](CHANGELOG.md) | Candidate decision records, release evidence, and unreleased changes. |
 | Contribution and security | [Contributing](CONTRIBUTING.md), [Security Policy](SECURITY.md) | Change workflow, required checks, and reporting policy. |
+| Reference package build tool | [Isolated build npm](docs/build-npm-toolchain.md) | Pinned private security overlay and current qualification; published archives stay unchanged. |
 
 ## Specification Guide
 

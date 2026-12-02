@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { baseline, digest, verifyCorpus } from "./lib/runtime-evaluation.mjs";
 import { catalogErrors, compareLibraryResult } from "./lib/evaluation-library.mjs";
+import { verifyBuildNpm } from "./build-npm/provision.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const library = path.join(root, "packages/validation");
@@ -14,6 +15,7 @@ const environment = { platform: platform(), architecture: arch(), kernelRelease:
   osVersion: platform() === "darwin" ? execFileSync("sw_vers",["-productVersion"],{encoding:"utf8"}).trim()
     : platform() === "linux" ? readFileSync("/etc/os-release","utf8").match(/^VERSION_ID="?([^"\n]+)"?$/m)?.[1] ?? "unknown" : release() };
 const npm = process.env.npm_execpath || fileURLToPath(new URL("../lib/node_modules/npm/bin/npm-cli.js", pathToFileURL(process.execPath)));
+verifyBuildNpm(npm);
 const run = (args, cwd) => execFileSync(process.execPath, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 assert.equal(process.versions.node, "26.13.1", "Use the selected qualification runtime.");
 assert.equal(JSON.parse(readFileSync(path.join(library, "package.json"))).engines.npm, run([npm, "--version"], root).trim());

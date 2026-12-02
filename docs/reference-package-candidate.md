@@ -11,12 +11,16 @@ for those exact bytes. A new candidate build is not that published artifact.
 
 ## Build From An Exact Revision
 
-Use external Node **26.13.1**, npm **11.20.0**, TypeScript **6.0.3**, and npm's
-bundled tar **7.5.22**. Provision the existing locks with scripts disabled:
+Use external Node **26.13.1**, the [isolated npm 11.20.0 security overlay](build-npm-toolchain.md)
+with tar **8.0.2**, and TypeScript **6.0.3**. The SDK's unmodified bundled
+npm is not the selected current build tool. Provision a private tool directory
+and the unchanged locks with scripts disabled:
 
 ```sh
-npm ci --ignore-scripts --no-audit --no-fund
-npm ci --prefix packages/validation --ignore-scripts --no-audit --no-fund
+node scripts/build-npm/provision.mjs --out /absolute/private-tools
+export npm_execpath=/absolute/private-tools/npm/bin/npm-cli.js
+node "$npm_execpath" ci --ignore-scripts --no-audit --no-fund
+node "$npm_execpath" ci --prefix packages/validation --ignore-scripts --no-audit --no-fund
 node scripts/reference-packages.mjs --out /absolute/new-output-directory
 ```
 

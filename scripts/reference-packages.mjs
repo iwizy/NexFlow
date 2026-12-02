@@ -7,6 +7,7 @@ import path from "node:path";
 import {createRequire} from "node:module";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {verifyPackage} from "../packages/cli/distribution/verify-package.mjs";
+import {verifyBuildNpm} from "./build-npm/provision.mjs";
 
 export const repository=fileURLToPath(new URL("../",import.meta.url));
 export const sha256=bytes=>createHash("sha256").update(bytes).digest("hex");
@@ -15,12 +16,13 @@ const write=(file,value)=>writeFileSync(file,JSON.stringify(value,null,2)+"\n");
 const run=(args,cwd=repository)=>execFileSync(process.execPath,args,{cwd,encoding:"utf8",stdio:["ignore","pipe","pipe"]});
 export const npm=process.env.npm_execpath||fileURLToPath(new URL("../lib/node_modules/npm/bin/npm-cli.js",pathToFileURL(process.execPath)));
 const npmRoot=path.resolve(path.dirname(npm),"..");
+export const buildToolchain=verifyBuildNpm(npm);
 const require=createRequire(pathToFileURL(path.join(npmRoot,"package.json")));
 const tar=require("tar");
-assert.equal(require("tar/package.json").version,"7.5.22");
+assert.equal(require("tar/package.json").version,"8.0.2");
 export function archiveEntries(file) {
   const entries=[],seen=new Set();let size=0;
-  tar.t({file,sync:true,strict:true,onReadEntry:entry=>{
+  tar.listSync({file,strict:true,onReadEntry:entry=>{
     assert.equal(entry.type,"File","Only regular files belong in candidate archives");
     assert.ok(entry.path.startsWith("package/") && !/[:\\\u0000-\u001f]/u.test(entry.path));
     assert.ok(entry.path.split("/").every(p=>p && p!=="." && p!==".."));
@@ -33,7 +35,7 @@ export function archiveEntries(file) {
 }
 export function extract(file,directory) {
   archiveEntries(file);mkdirSync(directory,{recursive:true});
-  tar.x({file,cwd:directory,strip:1,sync:true,strict:true,preserveOwner:false});
+  tar.extractSync({file,cwd:directory,strip:1,strict:true,preserveOwner:false});
 }
 export function inventory(directory,prefix="") {
   return readdirSync(directory).sort().flatMap(name=>{
@@ -87,7 +89,7 @@ export async function buildPackages(output) {
     run(["scripts/build.mjs"],library);run(["scripts/build.mjs"],cli);
     mkdirSync(output,{recursive:true});
     const info={formatVersion:"nexflow-package-build-v1",sourceRevision:revision,
-      schemaSnapshotRevision:snapshot.sourceRevision,specVersion:"0.1",node:"26.13.1",npm:"11.20.0",typescript:"6.0.3",tar:"7.5.22",
+      schemaSnapshotRevision:snapshot.sourceRevision,specVersion:"0.1",node:"26.13.1",npm:"11.20.0",typescript:"6.0.3",tar:"8.0.2",buildToolchain,
       lockfiles:["package-lock.json","packages/validation/package-lock.json"].map(file=>({path:file,sha256:sha256(readFileSync(path.join(repository,file)))})),
       buildCommand:"node scripts/reference-packages.mjs --out <new-output-directory>",
       installCommand:"npm install --prefix <empty-consumer> --offline --ignore-scripts --no-audit --no-fund --update-notifier=false --cache <empty-cache> <exact-local-tarball>",

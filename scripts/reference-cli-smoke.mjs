@@ -10,10 +10,12 @@ import Ajv2020 from "ajv/dist/2020.js";
 import { parse, stringify } from "yaml";
 import { graphManifestInspection } from "./lib/manifest-graph.mjs";
 import { inspectManifestAssembly } from "./lib/manifest-inspection.mjs";
+import { verifyBuildNpm } from "./build-npm/provision.mjs";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
 assert.equal(process.versions.node,"26.13.1");
 const npm=process.env.npm_execpath||fileURLToPath(new URL("../lib/node_modules/npm/bin/npm-cli.js",pathToFileURL(process.execPath)));
+verifyBuildNpm(npm);
 const hash=data=>createHash("sha256").update(data).digest("hex");
 const runBuild=(args,cwd=root)=>execFileSync(process.execPath,args,{cwd,encoding:"utf8",stdio:["ignore","pipe","pipe"]});
 const npmVersion=runBuild([npm,"--version"]).trim();assert.equal(npmVersion,"11.20.0");

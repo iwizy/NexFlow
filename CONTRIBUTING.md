@@ -143,13 +143,16 @@ TypeScript/layout B is adopted in [RFC-0025](rfcs/RFC-0025-reference-implementat
 for the bounded developer/design scope; a workflow runtime is not implemented.
 
 Changes to the reference library or its workspace adapter also require Node.js
-26.13.1, npm 11.20.0 and the pinned TypeScript compiler. From the repository root:
+26.13.1, npm 11.20.0 with the [isolated security overlay](docs/build-npm-toolchain.md)
+and the pinned TypeScript compiler. Provision and select that private tool before
+current package qualification; never modify a global npm installation. The
+following source build commands also remain available from the repository root:
 
 ```sh
-npm ci --prefix packages/validation --ignore-scripts
-npm run build --prefix packages/validation
+node "$npm_execpath" ci --prefix packages/validation --ignore-scripts
+node packages/validation/scripts/build.mjs
 node scripts/reference-validation-smoke.mjs
-npm run build --prefix packages/cli
+node packages/cli/scripts/build.mjs
 node scripts/reference-cli-smoke.mjs
 ```
 

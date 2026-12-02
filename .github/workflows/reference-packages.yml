@@ -20,6 +20,11 @@ jobs:
           node-version: '26.13.1'
           cache: npm
           cache-dependency-path: packages/validation/package-lock.json
+      - name: Provision pinned isolated build npm
+        shell: bash
+        run: node scripts/build-npm/provision.mjs --out "$RUNNER_TEMP/nexflow-build-npm" --github-env
+      - name: Verify repaired tooling and original literal-pattern regression
+        run: node scripts/build-npm/smoke.mjs
       - name: Provision existing locked build tools without scripts
         run: |
           npm ci --ignore-scripts --no-audit --no-fund --update-notifier=false --proxy=false --https-proxy=false --registry=https://registry.npmjs.org/

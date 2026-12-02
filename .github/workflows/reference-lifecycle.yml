@@ -4,6 +4,7 @@ on:
     paths:
       - 'packages/**'
       - 'scripts/reference-lifecycle.mjs'
+      - 'scripts/build-npm/**'
       - 'scripts/reference-packages.mjs'
       - 'qualification/reference-lifecycle/**'
       - '.github/workflows/reference-lifecycle.yml'
@@ -23,6 +24,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '26.13.1'
+      - name: Provision pinned isolated build npm
+        shell: bash
+        run: node scripts/build-npm/provision.mjs --out "$RUNNER_TEMP/nexflow-build-npm" --github-env
       - name: Provision locked compiler and assemble exact current input
         run: |
           npm ci --ignore-scripts --no-audit --no-fund --update-notifier=false
@@ -56,6 +60,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '26.13.1'
+      - name: Provision pinned isolated build npm
+        shell: bash
+        run: node scripts/build-npm/provision.mjs --out "$RUNNER_TEMP/nexflow-build-npm" --github-env
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: reference-native-inputs-${{ github.event.pull_request.head.sha }}

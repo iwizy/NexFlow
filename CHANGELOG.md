@@ -6,6 +6,15 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+### Fixed
+
+- Isolate current reference build/install npm with hash-pinned tar 8.0.2,
+  minimatch 11.0.8 and required transitive inputs. Adapt the three used tar API
+  calls, bind exact tool provenance and retain package/security/native gates.
+  Published archives, schema/package versions, locks and the risk policy remain
+  unchanged; the proposed 1.0 contracts require separate approval.
+
+
 ### Changed
 
 - Updated current documentation after verified v0.9.0 publication; original

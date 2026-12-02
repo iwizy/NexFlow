@@ -107,6 +107,7 @@ uncataloged documentation pages, and missing top-level guide links.
 | [Reference CLI Source Preview](reference-cli-preview.md) | NF-106 source entry, grammar, concrete output schema, diagnostics, static graph, actual-entry verification and remaining distribution gates. |
 | [Reference Package Candidate](reference-package-candidate.md) | NF-107 actual CLI/library tarballs, complete offline closure, embedded schema indexes, reproducible build and installed verification, with native/security/release gates separate. |
 | [Reference Package Security](reference-package-security.md) | NF-108 installed-entry refusals, current graph/SBOM/advisory evidence, corrected candidate and bounded tooling risks; native/publisher/release gates remain separate. |
+- [Isolated reference build npm](build-npm-toolchain.md)
 | [Reference Native Lifecycle](reference-native-lifecycle.md) | NF-109 genuine predecessor/current installs, upgrade/refusals/rollback, scoped uninstall and OS network controls on the three exact native targets. |
 | [Reference CLI Installation](reference-cli-installation.md) | First alpha runtime/asset selection, offline install, portable quick start, safe failure and scoped uninstall. |
 | [Reference CLI Compatibility](reference-cli-compatibility.md) | Exact preview matrix, historical-output migration, genuine rollback, best-effort support and correction/withdrawal. |

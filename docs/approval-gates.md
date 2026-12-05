@@ -1,7 +1,5 @@
 # Approval Gates
 
-**Accepted 1.0 contract — S2/S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Approval must bind authentic human authority to exact target/scope and policy/input revisions; all applicable gates are conjunctive. Pending, expired, revoked or ambiguous decisions block. Legacy scalar gate appliesTo is non-binding migration data; target-binding claims need typed targets or unsupported. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
-
 Approval gates define when human or policy approval is required before an actor may use a capability, complete a task, advance a workflow, write memory, or perform a sensitive action.
 
 An approval gate is not a runtime by itself. It is a declarative policy object that future validators and runtimes can inspect and enforce.

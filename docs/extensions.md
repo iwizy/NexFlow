@@ -1,7 +1,5 @@
 # Extension Model
 
-**Accepted 1.0 contract — S5:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Core extension metadata remains inert until its exact supported contract applies. Required unsupported profiles prevent the affected complete claim. Namespace presence does not load an implementation, bind credentials or grant an action; registries and runtime integrations retain separate axes. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
-
 Extensions allow NexFlow to grow without forcing every integration into the core specification.
 
 Related RFC: [RFC-0006: Extension Namespaces](../rfcs/RFC-0006-extension-namespaces.md).

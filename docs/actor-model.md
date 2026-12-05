@@ -1,7 +1,5 @@
 # Actor Model
 
-**Accepted 1.0 contract — S2:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). ActorSet presence selects authoritative participant lookup without fallback to a same-named legacy participant. Agent bridges are explicit; relationship graphs must resolve without cycles. A declared human or authority is not authenticated approval. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
-
 The Actor model gives every project participant a first-class identity without
 calling humans, automations, services, or governance authorities AI agents.
 

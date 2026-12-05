@@ -1,7 +1,5 @@
 # Typed References
 
-**Accepted 1.0 contract — S2:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Lexical equality, allowed target kind, cardinality and namespace are field-specific. No trimming, generic cross-kind search or implicit typed conversion is allowed. PromptSet prompt appliesTo has no stable target grammar; dependent semantic claims must be unsupported while preserving authored values. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
-
 Typed references identify one NexFlow resource by target kind, exact ID, and,
 when required by a field contract, owner scope.
 

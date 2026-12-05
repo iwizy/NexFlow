@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { verifyStableCoreAdoption } from "./lib/stable-core-adoption.mjs";
+import { verifyStableCoreAdoption } from "./qualification/stable-core-adoption.mjs";
 
 const root = process.cwd();
 const registryPath = "docs/feature-status-registry.md";

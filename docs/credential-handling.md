@@ -1,7 +1,5 @@
 # Credential Handling
 
-**Accepted 1.0 contract — S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Credential requirements remain external-only, operation-scoped and mediated, with expiry/revocation and redacted evidence. Authored content cannot disclose a secret/store locator, discover ambient credentials or grant the protected action. Old opaque credential intent must not be guessed during migration. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
-
 Credentials are a first-class safety boundary for work that authenticates to a
 provider, integration, context source, package registry, artifact service, or
 other protected system.

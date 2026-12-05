@@ -1,7 +1,5 @@
 # Extension Registry Model
 
-**Accepted 1.0 contract — S5:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Authored lifecycle metadata, registry compatibility, package trust and operational support are independent facts. Reader downgrade cannot restore revocation or withdrawn support. The core adoption creates no registry service, loader or automatic successor selection. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
-
 Status: draft data model; no public registry, lookup service, or installation
 workflow is implemented.
 

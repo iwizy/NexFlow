@@ -1,7 +1,5 @@
 # Retrieval Profiles
 
-**Accepted 1.0 contract — S2/S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Source/resource/review references remain exact. Retrieval cannot broaden source permissions, freshness, classification or citation constraints. Unknown or unsupported required policy blocks the affected semantic/effect claim, not merely its diagnostic display. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
-
 Retrieval profiles describe how project context is selected, indexed, assembled, cited, and audited for agents, agent definitions, workflows, tasks, and reviews.
 
 They are specification metadata. They do not retrieve data, build indexes, call embedding models, grant context access, grant tool access, or bypass permissions.

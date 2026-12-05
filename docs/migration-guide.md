@@ -1,7 +1,5 @@
 # Migration Guide
 
-**Accepted 1.0 contract — S6:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). The selected destination is authored 1.0 with version-qualified immutable schema IDs. A version-string edit is not evidence of equivalent intent. Preserve originals and stop on unknown prompt targets or authority; qualify forward and rollback pairs before claiming a migration route. Current 0.1 fixtures are not new 1.0 evidence. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
-
 This guide is the reusable starting point for planning and documenting NexFlow
 migrations. It connects the compatibility and versioning rules to a reviewable
 migration record that maintainers can complete for one concrete change.

@@ -1,7 +1,5 @@
 # Human Override Model
 
-**Accepted 1.0 contract — S2/S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Human authority must resolve completely, veto blocks further applicable effects, and unknown override state stays blocked. Resume needs a new scoped decision and current checks. No file rollback, old allow or timeout restores revoked authority or guarantees cancellation of external effects. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
-
 Human override is the project-level safety policy that lets explicitly declared
 human-controlled authorities pause, stop, cancel, block, or revoke future
 runtime activity.

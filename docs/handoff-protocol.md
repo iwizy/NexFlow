@@ -1,7 +1,5 @@
 # Handoff Protocol
 
-**Accepted 1.0 contract — S3:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). All from/to participants and artifacts must resolve with authored cardinality. A handoff declaration is not receipt, successful transfer or operational acceptance. File restoration cannot undo external delivery or resume work. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
-
 Handoffs transfer responsibility between actors.
 
 ## Supported Forms

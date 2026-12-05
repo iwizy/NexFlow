@@ -1,7 +1,5 @@
 # Conformance
 
-**Accepted 1.0 contract — S6:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). NF-MANIFEST/NF-SCHEMA/NF-SEMANTIC/NF-CLI/NF-RUNTIME/NF-EXTENSION name separate scopes. Claims identify subject/version, dialect, profile, evidence and limits. Supported, partial, unsupported, not-applicable and not-evaluated are distinct; normative adoption cannot relabel absent implementation as passed. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
-
 Conformance describes what it means for a manifest set, validator, CLI, runtime, or extension to support NexFlow.
 
 This draft is intentionally lightweight. It gives implementers a shared vocabulary without pretending that a production runtime exists today.

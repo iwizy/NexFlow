@@ -1,7 +1,5 @@
 # Network Access Policy
 
-**Accepted 1.0 contract — S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Structured network policy stays deny-default and exact in actor, purpose, destination, transport, classification and approval scope. Legacy text is advisory. Provider/model selection and fallback grant no connectivity, disclosure or credential authority. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
-
 Network access is a first-class project safety boundary. It controls whether a
 declared actor may ask a future runtime to initiate an outbound connection for a
 specific purpose and destination.

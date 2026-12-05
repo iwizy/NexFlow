@@ -144,6 +144,7 @@ uncataloged documentation pages, and missing top-level guide links.
 | [0.9 Version And Status Decision](0.9/version-decision.md) | NF-124 retains 0.1 Draft for unchanged language and records explicit stable support-policy adoption. |
 | [0.9 Release Review](../release/0.9/review.md) | Historical exact source review, adopted support policy, retained notes and conditions for 1.0. |
 | [Accepted 1.0 Core Contract](../rfcs/RFC-0027-stable-core-contracts.md) | Adopted S1-S6/C01-C18 and authored 1.0 policy; actual schemas/reader/migration implementation remains open in NF-125. |
+| [1.0 Owning Contract Index](1.0/stable-core-contracts.md) | Versioned normative domain map, immutable 0.1 guide sources and the selected 1.0 boundary without new implementation claims. |
 | [Historical 1.0 Proposal Review](../rfcs/reviews/2026-12-02-stable-core-review.md) | Original 2026-12-02 preparation, source/compatibility and safety lenses, actual checks and retained gaps; preserved as historical evidence. |
 | [1.0 Core Adoption](../rfcs/reviews/2026-12-05-stable-core-adoption.md) | Exact 2026-12-05 decisions, owning synchronization, retained evidence and remaining NF-125/126/127 work. |
 | [0.9 Publication Result](../release/0.9/publication-result.md) | Released revision, public ZIP/TAR.GZ hashes, actual native source checks and retained scope limits. |

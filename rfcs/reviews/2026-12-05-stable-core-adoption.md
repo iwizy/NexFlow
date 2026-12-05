@@ -17,17 +17,19 @@ copied. Parent Draft RFCs retain their original stages.
 
 ## Normative Owning Synchronization
 
-The rule source is accepted RFC-0027. Its owning guides carry a precise selected
-slice notice; broader Draft descriptions and current 0.1 support remain separate.
-The decision lists every owning surface and its original source digest.
+The rule source is accepted RFC-0027. The [versioned owning index](../../docs/1.0/stable-core-contracts.md) maps each
+selected domain to its immutable 0.1 guide and exact adopted 1.0 boundary.
+Legacy guides remain byte-exact; broader Draft scope and 0.1 support stay separate.
+The decision lists every owning surface and its original source digest, and
+binds the separate versioned index by SHA-256.
 The [catalog](../../docs/1.0/core-shape-baseline.json) retains all 18 original
 schema pins, 134 required/closed sites, 86 semantic reference rows, 54 owning
 source pins and ten deprecations. It binds existing evidence, not new schemas.
 PromptSet prompt appliesTo remains excluded/unsupported, never guessed or erased.
 
-README, indexes, lifecycle registry, manifest/conformance/version/compatibility,
-safety/approval/reference guides and release plan distinguish the accepted
-future 1.0 contract from the only currently available **0.1 / Draft** readers.
+README, indexes, lifecycle registry, the versioned manifest/conformance/safety/
+compatibility domain map and release plan distinguish the accepted future 1.0
+contract from the only currently available **0.1 / Draft** readers.
 No code/API, source/library lock, 0.1 schema/example, corpus or oracle is changed.
 Normative domains remain provider/runtime neutral and validation-only tools
 receive no operational authority.

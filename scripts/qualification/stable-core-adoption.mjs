@@ -52,14 +52,16 @@ export function verifyStableCoreAdoption() {
   for(const pin of [...catalog.schemaInputs,...catalog.owningSourceInputs])assert.equal(sha(git("show",catalog.baseline.revision+":"+pin.path)),pin.sha256,pin.path);
   for(const pin of catalog.schemaInputs)assert.equal(sha(read(pin.path)),pin.sha256,"Preserve exact 0.1 schema: "+pin.path);
   assert.equal(catalog.adoption.scopeAccepted,true);assert.equal(catalog.adoption.authoredSpecVersion,"1.0");
-  // Owning notices synchronize decision scope. They do not execute or qualify
-  // the duties they describe; current implementation evidence stays separate.
+  // Preserve immutable legacy-source provenance. The versioned 1.0 guide is
+  // a normative index, never implementation or conformance evidence.
   const documents=new Set();
   for(const owner of record.owningSurfaces) {
     assert.ok(/^docs\/[a-z\d/-]+\.md$/u.test(owner.path)||owner.path==="schemas/README.md");
     assert.ok(!owner.path.split("/").includes("..")&&!documents.has(owner.path));documents.add(owner.path);
     assert.equal(sha(git("show",record.proposal.revision+":"+owner.path)),owner.previousSha256);
-    assert.equal(read(owner.path).toString().split(owner.notice).length,2,"Missing/duplicate owning adoption notice: "+owner.path);
+
   }
+  assert.equal(record.versionedGuide.path,"docs/1.0/stable-core-contracts.md");
+  assert.equal(sha(read(record.versionedGuide.path)),record.versionedGuide.sha256);
   return {record,documents};
 }

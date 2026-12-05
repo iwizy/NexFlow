@@ -365,19 +365,22 @@ Release readiness:
 [NF-125 / Accepted RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) fixes
 S1-S6/C01-C18 and the future authored 1.0/schema-ID/migration choice on
 2026-12-05. The [adoption review](../rfcs/reviews/2026-12-05-stable-core-adoption.md)
-preserves the exact source decision and outstanding work. Available schemas,
-readers and examples remain 0.1 Draft; a stable contract decision is not
-implemented 1.0 support or a published release.
+preserves the exact source decision and state at adoption. The
+[implemented schema/reader/migration scope](1.0/schema-reader-migration.md) now
+supplies 18 versioned schemas, a source-only 0.1/1.0 dispatcher and a qualified
+minimal identity migration/rollback route. Original 0.1 inputs remain exact;
+full semantic qualification and publication remain separate.
 
 | Existing task / next PR | Required scope | Actual state |
 | --- | --- | --- |
-| NF-125 current PR | Normative contracts, owning-document/catalog/index synchronization and revision-bound adoption. | Adopted and prepared for exact-head checks/review. |
-| NF-125 follow-up implementation PR | Real 1.0 schemas with local-ref closure, 0.1/1.0 reader dispatch, before/after/unsupported migration and exact rollback evidence. Preserve original 0.1 inputs and reject unknown authority/target intent. | Not implemented/not-tested; NF-125 is not Done. |
+| NF-125 current PR | Normative contracts, owning-document/catalog/index synchronization and revision-bound adoption. | Adopted and integrated; exact source decision retained. |
+| NF-125 follow-up implementation PR | Real 1.0 schemas with local-ref closure, 0.1/1.0 reader dispatch, before/after/unsupported migration and exact rollback evidence. Preserve original 0.1 inputs and reject unknown authority/target intent. | Implemented in bounded source-authoring scope; completion requires exact-head CI/integration. See the implementation scope and explicit unsupported migration routes. |
 | NF-126 | Qualify actual supported claims on the common normative corpus and real independent implementations, including safety/approval negatives. | Not started; needs NF-125 prerequisites. |
 | NF-127 | Exact-candidate stable readiness, ownership/support/security boundaries and separate publication approval. | Not started; no merge/tag/package/release authority inferred. |
 
-No duplicate task cards are introduced. A green current 0.1/toolchain run does
-not satisfy the new 1.0 schema, migration or semantic qualification obligations.
+No duplicate task cards are introduced. New source-authoring checks qualify
+their actual schema/migration scope; neither those nor existing 0.1/toolchain
+checks establish full independent semantic conformance or release readiness.
 
 The `1.0` release should mean that the core NexFlow specification can be adopted with confidence by projects, validators, CLIs, and runtimes.
 

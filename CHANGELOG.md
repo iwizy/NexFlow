@@ -12,7 +12,11 @@ This project follows a specification-first process. Breaking changes must includ
   authored 1.0/immutable-schema-ID/migration option from exact proposal 828813f.
   Synchronized owning normative guides and indexes while preserving 0.1
   schemas/readers, deprecated forms, frozen evidence and operational exclusions.
-  Actual 1.0 schema/reader/migration work remains in NF-125 before qualification.
+  Historical 0.1 evidence is retained separately from new implementation checks.
+- Added 18 version-qualified 1.0 schemas, source-only 0.1/1.0 reader/inspection,
+  a bounded minimal identity migration with exact tuple-bound rollback, and
+  native source checks on three OS targets. Full semantic conformance, general
+  migration, published package support and release 1.0 remain separate.
 
 
 - Prepared NF-125 / Draft RFC-0027 with six proposed stable-core slices,

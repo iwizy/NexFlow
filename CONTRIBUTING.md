@@ -81,6 +81,13 @@ Avoid implying that planned runtime behavior already exists.
 
 ## Local Validation
 
+For versioned 1.0 schemas, source reader or migration changes, run
+`node scripts/specification-smoke.mjs` as well as affected existing checks. Keep
+the exact 0.1 inputs and original evidence; update the versioned schema index
+only for an approved format change. Schema/source-authoring success is separate
+from independent semantic conformance and release readiness. See the
+[1.0 source authoring scope](docs/1.0/schema-reader-migration.md).
+
 This repository provides JSON Schemas, maintenance checks, experimental tooling
 and the published [reference validation library](packages/validation/README.md).
 The CLI/library developer preview is available as [v0.5.0-alpha.1](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1);

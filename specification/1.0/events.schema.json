@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexflow.dev/schemas/spec/1.0/events.schema.json",
+  "title": "NexFlow Events Manifest",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "specVersion",
+    "kind",
+    "metadata",
+    "events"
+  ],
+  "properties": {
+    "specVersion": {
+      "$ref": "common.schema.json#/$defs/specVersion"
+    },
+    "kind": {
+      "const": "EventSet"
+    },
+    "metadata": {
+      "$ref": "common.schema.json#/$defs/metadata"
+    },
+    "envelope": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "auditRecommended": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "redactionPolicy": {
+          "type": "string"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "type",
+          "description",
+          "payload"
+        ],
+        "properties": {
+          "type": {
+            "$ref": "common.schema.json#/$defs/eventType"
+          },
+          "description": {
+            "type": "string"
+          },
+          "retention": {
+            "type": "string"
+          },
+          "auditRequired": {
+            "type": "boolean"
+          },
+          "payload": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    }
+  }
+}

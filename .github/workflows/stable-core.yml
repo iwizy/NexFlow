@@ -1,0 +1,46 @@
+name: Stable Core Authoring
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+permissions:
+  contents: read
+jobs:
+  authoring:
+    name: 1.0 authoring (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, target: linux-amd64}
+          - {runner: macos-15, target: macos-arm64}
+          - {runner: windows-2025, target: windows-amd64}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.13.1'
+          cache: npm
+      - name: Keep source bytes exact on every platform
+        run: |
+          git config core.autocrlf false
+          git reset --hard HEAD
+      - name: Install existing pinned source tooling
+        shell: bash
+        run: |
+          node scripts/build-npm/provision.mjs --out "$RUNNER_TEMP/nexflow-build-npm" --github-env
+      - name: Install locked source dependencies with the repaired build npm
+        run: npm ci --ignore-scripts --no-audit --no-fund --update-notifier=false
+      - name: Verify schemas, dispatcher, bounded migration and exact rollback
+        run: node scripts/specification-smoke.mjs --target ${{ matrix.target }} --report stable-core-evidence.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stable-core-${{ matrix.target }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: stable-core-evidence.json
+          if-no-files-found: error

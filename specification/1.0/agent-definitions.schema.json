@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexflow.dev/schemas/spec/1.0/agent-definitions.schema.json",
+  "title": "NexFlow Agent Definitions Manifest",
+  "description": "Versioned behavioral releases for AI agents. The unique active definition for an agent is authoritative for requested behavior but does not grant access or implement runtime execution.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "specVersion",
+    "kind",
+    "metadata",
+    "agentDefinitions"
+  ],
+  "properties": {
+    "specVersion": {
+      "$ref": "common.schema.json#/$defs/specVersion"
+    },
+    "kind": {
+      "const": "AgentDefinitionSet"
+    },
+    "metadata": {
+      "$ref": "common.schema.json#/$defs/metadata"
+    },
+    "agentDefinitions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "agentRef",
+          "definitionVersion",
+          "status",
+          "owner",
+          "description",
+          "components",
+          "autonomyLevel",
+          "review",
+          "audit"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "agentRef": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "definitionVersion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "active",
+              "deprecated",
+              "retired"
+            ]
+          },
+          "owner": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "description": {
+            "type": "string"
+          },
+          "components": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "modelProfileRef": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "promptSetRef": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "retrievalProfileRef": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "permissionRefs": {
+                "$ref": "common.schema.json#/$defs/idList"
+              },
+              "capabilityRefs": {
+                "$ref": "common.schema.json#/$defs/idList"
+              },
+              "contextSourceRefs": {
+                "$ref": "common.schema.json#/$defs/idList"
+              },
+              "memoryScopes": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/memoryScope"
+                },
+                "uniqueItems": true
+              },
+              "memoryPolicyRef": {
+                "description": "Unsupported field from an earlier 0.1 draft. Memory policy is selected through components.memoryScopes and resolved against MemorySet.memoryScopes[].scope.",
+                "not": {}
+              },
+              "extensionRefs": {
+                "$ref": "common.schema.json#/$defs/idList"
+              }
+            }
+          },
+          "autonomyLevel": {
+            "$ref": "common.schema.json#/$defs/autonomyLevel"
+          },
+          "changeSummary": {
+            "type": "string"
+          },
+          "replaces": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "review": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "required"
+            ],
+            "properties": {
+              "required": {
+                "type": "boolean"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "approved",
+                  "changes_requested",
+                  "rejected"
+                ]
+              },
+              "approvers": {
+                "$ref": "common.schema.json#/$defs/idList"
+              },
+              "approvalGate": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "reviewedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "activationCriteria": {
+                "$ref": "common.schema.json#/$defs/stringList"
+              },
+              "evidenceRefs": {
+                "$ref": "common.schema.json#/$defs/stringList"
+              }
+            }
+          },
+          "compatibility": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "impact": {
+                "type": "string",
+                "enum": [
+                  "compatible",
+                  "behavior_changing",
+                  "safety_significant",
+                  "breaking",
+                  "unknown"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              },
+              "affectedAgents": {
+                "$ref": "common.schema.json#/$defs/idList"
+              },
+              "affectedWorkflows": {
+                "$ref": "common.schema.json#/$defs/idList"
+              }
+            }
+          },
+          "audit": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "recordAgentDefinitionRef": {
+                "type": "boolean"
+              },
+              "recordDefinitionVersion": {
+                "type": "boolean"
+              },
+              "recordComponentRefs": {
+                "type": "boolean"
+              },
+              "recordReviewState": {
+                "type": "boolean"
+              },
+              "recordChangeSummary": {
+                "type": "boolean"
+              },
+              "events": {
+                "$ref": "common.schema.json#/$defs/eventTypeList"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "status"
+              ],
+              "properties": {
+                "status": {
+                  "const": "active"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "changeSummary",
+                "compatibility"
+              ],
+              "properties": {
+                "components": {
+                  "required": [
+                    "modelProfileRef",
+                    "promptSetRef",
+                    "retrievalProfileRef",
+                    "permissionRefs",
+                    "capabilityRefs",
+                    "contextSourceRefs",
+                    "memoryScopes",
+                    "extensionRefs"
+                  ]
+                },
+                "review": {
+                  "required": [
+                    "required",
+                    "state",
+                    "approvers",
+                    "approvalGate",
+                    "activationCriteria"
+                  ],
+                  "properties": {
+                    "required": {
+                      "const": true
+                    },
+                    "state": {
+                      "const": "approved"
+                    },
+                    "approvers": {
+                      "minItems": 1
+                    },
+                    "activationCriteria": {
+                      "minItems": 1
+                    }
+                  }
+                },
+                "compatibility": {
+                  "required": [
+                    "impact",
+                    "notes"
+                  ]
+                },
+                "audit": {
+                  "required": [
+                    "recordAgentDefinitionRef",
+                    "recordDefinitionVersion",
+                    "recordComponentRefs",
+                    "recordReviewState",
+                    "recordChangeSummary",
+                    "events"
+                  ],
+                  "properties": {
+                    "recordAgentDefinitionRef": {
+                      "const": true
+                    },
+                    "recordDefinitionVersion": {
+                      "const": true
+                    },
+                    "recordComponentRefs": {
+                      "const": true
+                    },
+                    "recordReviewState": {
+                      "const": true
+                    },
+                    "recordChangeSummary": {
+                      "const": true
+                    },
+                    "events": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

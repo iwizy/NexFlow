@@ -107,6 +107,7 @@ uncataloged documentation pages, and missing top-level guide links.
 | [Reference CLI Source Preview](reference-cli-preview.md) | NF-106 source entry, grammar, concrete output schema, diagnostics, static graph, actual-entry verification and remaining distribution gates. |
 | [Reference Package Candidate](reference-package-candidate.md) | NF-107 actual CLI/library tarballs, complete offline closure, embedded schema indexes, reproducible build and installed verification, with native/security/release gates separate. |
 | [Reference Package Security](reference-package-security.md) | NF-108 installed-entry refusals, current graph/SBOM/advisory evidence, corrected candidate and bounded tooling risks; native/publisher/release gates remain separate. |
+- [Isolated reference build npm](build-npm-toolchain.md)
 | [Reference Native Lifecycle](reference-native-lifecycle.md) | NF-109 genuine predecessor/current installs, upgrade/refusals/rollback, scoped uninstall and OS network controls on the three exact native targets. |
 | [Reference CLI Installation](reference-cli-installation.md) | First alpha runtime/asset selection, offline install, portable quick start, safe failure and scoped uninstall. |
 | [Reference CLI Compatibility](reference-cli-compatibility.md) | Exact preview matrix, historical-output migration, genuine rollback, best-effort support and correction/withdrawal. |
@@ -142,6 +143,11 @@ uncataloged documentation pages, and missing top-level guide links.
 | [Stabilization, Migration And Safety Qualification](0.9/stabilization-qualification.md) | NF-123 retained authoring fixtures, actual rollback limits, candidate/target evidence and the open stable-core support gate. |
 | [0.9 Version And Status Decision](0.9/version-decision.md) | NF-124 retains 0.1 Draft for unchanged language and records explicit stable support-policy adoption. |
 | [0.9 Release Review](../release/0.9/review.md) | Historical exact source review, adopted support policy, retained notes and conditions for 1.0. |
+| [Accepted 1.0 Core Contract](../rfcs/RFC-0027-stable-core-contracts.md) | Adopted S1-S6/C01-C18 and authored 1.0 policy; versioned schema/source reader and bounded migration scope are documented separately. |
+| [1.0 Owning Contract Index](1.0/stable-core-contracts.md) | Versioned normative domain map, immutable 0.1 guide sources and the selected 1.0 boundary without new implementation claims. |
+| [Historical 1.0 Proposal Review](../rfcs/reviews/2026-12-02-stable-core-review.md) | Original 2026-12-02 preparation, source/compatibility and safety lenses, actual checks and retained gaps; preserved as historical evidence. |
+| [1.0 Core Adoption](../rfcs/reviews/2026-12-05-stable-core-adoption.md) | Exact 2026-12-05 decisions, owning synchronization, retained evidence and remaining NF-125/126/127 work. |
+| [1.0 Schema Reader And Migration](1.0/schema-reader-migration.md) | Versioned local schemas, dual-version source tooling, qualified minimal identity migration/rollback, exact checks and unsupported boundaries. |
 | [0.9 Publication Result](../release/0.9/publication-result.md) | Released revision, public ZIP/TAR.GZ hashes, actual native source checks and retained scope limits. |
 | [Release Plan](release-plan.md) | Public readiness criteria from `0.1` draft through `1.0`. |
 | [0.4 Alpha Preparation Checkpoint](0.4-alpha-checkpoint.md) | Records the gate-by-gate CLI alpha readiness assessment, evidence inventory, blockers, claim ceiling, and current `not-ready` decision. |

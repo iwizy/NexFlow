@@ -19,6 +19,13 @@ contains the reference CLI and validator; `init` remains deferred.
 The [preview support/correction policy](docs/reference-cli-compatibility.md)
 retains the existing single-maintainer ownership and best-effort limits.
 
+The source-only [1.0 authoring reader and migration route](docs/1.0/schema-reader-migration.md)
+use fixed local schemas and bounded project reads. Validate/inspect are read-only;
+migration writes an explicitly selected new data record, and rollback writes a
+fresh destination. Records contain authored data and must be kept private. The
+bounded identity route grants no execution or authority and is not a general
+policy converter, sandbox, installer rollback or published package replacement.
+
 The public [Threat Model](docs/threat-model.md) separates current repository
 risks from conditional future-runtime attacker stories and documents scope,
 trust boundaries, mitigations, assumptions, and severity calibration. It does

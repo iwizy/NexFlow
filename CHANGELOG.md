@@ -6,6 +6,33 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+### Added
+
+- Recorded explicit 2026-12-05 adoption of RFC-0027 S1-S6/C01-C18 and the
+  authored 1.0/immutable-schema-ID/migration option from exact proposal 828813f.
+  Synchronized owning normative guides and indexes while preserving 0.1
+  schemas/readers, deprecated forms, frozen evidence and operational exclusions.
+  Historical 0.1 evidence is retained separately from new implementation checks.
+- Added 18 version-qualified 1.0 schemas, source-only 0.1/1.0 reader/inspection,
+  a bounded minimal identity migration with exact tuple-bound rollback, and
+  native source checks on three OS targets. Full semantic conformance, general
+  migration, published package support and release 1.0 remain separate.
+
+
+- Prepared NF-125 / Draft RFC-0027 with six proposed stable-core slices,
+  C01-C18 dispositions, exact required/reference baseline and compatibility/
+  safety review. Scope adoption and a separate language/schema/migration
+  decision remain pending; current 0.1 Draft, schemas, implementation and all
+  frozen evidence remain unchanged. This is not a stable format or 1.0 release.
+
+### Fixed
+
+- Isolate current reference build/install npm with hash-pinned tar 8.0.2,
+  minimatch 11.0.8 and required transitive inputs. Adapt the three used tar API
+  calls, bind exact tool provenance and retain package/security/native gates.
+  Published archives, schema/package versions, locks and the risk policy remain
+  unchanged; the proposed 1.0 contracts require separate approval.
+
 ### Changed
 
 - Updated current documentation after verified v0.9.0 publication; original

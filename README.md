@@ -1,6 +1,6 @@
 # NexFlow
 
-![Spec Version](https://img.shields.io/badge/spec-0.1--draft-orange)
+![Spec Version](https://img.shields.io/badge/spec-1.0--accepted-blue)
 ![Release](https://img.shields.io/github/v/release/iwizy/NexFlow)
 ![Status](https://img.shields.io/badge/status-specification--first-blue)
 ![Runtime](https://img.shields.io/badge/runtime-offline%20prototype-lightgrey)
@@ -20,6 +20,17 @@ The [0.9 technical review](release/0.9/review.md) covers pre-1.0 changes,
 retained authoring migrations and adopted version/support policy.
 
 ## Status
+
+[NF-125 / Accepted RFC-0027](rfcs/RFC-0027-stable-core-contracts.md) records
+the 2026-12-05 adoption of S1-S6/C01-C18 and the future authored **1.0**
+format/schema/migration choice. [1.0 contract index](docs/1.0/stable-core-contracts.md).
+[Adoption and remaining work](rfcs/reviews/2026-12-05-stable-core-adoption.md).
+Versioned **1.0 schemas and source authoring tools** now accompany the preserved
+0.1 Draft inputs. [Schema/reader/migration scope](docs/1.0/schema-reader-migration.md)
+covers all 17 kinds at schema level and a bounded minimal identity migration
+with exact rollback. Full independent semantic qualification remains NF-126;
+release review remains NF-127. Published preview packages still support 0.1 only;
+no 1.0 release, stable tool ABI or production runtime is claimed.
 
 The [0.9 source review](release/0.9/review.md) records the explicit adoption of
 [RFC-0026](rfcs/RFC-0026-stable-version-support-and-compatibility.md) and technical
@@ -343,6 +354,7 @@ the complete documentation catalog.
 | Conformance | [Conformance Templates](conformance/README.md) | Support-claim schema, templates, fixtures, and publication workflow. |
 | Releases | [Release Evidence Guide](release/README.md), [Changelog](CHANGELOG.md) | Candidate decision records, release evidence, and unreleased changes. |
 | Contribution and security | [Contributing](CONTRIBUTING.md), [Security Policy](SECURITY.md) | Change workflow, required checks, and reporting policy. |
+| Reference package build tool | [Isolated build npm](docs/build-npm-toolchain.md) | Pinned private security overlay and current qualification; published archives stay unchanged. |
 
 ## Specification Guide
 

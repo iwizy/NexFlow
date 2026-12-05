@@ -14,6 +14,12 @@ diagnostic/layer differences; 306 cases remain outside common support. The
 manifest stays 0.1 / Draft with exact-snapshot compatibility. Public source
 checks do not extend the published 0.5.0-alpha.1 package or runtime support.
 
+The [2026-12-05 core adoption](../rfcs/reviews/2026-12-05-stable-core-adoption.md)
+selects normative S1-S6/C01-C18 and authored 1.0. The
+[source-authoring implementation](1.0/schema-reader-migration.md) supplies
+versioned schemas, an explicit dual-version reader and bounded migration/rollback.
+It does not establish full semantic conformance: NF-126 must qualify actual implementations.
+
 The [Feature Status Registry](feature-status-registry.md) separately owns the
 cross-surface lifecycle inventory. Accepted, Draft, Experimental, Deprecated
 and Planned lifecycle rows do not replace the evidence/support states below.
@@ -86,6 +92,7 @@ row, manifest dialect, published release or older validator claim subject.
 | Migration planning | Reusable change classification, version-domain map, migration record skeleton, fail-closed procedure, evidence, rollback, and current route inventory | Specified | `docs/migration-guide.md`, surface-specific migration guides | Planning guidance only; no general migration command, executable rewrite, new support window, deprecation deadline, or version change is introduced. |
 | Retained authoring migration qualification | 24 before/preferred/conflict/invalid observations covering all ten deprecated fields; six byte restorations and exact current/0.8 schema pairing | Recorded with limits | [NF-123 qualification](0.9/stabilization-qualification.md), `node scripts/stabilization-migrations-smoke.mjs` | Five restored inputs validate; the historical opaque credential input remains rejected. No automatic converter, arbitrary policy equivalence, runtime rollback or stable-core readiness. |
 | Adopted stable support policy | RFC-0026 P1-P6 and explicit 0.9/1.0 decision boundaries | Accepted; current 0.1 Draft unchanged | [RFC](../rfcs/RFC-0026-stable-version-support-and-compatibility.md), [adoption](../rfcs/reviews/2026-12-01-stable-support-policy-adoption.json), [0.9 review](../release/0.9/review.md) | Future correction support is the latest patch of the latest minor in one explicitly maintained stable major; older patch/minor backports are not promised. Current Draft/alpha stays best effort; no SLA, new removal deadline or implemented stable core. |
+| Accepted stable core | S1-S6 declaration/reference/authority/claim rules and C01-C18 dispositions | Accepted normative boundary; source schema/authoring support | [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md), [implementation scope](1.0/schema-reader-migration.md) | Full semantic conformance and release readiness remain NF-126/NF-127; current published 0.1 packages and experimental/runtime axes are unchanged. |
 | Repository schema validator | Current repository schema snapshot and reference examples | Implemented | `npm run validate`, [draft validator statement](../conformance/REPOSITORY-VALIDATOR-CLAIM.md) | Statement is pinned to one prior commit and marks `NF-SCHEMA` partial for maintained examples; no published validator, general project-input support, complete semantics, CLI conformance, or runtime preflight. |
 | Negative schema fixtures | Required field, enum value, ID format, and unknown kind rejection | Implemented | `npm run negative-schema-fixtures`, `fixtures/schema/invalid/` | Four focused rejection categories, not a complete invalid-input or diagnostic conformance suite. |
 | Diagnostic code catalog | Families, severity, messages, remediation, implemented draft codes, candidate codes, and reserved areas | Specified | `docs/diagnostic-code-catalog.md`, RFC-0005, RFC-0011, RFC-0015, RFC-0016 | No code is Stable; the prototype serializes only implemented discovery and schema diagnostics, not the complete catalog. |
@@ -130,7 +137,7 @@ row, manifest dialect, published release or older validator claim subject.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `0.1` | Current 17-kind draft schema set | 8 maintained project sets | Schema validation implemented; semantic references partial | Published bounded 0.5.0-alpha.1, exact archives/runtime/targets | Source-only offline fixture host | Declaration shape and offline profile fixtures; execution unsupported | Current supported authoring and repository validation target |
 | Any other `0.x` | No published schema mapping | None | Must report unsupported version | Not implemented | Not implemented | Unsupported | Unsupported |
-| `1.0` | Not published | None | Must report unsupported version | Planned only | Planned only | Planned only | Future target, not currently supported |
+| `1.0` | 18 local version-qualified schemas; no HTTP bundle publication | Versioned minimal identity assembly | Source authoring reader: schema + bounded assembly checks; full semantics not evaluated | Separate source commands; published preview rejects 1.0 | Unsupported | Inert declaration shape only | Accepted contract; source-only support and qualified minimal identity migration/rollback; independent qualification/release pending |
 
 The `0.1` row does not mean that every draft RFC is accepted or represented in
 schemas. RFC proposals remain proposals until their docs, schemas, examples,

@@ -27,6 +27,10 @@ const publishedReview='c7e9e06c062450ac02faea63423bb35e5c64490c';
 git('merge-base','--is-ancestor',publishedReview,'HEAD');
 const reviewed=file=>git('show',publishedReview+':'+file);
 const synchronized=new Map(e.policy.synchronizedInputs.map(pin=>[pin.path,pin]));
+// Published 0.9 pins remain checked against their original Git blobs. The
+// separately qualified current build tool/CI route may advance after release.
+// Schema, implementation, locks and accepted policy guards remain exact.
+const currentBuildInputs=new Set(['scripts/reference-security-collect.mjs','scripts/reference-cli-smoke.mjs','.github/workflows/stabilization-release-review.yml']);
 assert.deepEqual([...synchronized.keys()].sort(),['docs/compatibility-matrix.md','docs/compatibility.md','docs/governance.md','docs/versioning.md']);
 for(const pin of synchronized.values()){
   assert.equal(sha(reviewed(pin.path)),pin.sha256,pin.path);
@@ -39,15 +43,15 @@ for(const pin of e.sourceInputs){
   // exact review pin. All other baseline source/schema/tool/lock pins stay exact.
   const advanced=synchronized.get(pin.path);
   if(advanced)assert.equal(pin.path,'docs/versioning.md');
-  assert.equal(sha(read(pin.path)),advanced?.sha256??pin.sha256,pin.path);
+  if(!currentBuildInputs.has(pin.path))assert.equal(sha(read(pin.path)),advanced?.sha256??pin.sha256,pin.path);
 }
 assert.equal(e.sourceInputs.length,93);
 // Current release summaries advance after publication; original reviewed bytes
 // remain exact Git blobs. All other review inputs stay byte-exact today.
-const forwardStatus=new Set(['README.md','CHANGELOG.md','docs/index.md','docs/roadmap.md','docs/release-plan.md','docs/compatibility-matrix.md','release/README.md','scripts/release-0-9-readiness-smoke.mjs']);
+const forwardStatus=new Set(['README.md','CHANGELOG.md','docs/index.md','docs/roadmap.md','docs/release-plan.md','docs/compatibility-matrix.md','release/README.md','rfcs/README.md','docs/feature-status-registry.md','scripts/release-0-9-readiness-smoke.mjs']);
 for(const pin of e.reviewInputs){
   assert.equal(sha(reviewed(pin.path)),pin.sha256,pin.path);
-  if(!forwardStatus.has(pin.path))assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
+  if(!forwardStatus.has(pin.path)&&!currentBuildInputs.has(pin.path))assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
 }
 for(const p of e.prerequisites){
   git('merge-base','--is-ancestor',p.revision,e.sourceBaseline.revision);

@@ -1,0 +1,18 @@
+{
+  "profile": "minimal-inert-identity",
+  "sources": [
+    {
+      "source": "project.yaml",
+      "text": "# Keep this exact original on rollback.\r\nspecVersion: \"0.1\"\r\nkind: Project\r\nmetadata: {project: schema-demo}\r\nproject: {id: schema-demo, displayName: Schema Demo, description: Synthetic authoring only}\r\nmanifests: {agents: agents.yaml}\r\n"
+    },
+    {
+      "source": "agents.yaml",
+      "text": "specVersion: '0.1'\nkind: AgentSet\nmetadata: {project: schema-demo}\nagents:\n  - id: docs-agent\n    displayName: Docs Agent\n    role: technical_writer\n    description: 'Synthetic identity — no authority.'\n    responsibilities: [Review docs]\n    skills: [specification_writing]\n"
+    }
+  ],
+  "unsupported": [
+    "Unknown prompt targets, credential intent, human authority or policy translation",
+    "Non-minimal assemblies and all ten deprecated operational fields: preserve for review, do not remove",
+    "Runtime/state/installer rollback, external effects and restored permissions"
+  ]
+}

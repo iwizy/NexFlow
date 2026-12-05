@@ -146,7 +146,7 @@ check('schema-diagnostics-do-not-print-authored-values', () => {
 });
 check('pure-migration-runtime-write-denials', () => {
   const code = `import {readFileSync} from 'node:fs'; import {prepareMigration,restoreMigration} from ${JSON.stringify(pathToFileURL(path.join(root, 'scripts/specification/migration.mjs')).href)}; const f=JSON.parse(readFileSync(${JSON.stringify(path.join(root, 'fixtures/specification/1.0/migration.json'))})); const r=prepareMigration(f.sources); if(r.status!=='prepared'||restoreMigration(r).status!=='restored')throw Error('migration'); console.log('passed');`;
-  const run = spawnSync(process.execPath, ['--import', path.join(root, 'scripts/test/no-runtime-deny.mjs'), '--input-type=module', '-e', code], { encoding: 'utf8' });
+  const run = spawnSync(process.execPath, ['--import', pathToFileURL(path.join(root, 'scripts/test/no-runtime-deny.mjs')).href, '--input-type=module', '-e', code], { encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr); assert.equal(run.stdout.trim(), 'passed'); assert(!run.stderr.includes('FORBIDDEN'));
 });
 
@@ -161,7 +161,7 @@ if (targetArg !== -1) {
 try {
   for (const { source, text } of originals) writeFileSync(path.join(scratch, source), text);
   function cli(args, deny = false) {
-    const prefix = deny ? ['--import', path.join(root, 'scripts/test/no-runtime-deny.mjs')] : [];
+    const prefix = deny ? ['--import', pathToFileURL(path.join(root, 'scripts/test/no-runtime-deny.mjs')).href] : [];
     return spawnSync(process.execPath, [...prefix, path.join(root, 'scripts/specification/cli.mjs'), ...args], { encoding: 'utf8', env: { ...process.env, NEXFLOW_TEST_WRITE_ROOT: '' } });
   }
   for (const command of ['validate', 'inspect']) check('offline-read-only-cli-' + command, () => {

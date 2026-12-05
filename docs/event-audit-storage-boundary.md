@@ -1,5 +1,7 @@
 # Event And Audit Storage Boundary
 
+**Accepted 1.0 contract — S4/S5:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Required pre-effect audit failure blocks an effect; later evidence loss is an explicit unknown/gap, not replay permission. Classification/redaction and minimal revision-bound evidence are required. No durable store, delivery guarantee or event-instance ABI is adopted by declaration support. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 NexFlow declares event types and specifies a future event-instance envelope for
 auditable state transitions. A future runtime may persist selected event
 instances as audit records, export projections, and retain referenced evidence.

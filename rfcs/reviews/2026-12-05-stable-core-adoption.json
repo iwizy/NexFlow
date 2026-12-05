@@ -1,0 +1,391 @@
+{
+  "formatVersion": "1",
+  "rfc": "RFC-0027",
+  "status": "accepted",
+  "acceptedBy": "Alexander Agafonov",
+  "acceptedOn": "2026-12-05",
+  "proposal": {
+    "revision": "828813f06275e8c618bcadad11124637010e82b5",
+    "path": "rfcs/RFC-0027-stable-core-contracts.md",
+    "sha256": "8e04d279661151e474de73e6b5ae949b0eef9e8ace94b80b202a861cdf31120c",
+    "ruleTextSha256": "888773900e782b1bc8fdba480a3fd6247c78fed5abc6237a289ec497d50061b9",
+    "ruleTextBoundary": "Exact UTF-8 bytes from ### S1: through the byte before ## C01-C18; no normalization.",
+    "catalogPath": "docs/1.0/core-shape-baseline.json",
+    "catalogSha256": "54ed8863c586e4194006a5849fd8bd56d1a5a922fc6a0ec3e68d119b9746ad7d"
+  },
+  "authority": {
+    "basis": "direct-maintainer-instruction-2026-12-05-to-apply-both-shown-recommended-decisions",
+    "privateConversationCopied": false,
+    "otherPersonConsentInferred": false,
+    "cryptographicSignature": null
+  },
+  "reviewMode": {
+    "mode": "single-maintainer",
+    "independentHumanReviewClaimed": false,
+    "newSupportOwnerOrSla": false
+  },
+  "scopeDecision": {
+    "accepted": true,
+    "slices": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "inventoryIds": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "C18"
+    ],
+    "excludedSemanticFields": [
+      "PromptSet.promptSets[].prompts[].appliesTo[]"
+    ],
+    "deprecatedFormsRemoved": false,
+    "singularWorkflowHintRemoved": false,
+    "wholeParentDraftRfcsAccepted": false
+  },
+  "languageDecision": {
+    "accepted": true,
+    "selectedOption": "authored-1.0",
+    "authoredSpecVersion": "1.0",
+    "schemaIdPrefix": "https://nexflow.dev/schemas/spec/1.0/",
+    "schemaIdsImmutable": true,
+    "preserveExact01Tuples": true,
+    "automaticIntentConversion": false,
+    "rollbackRestoresRevokedAuthority": false,
+    "snapshotBound01AlternativeSelected": false
+  },
+  "dispositionEditorialUpdates": {
+    "C01": {
+      "before": "S1/S6: recommend explicit 1.0 dialect; current 0.1 stays Draft pending decision.",
+      "after": "S1/S6: select authored 1.0; available 0.1 remains Draft pending 1.0 implementation."
+    },
+    "C06": {
+      "before": "Cycle/order checks are proposed requirements, not already implemented coverage.",
+      "after": "Cycle/order checks are adopted requirements, not already implemented coverage."
+    },
+    "C18": {
+      "before": "S1/S6: proposed immutable version-qualified schema namespace and complete local-ref closure. | Separate human decision, projected schemas/tools and migration evidence before 1.0 support.",
+      "after": "S1/S6: selected immutable version-qualified schema namespace and complete local-ref closure. | Human decision recorded; projected schemas/tools and migration evidence still required before 1.0 support."
+    }
+  },
+  "owningSurfaces": [
+    {
+      "path": "docs/manifest-reference.md",
+      "slices": [
+        "S1",
+        "S2"
+      ],
+      "previousSha256": "5715445c13f46c6ea39036e992c6f3cea8dbe334931a5a4ca97d03be0cf908a9",
+      "notice": "\n**Accepted 1.0 contract — S1/S2:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). The adopted vocabulary has 17 declaration kinds, exact required shapes and field-specific references. Project plus authoritative participants is the minimum; optional modules close their dependencies. Unknown required meaning is unsupported, never permission or an inferred default. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/core-profile.md",
+      "slices": [
+        "S1"
+      ],
+      "previousSha256": "eb85d2441d2499f4f2cfb9b8df1a47bcaf47d7c1c8687dc9df43862db49edff4",
+      "notice": "\n**Accepted 1.0 contract — S1:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). One Project and authoritative participants remain required. ActorSet takes precedence when present, with explicit AgentSet bridges and documented legacy mode otherwise. A smaller claimed profile must close every required dependency; optional unsupported meaning cannot be counted as evaluated. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/manifest-discovery.md",
+      "slices": [
+        "S1"
+      ],
+      "previousSha256": "07c3fb2030f37e77a7b2a5890d93583d0a89dde069fb82a54c8f71fdfc4761e8",
+      "notice": "\n**Accepted 1.0 contract — S1:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Discovery uses explicit local inputs and a bounded root/source list. Duplicate singleton kinds, project/workflow ambiguity and escapes fail closed. Singular workflow and plural workflows hints remain mutually exclusive; neither file order nor a loader supplies identity. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/typed-references.md",
+      "slices": [
+        "S2"
+      ],
+      "previousSha256": "fe9dcd8f1325c8c888b0a70866dddca283a2ced9c756c3d81363640db11aff25",
+      "notice": "\n**Accepted 1.0 contract — S2:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Lexical equality, allowed target kind, cardinality and namespace are field-specific. No trimming, generic cross-kind search or implicit typed conversion is allowed. PromptSet prompt appliesTo has no stable target grammar; dependent semantic claims must be unsupported while preserving authored values. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/semantic-reference-inventory.md",
+      "slices": [
+        "S2",
+        "S3"
+      ],
+      "previousSha256": "60825c7d20bffe8c7d97f998774efdefef82c207b04210e2696836dfcda1a175",
+      "notice": "\n**Accepted 1.0 contract — S2/S3:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). The included target namespaces and exact resolution rules are normative requirements for a 1.0 claimant. Existing Checked/Partial/Gap rows remain implementation evidence at their original scope, not automatic proof of those duties. PromptSet prompt appliesTo remains explicitly excluded/unsupported. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/actor-model.md",
+      "slices": [
+        "S2"
+      ],
+      "previousSha256": "11426d41cd9854d78063fdd235aa9c44e8c0f24ee3eb3242e4dd0a5b51285e5c",
+      "notice": "\n**Accepted 1.0 contract — S2:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). ActorSet presence selects authoritative participant lookup without fallback to a same-named legacy participant. Agent bridges are explicit; relationship graphs must resolve without cycles. A declared human or authority is not authenticated approval. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/effective-agent-configuration.md",
+      "slices": [
+        "S2"
+      ],
+      "previousSha256": "7bb17efa7af4b542435c69cd010b40952aecd494c767098df79439c9770f0a3a",
+      "notice": "\n**Accepted 1.0 contract — S2:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Effective selection requires one complete unscoped active definition for the exact agent and eligible component resources. Replacement lineage is acyclic and same-owner; it does not activate a resource. Missing, scoped-only, duplicate or unsafe authority cannot become an effective grant. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/work-reference-namespaces.md",
+      "slices": [
+        "S2",
+        "S3"
+      ],
+      "previousSha256": "e719e9811904eaf4102f1d466d04212efd40136670cb30ecdb9d832c2cd8404a",
+      "notice": "\n**Accepted 1.0 contract — S2/S3:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Task/step dependencies have predecessor-to-successor direction and local acyclic scope. Stage order adds no implicit barrier. Artifact identities are assembly-wide, producedBy resolves participants, and declarations do not establish execution or acceptance. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/handoff-protocol.md",
+      "slices": [
+        "S3"
+      ],
+      "previousSha256": "15feaee0b1668c6b815a97587434562746426584bad4e5a206c0a93c8ba16444",
+      "notice": "\n**Accepted 1.0 contract — S3:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). All from/to participants and artifacts must resolve with authored cardinality. A handoff declaration is not receipt, successful transfer or operational acceptance. File restoration cannot undo external delivery or resume work. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/security-model.md",
+      "slices": [
+        "S4"
+      ],
+      "previousSha256": "19f86a6a554e3df3348f5a24b469f31fc4bf0fa13d0b4c2fdd0fcba277eb24ad",
+      "notice": "\n**Accepted 1.0 contract — S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Applicable domains intersect restrictively with deny precedence and every required gate. Destructive effects require explicit scoped human approval and audit; unknown facts block. Revalidation, revocation, redaction and external-only credentials remain mandatory for a separately claimed enforcing host, not evidence that such a host exists. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/approval-gates.md",
+      "slices": [
+        "S2",
+        "S4"
+      ],
+      "previousSha256": "bd32387023921307ffa96c04ca4b10bc24dca1840a93eace55f34984211c0146",
+      "notice": "\n**Accepted 1.0 contract — S2/S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Approval must bind authentic human authority to exact target/scope and policy/input revisions; all applicable gates are conjunctive. Pending, expired, revoked or ambiguous decisions block. Legacy scalar gate appliesTo is non-binding migration data; target-binding claims need typed targets or unsupported. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/human-override.md",
+      "slices": [
+        "S2",
+        "S4"
+      ],
+      "previousSha256": "96e0b42dc7bf7f2c7ca23c4daefa383e0bf3d1b1f989b371eabd889229906990",
+      "notice": "\n**Accepted 1.0 contract — S2/S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Human authority must resolve completely, veto blocks further applicable effects, and unknown override state stays blocked. Resume needs a new scoped decision and current checks. No file rollback, old allow or timeout restores revoked authority or guarantees cancellation of external effects. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/credential-handling.md",
+      "slices": [
+        "S4"
+      ],
+      "previousSha256": "a717cffa53b237e39c865bd65576a55798473a4be8beca70b26b3764655e27b3",
+      "notice": "\n**Accepted 1.0 contract — S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Credential requirements remain external-only, operation-scoped and mediated, with expiry/revocation and redacted evidence. Authored content cannot disclose a secret/store locator, discover ambient credentials or grant the protected action. Old opaque credential intent must not be guessed during migration. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/network-access-policy.md",
+      "slices": [
+        "S4"
+      ],
+      "previousSha256": "af0b7d449ecd63ae16c2148162685eaf7668066af40eb2a21903b1964dcc6227",
+      "notice": "\n**Accepted 1.0 contract — S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Structured network policy stays deny-default and exact in actor, purpose, destination, transport, classification and approval scope. Legacy text is advisory. Provider/model selection and fallback grant no connectivity, disclosure or credential authority. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/context-model.md",
+      "slices": [
+        "S4"
+      ],
+      "previousSha256": "e2084794f8fcee673739572196cc7dca254313eb96bb5b84c87bcd7e96ee92cb",
+      "notice": "\n**Accepted 1.0 contract — S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Context deny references must resolve and constrain allowed sources; unknown deny scope cannot enlarge access. Retrieval, freshness, classification and reuse constraints remain separate. Model or retrieved content cannot alter local policy or supply approval. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/memory-model.md",
+      "slices": [
+        "S4"
+      ],
+      "previousSha256": "dce68603937759de90bb8dd84e8363b301af426f1c0346b17078cffc4b99b1c1",
+      "notice": "\n**Accepted 1.0 contract — S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Readers, writers, ownership, retention/deletion and cross-scope reuse keep separate restrictive controls. Mixed classifications retain applicable restrictions. Missing policy cannot broaden reuse; restoring declarations cannot reverse disclosure/deletion or reactivate authority. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/retrieval-profiles.md",
+      "slices": [
+        "S2",
+        "S4"
+      ],
+      "previousSha256": "5fcdd46b6e2d4fea033bad6937986ae8d0bf8c96c1236200b0be4e3be41a1080",
+      "notice": "\n**Accepted 1.0 contract — S2/S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Source/resource/review references remain exact. Retrieval cannot broaden source permissions, freshness, classification or citation constraints. Unknown or unsupported required policy blocks the affected semantic/effect claim, not merely its diagnostic display. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/prompt-sets.md",
+      "slices": [
+        "S2",
+        "S4"
+      ],
+      "previousSha256": "2d7af65d1565e7b1e5425d105c95c0e4aed6789a1ca4bde9c2239a4c37de6e22",
+      "notice": "\n**Accepted 1.0 contract — S2/S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Prompt content and reviewed resources supply no grant or human decision. Nonempty PromptSet.promptSets[].prompts[].appliesTo[] has no adopted target-kind/scope grammar: retain values and report dependent stable semantic claims unsupported; never guess or silently erase intent. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/provider-abstraction.md",
+      "slices": [
+        "S4",
+        "S5"
+      ],
+      "previousSha256": "8005de9a2e77b7763a42a6be733551ad49ae5ffa0fab1549025a057c5cc91321",
+      "notice": "\n**Accepted 1.0 contract — S4/S5:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Hard provider constraints fail eligibility when unknown; selection/fallback is revalidated in its actual scope and grants no invocation or training consent. Core meaning is independent of provider, SDK, implementation language, OS and runtime; live adapters remain separately qualified. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/events.md",
+      "slices": [
+        "S5"
+      ],
+      "previousSha256": "de4c6b607483306720dcc9591f63c520ca766b24cd2bc1b86908f903b458daee",
+      "notice": "\n**Accepted 1.0 contract — S5:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). EventSet declares types, not emitted instances or durable audit evidence. Event identity, actor, subject, correlation and causation retain distinct meanings. Correlation is not authentication; transport, storage and wire APIs remain outside this declaration contract. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/event-audit-storage-boundary.md",
+      "slices": [
+        "S4",
+        "S5"
+      ],
+      "previousSha256": "0d4239ef153d8f7361de67cff7a80f9f576ecbd2cff3b95c07accf23fdfd626f",
+      "notice": "\n**Accepted 1.0 contract — S4/S5:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Required pre-effect audit failure blocks an effect; later evidence loss is an explicit unknown/gap, not replay permission. Classification/redaction and minimal revision-bound evidence are required. No durable store, delivery guarantee or event-instance ABI is adopted by declaration support. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/extensions.md",
+      "slices": [
+        "S5"
+      ],
+      "previousSha256": "49c5ad8826777db9c0d11f102c1cab26c611ec61c0321db637c529d4c0236d5c",
+      "notice": "\n**Accepted 1.0 contract — S5:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Core extension metadata remains inert until its exact supported contract applies. Required unsupported profiles prevent the affected complete claim. Namespace presence does not load an implementation, bind credentials or grant an action; registries and runtime integrations retain separate axes. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/extension-registry.md",
+      "slices": [
+        "S5"
+      ],
+      "previousSha256": "21fc48c24c2e91a3df81b61dfc89a82bcaeb7db2aae0a0cfce4d648b48931635",
+      "notice": "\n**Accepted 1.0 contract — S5:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Authored lifecycle metadata, registry compatibility, package trust and operational support are independent facts. Reader downgrade cannot restore revocation or withdrawn support. The core adoption creates no registry service, loader or automatic successor selection. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/conformance.md",
+      "slices": [
+        "S6"
+      ],
+      "previousSha256": "e6e3c2f7fabc345fe4c158527e4a54bbde7eeff7c53e8091f7ae3cbcc8be35ef",
+      "notice": "\n**Accepted 1.0 contract — S6:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). NF-MANIFEST/NF-SCHEMA/NF-SEMANTIC/NF-CLI/NF-RUNTIME/NF-EXTENSION name separate scopes. Claims identify subject/version, dialect, profile, evidence and limits. Supported, partial, unsupported, not-applicable and not-evaluated are distinct; normative adoption cannot relabel absent implementation as passed. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/conformance-claims.md",
+      "slices": [
+        "S6"
+      ],
+      "previousSha256": "4a40818d8c7de04ae40f87a4073dbd6a739d60dbdd02daa56985b7db9ba5b913",
+      "notice": "\n**Accepted 1.0 contract — S6:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Every claim identifies exact subject/dialect/field/profile scope and actual evidence. Parsing, shapes, references, policy/graph semantics, CLI and enforcement remain separate layers. No stable diagnostic code/envelope, public API, certification or independent assurance is inferred. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/versioning.md",
+      "slices": [
+        "S6"
+      ],
+      "previousSha256": "2a2a2cfc27971e89705f743fe44aa6bbcd9460d2cc3253abc34cee91ca54a16f",
+      "notice": "\n**Accepted 1.0 contract — S6:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). The maintainer selected future authored specVersion 1.0 and immutable IDs under https://nexflow.dev/schemas/spec/1.0/. Existing 0.1 schemas/readers/source tuples stay preserved; schema artifacts, packages, diagnostics and repository versions are separate. New 1.0 support requires actual schemas, dispatch and migration qualification; the current available dialect remains 0.1. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/compatibility.md",
+      "slices": [
+        "S6"
+      ],
+      "previousSha256": "8c326a6f35e608a533e9112f249bfacb13efac41b338bf38e2ac80c0281f54cf",
+      "notice": "\n**Accepted 1.0 contract — S6:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Migration binds exact source/target schema-reader-policy tuples and preserves before/after/unsupported results. Ten deprecated forms and singular workflow hints remain; unknown targets/authority require author review. Rollback restores original bytes and compatible tools, never revoked authority, automatic execution or external effects. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/migration-guide.md",
+      "slices": [
+        "S6"
+      ],
+      "previousSha256": "fa8a579210eb64ceec66aabc083c979fafa02e084df1349318068cc0eb26efb3",
+      "notice": "\n**Accepted 1.0 contract — S6:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). The selected destination is authored 1.0 with version-qualified immutable schema IDs. A version-string edit is not evidence of equivalent intent. Preserve originals and stop on unknown prompt targets or authority; qualify forward and rollback pairs before claiming a migration route. Current 0.1 fixtures are not new 1.0 evidence. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "docs/schema-bundle-publication.md",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "previousSha256": "3689b433aa7081fea8d5ca441ce48d818bccbf1d29acf6221ef2eb3412cb71be",
+      "notice": "\n**Accepted 1.0 contract — S1/S6:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Future 1.0 IDs use https://nexflow.dev/schemas/spec/1.0/<existing-schema-filename> with complete same-dialect local references. Old unqualified 0.1 IDs/bytes remain exact. The namespace decision does not publish schema bytes, a bundle, package or endpoint. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
+    },
+    {
+      "path": "schemas/README.md",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "previousSha256": "28d1715b391c414c1a4c46410046277e783f5df60768761ea127630c8773a890",
+      "notice": "\nThe [accepted 1.0 contract](../rfcs/RFC-0027-stable-core-contracts.md) selects future versioned schema IDs and preserves this exact 0.1 schema baseline. No 1.0 schemas or dual-dialect reader are supplied here yet; see the [adoption and remaining work](../rfcs/reviews/2026-12-05-stable-core-adoption.md).\n"
+    }
+  ],
+  "implementationAtAdoption": {
+    "availableSpecVersions": [
+      "0.1"
+    ],
+    "current01Status": "Draft",
+    "schemas10": "not-implemented",
+    "readerDispatcher10": "not-implemented",
+    "migrationRollback10": "not-tested",
+    "fullSemanticConformance": false,
+    "productionRuntime": false,
+    "newPackageVersion": false,
+    "releasePublicationAuthorized": false
+  },
+  "remainingWork": [
+    {
+      "task": "NF-125",
+      "work": "Versioned 1.0 schema projection and complete same-dialect refs; preserve original 0.1 inputs",
+      "status": "not-implemented"
+    },
+    {
+      "task": "NF-125",
+      "work": "Explicit reader/dispatcher support for declared 0.1 and 1.0 scopes",
+      "status": "not-implemented"
+    },
+    {
+      "task": "NF-125",
+      "work": "Before/after/unsupported migration and exact rollback fixtures, including unknown intent/authority refusals",
+      "status": "not-tested"
+    },
+    {
+      "task": "NF-126",
+      "work": "Common normative corpus, independent implementations, safety negatives and compatibility/conformance qualification",
+      "status": "not-started"
+    },
+    {
+      "task": "NF-127",
+      "work": "Exact-candidate stable release review, ownership/support/signing gaps and separate publication decision",
+      "status": "not-started"
+    }
+  ],
+  "retainedEvidence": {
+    "proposalHead": "828813f06275e8c618bcadad11124637010e82b5",
+    "repairHead": "054a6470fab267983c011329c86ab9ddcad59cf3",
+    "checksPerHead": 18,
+    "workflowsPerHead": 13,
+    "meaning": "Historical 0.1/tool repair evidence, not 1.0 implementation qualification",
+    "originalComparisonDifferences": 5,
+    "outsideCommonCases": 306
+  }
+}

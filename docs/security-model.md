@@ -1,5 +1,7 @@
 # Security Model
 
+**Accepted 1.0 contract — S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Applicable domains intersect restrictively with deny precedence and every required gate. Destructive effects require explicit scoped human approval and audit; unknown facts block. Revalidation, revocation, redaction and external-only credentials remain mandatory for a separately claimed enforcing host, not evidence that such a host exists. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 NexFlow treats safety as part of the specification, not an implementation afterthought.
 
 ## Scope And Status

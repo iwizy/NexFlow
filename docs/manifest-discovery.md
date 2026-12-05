@@ -1,5 +1,7 @@
 # Manifest Discovery
 
+**Accepted 1.0 contract — S1:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Discovery uses explicit local inputs and a bounded root/source list. Duplicate singleton kinds, project/workflow ambiguity and escapes fail closed. Singular workflow and plural workflows hints remain mutually exclusive; neither file order nor a loader supplies identity. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 Manifest discovery turns an explicit, bounded set of source files into one
 logical NexFlow project assembly for validation and inspection.
 

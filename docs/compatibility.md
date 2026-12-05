@@ -1,5 +1,7 @@
 # Compatibility
 
+**Accepted 1.0 contract — S6:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Migration binds exact source/target schema-reader-policy tuples and preserves before/after/unsupported results. Ten deprecated forms and singular workflow hints remain; unknown targets/authority require author review. Rollback restores original bytes and compatible tools, never revoked authority, automatic execution or external effects. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 NexFlow compatibility is about preserving the meaning of manifests across tools and time.
 
 ## Adopted Support Boundary

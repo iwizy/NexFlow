@@ -1,5 +1,7 @@
 # Core Profile
 
+**Accepted 1.0 contract — S1:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). One Project and authoritative participants remain required. ActorSet takes precedence when present, with explicit AgentSet bridges and documented legacy mode otherwise. A smaller claimed profile must close every required dependency; optional unsupported meaning cannot be counted as evaluated. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 The NexFlow Core Profile is the minimum useful, fail-closed project
 description. It identifies one project and one authoritative participant
 inventory without requiring empty workflow, policy, provider, memory, event, or

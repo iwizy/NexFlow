@@ -1,5 +1,7 @@
 # Provider Abstraction
 
+**Accepted 1.0 contract — S4/S5:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Hard provider constraints fail eligibility when unknown; selection/fallback is revalidated in its actual scope and grants no invocation or training consent. Core meaning is independent of provider, SDK, implementation language, OS and runtime; live adapters remain separately qualified. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 NexFlow is provider neutral.
 
 Related documents:

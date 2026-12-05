@@ -1,5 +1,7 @@
 # NexFlow Schemas
 
+The [accepted 1.0 contract](../rfcs/RFC-0027-stable-core-contracts.md) selects future versioned schema IDs and preserves this exact 0.1 schema baseline. No 1.0 schemas or dual-dialect reader are supplied here yet; see the [adoption and remaining work](../rfcs/reviews/2026-12-05-stable-core-adoption.md).
+
 This directory contains draft JSON Schemas for NexFlow manifests.
 
 The schemas are practical validation aids. They are not a complete formal semantics for NexFlow.

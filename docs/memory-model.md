@@ -1,5 +1,7 @@
 # Memory Model
 
+**Accepted 1.0 contract — S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Readers, writers, ownership, retention/deletion and cross-scope reuse keep separate restrictive controls. Mixed classifications retain applicable restrictions. Missing policy cannot broaden reuse; restoring declarations cannot reverse disclosure/deletion or reactivate authority. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 Memory describes retained information and reuse boundaries. It answers a different question than context:
 
 - **Context** is information an actor may read from declared sources.

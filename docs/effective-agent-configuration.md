@@ -1,5 +1,7 @@
 # Effective Agent Configuration
 
+**Accepted 1.0 contract — S2:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Effective selection requires one complete unscoped active definition for the exact agent and eligible component resources. Replacement lineage is acyclic and same-owner; it does not activate a resource. Missing, scoped-only, duplicate or unsafe authority cannot become an effective grant. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 Effective agent configuration is the deterministic, policy-bounded view of the
 behavior requested for one AI agent.
 

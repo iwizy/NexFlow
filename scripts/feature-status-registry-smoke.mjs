@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { verifyStableCoreAdoption } from "./lib/stable-core-adoption.mjs";
 
 const root = process.cwd();
 const registryPath = "docs/feature-status-registry.md";
@@ -118,6 +119,7 @@ function verifyRegistry(text, index = readFileSync("rfcs/README.md", "utf8")) {
 }
 
 assert.deepEqual(verifyRegistry(markdown), [], "Registry consistency");
+verifyStableCoreAdoption();
 const row = (id) => markdown.split("\n").find((line) => line.startsWith(`| \`${id}\` |`));
 const remove = (id) => markdown.replace(`${row(id)}\n`, "");
 const status = (id, from, to) => markdown.replace(row(id), row(id).replace(` | ${from} | `, ` | ${to} | `));

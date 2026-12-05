@@ -1,5 +1,7 @@
 # Work Reference Namespaces
 
+**Accepted 1.0 contract — S2/S3:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Task/step dependencies have predecessor-to-successor direction and local acyclic scope. Stage order adds no implicit barrier. Artifact identities are assembly-wide, producedBy resolves participants, and declarations do not establish execution or acceptance. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 This document defines deterministic namespaces for workflow stages, workflow
 steps, task artifacts, and the references that connect them.
 

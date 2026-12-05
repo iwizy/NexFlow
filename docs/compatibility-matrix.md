@@ -14,6 +14,11 @@ diagnostic/layer differences; 306 cases remain outside common support. The
 manifest stays 0.1 / Draft with exact-snapshot compatibility. Public source
 checks do not extend the published 0.5.0-alpha.1 package or runtime support.
 
+The [2026-12-05 core adoption](../rfcs/reviews/2026-12-05-stable-core-adoption.md)
+selects normative S1-S6/C01-C18 and future authored 1.0. It adds no implemented
+1.0 schema/reader/migration row or full conformance claim: those prerequisites
+remain open in NF-125, then NF-126 must qualify actual implementations.
+
 The [Feature Status Registry](feature-status-registry.md) separately owns the
 cross-surface lifecycle inventory. Accepted, Draft, Experimental, Deprecated
 and Planned lifecycle rows do not replace the evidence/support states below.

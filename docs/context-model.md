@@ -1,5 +1,7 @@
 # Context Model
 
+**Accepted 1.0 contract — S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Context deny references must resolve and constrain allowed sources; unknown deny scope cannot enlarge access. Retrieval, freshness, classification and reuse constraints remain separate. Model or retrieved content cannot alter local policy or supply approval. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 Context is a first-class NexFlow concept. Agents and workflows must explicitly declare which sources they can access, why those sources are available, how fresh the data should be, and what safety boundaries apply.
 
 Context is information. It is not permission, memory, credential access, or tool execution.

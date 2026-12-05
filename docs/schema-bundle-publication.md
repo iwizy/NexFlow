@@ -1,5 +1,7 @@
 # Schema Bundle Publication
 
+**Accepted 1.0 contract — S1/S6:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Future 1.0 IDs use https://nexflow.dev/schemas/spec/1.0/<existing-schema-filename> with complete same-dialect local references. Old unqualified 0.1 IDs/bytes remain exact. The namespace decision does not publish schema bytes, a bundle, package or endpoint. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 Status: publication contract specified; no schema bundle is currently
 published.
 

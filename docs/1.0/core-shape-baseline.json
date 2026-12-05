@@ -2,7 +2,7 @@
   "recordFormat": "nf125-proposal-baseline-1",
   "task": "NF-125",
   "recordedOn": "2026-12-02",
-  "status": "proposal-not-accepted",
+  "status": "baseline-for-adopted-core-contract",
   "baseline": {
     "revision": "6acb5096a3fa8780a9adeb76c0ca3a22005379f7",
     "tree": "84683868bd9d4735fedfe10bd50975577a37811f",
@@ -20,7 +20,7 @@
       "S5",
       "S6"
     ],
-    "languageDecision": "pending-explicit-maintainer-decision",
+    "languageDecision": "accepted-authored-1.0",
     "recommendedSpecVersion": "1.0",
     "recommendedSchemaIdPrefix": "https://nexflow.dev/schemas/spec/1.0/",
     "currentSchemasChanged": false,
@@ -2583,5 +2583,15 @@
     "outsideCommonScope": 306,
     "futureStableQualification": "not-tested"
   },
-  "pointerNotation": "JSON Pointer; the empty string identifies the schema root."
+  "pointerNotation": "JSON Pointer; the empty string identifies the schema root.",
+  "adoption": {
+    "decision": "../../rfcs/reviews/2026-12-05-stable-core-adoption.json",
+    "acceptedOn": "2026-12-05",
+    "scopeAccepted": true,
+    "authoredSpecVersion": "1.0",
+    "schemaIdPrefix": "https://nexflow.dev/schemas/spec/1.0/",
+    "availableSpecVersion": "0.1",
+    "newSchemaOrReaderImplemented": false,
+    "nf125Complete": false
+  }
 }

@@ -1,5 +1,7 @@
 # Semantic Reference Inventory
 
+**Accepted 1.0 contract — S2/S3:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). The included target namespaces and exact resolution rules are normative requirements for a 1.0 claimant. Existing Checked/Partial/Gap rows remain implementation evidence at their original scope, not automatic proof of those duties. PromptSet prompt appliesTo remains explicitly excluded/unsupported. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 This document inventories the cross-manifest references that NexFlow semantic
 validators should resolve first.
 

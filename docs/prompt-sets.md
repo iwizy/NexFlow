@@ -1,5 +1,7 @@
 # Prompt Sets
 
+**Accepted 1.0 contract — S2/S4:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Prompt content and reviewed resources supply no grant or human decision. Nonempty PromptSet.promptSets[].prompts[].appliesTo[] has no adopted target-kind/scope grammar: retain values and report dependent stable semantic claims unsupported; never guess or silently erase intent. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 Prompt sets describe versioned prompt material for agents, agent definitions, workflows, tasks, reviews, and safety checks.
 
 They are specification metadata. They do not execute prompts, call a provider, store credentials, grant tool access, or bypass permissions.

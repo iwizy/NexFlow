@@ -1,5 +1,7 @@
 # Manifest Reference
 
+**Accepted 1.0 contract — S1/S2:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). The adopted vocabulary has 17 declaration kinds, exact required shapes and field-specific references. Project plus authoritative participants is the minimum; optional modules close their dependencies. Unknown required meaning is unsupported, never permission or an inferred default. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 NexFlow manifests are YAML documents with a required `specVersion` field.
 
 Agent Assembly is not a manifest. It is a derived inspection projection of

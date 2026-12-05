@@ -1,5 +1,7 @@
 # Event Model
 
+**Accepted 1.0 contract — S5:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). EventSet declares types, not emitted instances or durable audit evidence. Event identity, actor, subject, correlation and causation retain distinct meanings. Correlation is not authentication; transport, storage and wire APIs remain outside this declaration contract. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 Events describe auditable state transitions.
 
 Related RFC: [RFC-0009: Event Envelope](../rfcs/RFC-0009-event-envelope.md).

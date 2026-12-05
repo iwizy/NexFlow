@@ -7,6 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
+import {verifyStableCoreAdoption} from './lib/stable-core-adoption.mjs';
 
 const read=p=>readFileSync(p),json=p=>JSON.parse(read(p));
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -27,6 +28,10 @@ const publishedReview='c7e9e06c062450ac02faea63423bb35e5c64490c';
 git('merge-base','--is-ancestor',publishedReview,'HEAD');
 const reviewed=file=>git('show',publishedReview+':'+file);
 const synchronized=new Map(e.policy.synchronizedInputs.map(pin=>[pin.path,pin]));
+// Current owning documentation advances under the separately recorded RFC-0027
+// decision. Original published review/source pins below remain immutable, and
+// the accepted RFC-0026 P1-P6 bytes are still checked in full.
+const currentCoreDocuments=verifyStableCoreAdoption().documents;
 // Published 0.9 pins remain checked against their original Git blobs. The
 // separately qualified current build tool/CI route may advance after release.
 // Schema, implementation, locks and accepted policy guards remain exact.
@@ -35,7 +40,7 @@ assert.deepEqual([...synchronized.keys()].sort(),['docs/compatibility-matrix.md'
 for(const pin of synchronized.values()){
   assert.equal(sha(reviewed(pin.path)),pin.sha256,pin.path);
   // Only the non-normative current-release matrix summary advances.
-  if(pin.path!=='docs/compatibility-matrix.md')assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
+  if(pin.path!=='docs/compatibility-matrix.md'&&!currentCoreDocuments.has(pin.path))assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
 }
 for(const pin of e.sourceInputs){
   assert.equal(sha(git('show',e.sourceBaseline.revision+':'+pin.path)),pin.sha256,pin.path);
@@ -43,7 +48,7 @@ for(const pin of e.sourceInputs){
   // exact review pin. All other baseline source/schema/tool/lock pins stay exact.
   const advanced=synchronized.get(pin.path);
   if(advanced)assert.equal(pin.path,'docs/versioning.md');
-  if(!currentBuildInputs.has(pin.path))assert.equal(sha(read(pin.path)),advanced?.sha256??pin.sha256,pin.path);
+  if(!currentBuildInputs.has(pin.path)&&!currentCoreDocuments.has(pin.path))assert.equal(sha(read(pin.path)),advanced?.sha256??pin.sha256,pin.path);
 }
 assert.equal(e.sourceInputs.length,93);
 // Current release summaries advance after publication; original reviewed bytes
@@ -51,7 +56,7 @@ assert.equal(e.sourceInputs.length,93);
 const forwardStatus=new Set(['README.md','CHANGELOG.md','docs/index.md','docs/roadmap.md','docs/release-plan.md','docs/compatibility-matrix.md','release/README.md','rfcs/README.md','docs/feature-status-registry.md','scripts/release-0-9-readiness-smoke.mjs']);
 for(const pin of e.reviewInputs){
   assert.equal(sha(reviewed(pin.path)),pin.sha256,pin.path);
-  if(!forwardStatus.has(pin.path)&&!currentBuildInputs.has(pin.path))assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
+  if(!forwardStatus.has(pin.path)&&!currentBuildInputs.has(pin.path)&&!currentCoreDocuments.has(pin.path))assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
 }
 for(const p of e.prerequisites){
   git('merge-base','--is-ancestor',p.revision,e.sourceBaseline.revision);

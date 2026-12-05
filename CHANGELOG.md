@@ -8,6 +8,13 @@ This project follows a specification-first process. Breaking changes must includ
 
 ### Added
 
+- Recorded explicit 2026-12-05 adoption of RFC-0027 S1-S6/C01-C18 and the
+  authored 1.0/immutable-schema-ID/migration option from exact proposal 828813f.
+  Synchronized owning normative guides and indexes while preserving 0.1
+  schemas/readers, deprecated forms, frozen evidence and operational exclusions.
+  Actual 1.0 schema/reader/migration work remains in NF-125 before qualification.
+
+
 - Prepared NF-125 / Draft RFC-0027 with six proposed stable-core slices,
   C01-C18 dispositions, exact required/reference baseline and compatibility/
   safety review. Scope adoption and a separate language/schema/migration

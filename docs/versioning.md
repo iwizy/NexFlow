@@ -1,5 +1,7 @@
 # Versioning
 
+**Accepted 1.0 contract — S6:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). The maintainer selected future authored specVersion 1.0 and immutable IDs under https://nexflow.dev/schemas/spec/1.0/. Existing 0.1 schemas/readers/source tuples stay preserved; schema artifacts, packages, diagnostics and repository versions are separate. New 1.0 support requires actual schemas, dispatch and migration qualification; the current available dialect remains 0.1. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 Every NexFlow manifest MUST include `specVersion`.
 
 ```yaml

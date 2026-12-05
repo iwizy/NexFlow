@@ -1,5 +1,7 @@
 # Conformance Claims
 
+**Accepted 1.0 contract — S6:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Every claim identifies exact subject/dialect/field/profile scope and actual evidence. Parsing, shapes, references, policy/graph semantics, CLI and enforcement remain separate layers. No stable diagnostic code/envelope, public API, certification or independent assurance is inferred. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.
+
 A NexFlow conformance claim is a versioned, self-declared statement describing
 which parts of NexFlow a named project, validator, CLI, runtime, extension,
 library, or service supports.

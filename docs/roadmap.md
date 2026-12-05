@@ -49,15 +49,14 @@ executable extension loading, production runtime and full conformance remain
 deferred; public source checks do not expand installer or signing support.
 
 The next release line is **1.0 Stable Core Specification**.
-[NF-125 / Draft RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) now prepares
-six proposed normative slices and C01-C18 dispositions with source-bound shape/
-reference evidence. Explicit scope adoption and a separate language/schema/
-migration decision remain pending; actual 1.0 support is not implemented.
-[Technical review](../rfcs/reviews/2026-12-02-stable-core-review.md). Included scope,
-contract/dialect identity, semantic/diagnostic/CLI promises and remaining
-qualification must be decided and evidenced before stability is claimed.
-Publication of 0.9 does not start those tasks or accept C01-C18. The dated
-preparation/review snapshots below retain their original scope and outcomes.
+[NF-125 / Accepted RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) now records
+S1-S6/C01-C18 and the authored 1.0 choice, adopted on 2026-12-05.
+The [adoption review](../rfcs/reviews/2026-12-05-stable-core-adoption.md) separates
+accepted normative contracts from outstanding schemas/readers/migrations in
+NF-125, subsequent NF-126 qualification and NF-127 release review. Existing 0.1
+support, all retained failures and the published milestones remain unchanged.
+Neither later task nor release is started. Dated snapshots below retain their
+original scope and outcomes.
 
 The dated [0.2 validation/conformance checkpoint](0.2-validation-checkpoint.md)
 consolidates later source evidence and remaining gaps. It does not rewrite the

@@ -2,17 +2,25 @@
 
 ## Status
 
-Draft
+Accepted
 
-NF-125 proposal prepared on 2026-12-02 against
-`6acb5096a3fa8780a9adeb76c0ca3a22005379f7`. No slice, language/schema decision,
-new stable claim or release is accepted by preparation, CI or merge. Current
-manifests remain **0.1 / Draft**. The requested outcome of NF-125 is not complete
-until explicit adoption and the required synchronized implementation are recorded.
+On 2026-12-05 Alexander Agafonov accepted S1-S6/C01-C18 with their named
+exclusions and separately selected the authored **1.0** language/schema/migration
+option shown at proposal `828813f06275e8c618bcadad11124637010e82b5`.
+The [revision-bound adoption](reviews/2026-12-05-stable-core-adoption.md)
+records both decisions. The S1-S6 rule clauses below retain the approved bytes;
+the separate version choice satisfies their decision predicate, not their
+still-unimplemented schema/tool/qualification requirements.
+
+This accepts the bounded normative contract, not all parent Draft RFCs,
+current tooling conformance, a production runtime, merge or publication.
+Available schemas/readers/manifests remain **0.1 / Draft**. NF-125 is not Done:
+a subsequent implementation PR under the same task must supply 1.0 schemas,
+reader/dispatcher and migration/rollback evidence before NF-126 qualification.
 
 ## Summary
 
-Propose six bounded normative slices for independent authors and implementers:
+Adopt six bounded normative slices for independent authors and implementers:
 
 | Slice | Included contract | Primary decisions |
 | --- | --- | --- |
@@ -23,7 +31,7 @@ Propose six bounded normative slices for independent authors and implementers:
 | S5 | Event and extension declarations with independent operational axes | C13/C16 |
 | S6 | Conformance vocabulary, evidence, versions and migration/rollback | C14/C15/C17/C18 |
 
-The proposed core covers the **17 existing declaration kinds**, with optional
+The adopted core covers the **17 existing declaration kinds**, with optional
 modules and dependency closure. It does not require every implementation to
 support every module, make every field executable, implement integrations, or
 ship a stable CLI. A claim for a smaller profile remains possible only when
@@ -31,13 +39,11 @@ its exact scope is named and every authored required dependency is supported.
 One unresolved semantic field is explicitly excluded below, rather than given
 an invented meaning or quietly counted as stable.
 
-Recommendation for a separate decision: identify the first stable authored
-contract as **specVersion 1.0**, use immutable version-qualified schema IDs,
-retain exact 0.1 snapshots and their compatibility forms, and permit migration
-only after source/target qualification. The repository release number alone
-is not the reason: this would adopt specified meanings, explicit exclusions,
-immutable schema identity and stable correction obligations. The recommended
-language/schema decision is not made by this RFC's current Draft status.
+The selected authored contract is **specVersion 1.0**, with immutable
+version-qualified schema IDs, exact 0.1 preservation and migration only after
+source/target qualification. The reason is the selected semantic/support
+boundary, not the repository release number. The snapshot-bound stable 0.1
+alternative was not selected. No existing 0.1 file is mass-rewritten.
 
 ## Motivation
 
@@ -54,12 +60,14 @@ sources to one revision. It is source evidence, not a 1.0 schema, schema bundle
 or conformance oracle. The full pinned schemas retain conditionals, enums,
 cardinality and reference constraints not repeated in a short table.
 
-## Proposal
+## Adopted Contract
 
-In the clauses below, **MUST** is a necessary condition of the proposed included
-contract; **MUST NOT** prohibits behavior. These clauses would become normative
-only under an explicit slice decision. Runtime clauses are conditional duties
-of a separately claimed enforcing implementation, not evidence that it exists.
+In the clauses below, **MUST** is a necessary condition of the accepted included
+contract; **MUST NOT** prohibits behavior. S1-S6 are normative for the named 1.0
+scope. Runtime clauses are conditional duties of a separately claimed enforcing
+implementation, not evidence that it exists. Historical recommendation/decision
+predicates in the unchanged clauses are resolved by the 2026-12-05 selection;
+schema/tool/migration readiness predicates remain open.
 
 ### S1: Shapes, Assembly And Unknown Inputs
 
@@ -366,19 +374,19 @@ Owning slices: [Conformance](../docs/conformance.md),
 [Claims](../docs/conformance-claims.md), [Versioning](../docs/versioning.md),
 [Accepted RFC-0026](RFC-0026-stable-version-support-and-compatibility.md).
 
-## C01-C18 Dispositions For Review
+## C01-C18 Adopted Dispositions
 
-Every row is **proposed, not adopted**. An exclusion is part of named scope,
+Every row is **adopted as the normative boundary**. An exclusion is part of named scope,
 not a claim that missing mandatory implementation evidence passed.
 
-| Inventory | Proposed decision | Compatibility / qualification obligation |
+| Inventory | Adopted decision | Compatibility / qualification obligation |
 | --- | --- | --- |
-| C01 | S1/S6: recommend explicit 1.0 dialect; current 0.1 stays Draft pending decision. | Distinct dispatch and exact source/target tuple; no global 0.1 equivalence. |
+| C01 | S1/S6: select authored 1.0; available 0.1 remains Draft pending 1.0 implementation. | Distinct dispatch and exact source/target tuple; no global 0.1 equivalence. |
 | C02 | S1: retain 17 kinds, two required slots, optional modules, explicit local discovery and inert unknown data. | Keep singular/plural hints and closed typed objects; test unsupported dependency closure. |
 | C03 | S2: retain explicit ActorSet precedence and documented legacy mode; no implicit bridge/fallback. | Preserve resolution mode with original assembly; verify human and relationship graphs. |
 | C04 | S2: unique unscoped active selection; eligible components and acyclic same-owner replacement. | Missing/scoped/duplicate selection is not activation; lifecycle/review gaps need new evidence. |
 | C05 | S2: field-specific scalar/typed rules; explicitly exclude unresolved prompt appliesTo semantics. | Preserve excluded values; require author review, not generic cross-kind search or silent removal. |
-| C06 | S3: local task/step DAG, defined edge direction, no stage-order barrier or cross-workflow scheduler. | Cycle/order checks are proposed requirements, not already implemented coverage. |
+| C06 | S3: local task/step DAG, defined edge direction, no stage-order barrier or cross-workflow scheduler. | Cycle/order checks are adopted requirements, not already implemented coverage. |
 | C07 | S3: global artifact IDs, participant producer, full handoff endpoint/reference cardinality. | Resolve declaration provenance; operational production/acceptance stays separate. |
 | C08 | S4: deny precedence, all-domain intersection, all applicable approvals, unknown controls fail closed. | No global rule engine/merging API; qualify every enforcing implementation separately. |
 | C09 | S4: preserve typed external credentials and structured deny-default network; old text cannot grant. | Retain historical credential rejection and explicit unsupported migration. |
@@ -390,34 +398,30 @@ not a claim that missing mandatory implementation evidence passed.
 | C15 | S6: pure library/workspace/CLI/runtime boundaries, independently versioned preview interfaces. | No new package, command, target support or native lifecycle qualification. |
 | C16 | S5: inert declarations/unknown metadata, required-profile unsupported, independent registry/runtime axes. | No loader/live integration or automatic successor; preserve revocation history. |
 | C17 | S6: exact scoped vocabulary and truthful status/evidence; no certification or invented review. | Stable specification adoption and NF-126 qualification / NF-127 release remain separate. |
-| C18 | S1/S6: proposed immutable version-qualified schema namespace and complete local-ref closure. | Separate human decision, projected schemas/tools and migration evidence before 1.0 support. |
+| C18 | S1/S6: selected immutable version-qualified schema namespace and complete local-ref closure. | Human decision recorded; projected schemas/tools and migration evidence still required before 1.0 support. |
 
 ## Compatibility Impact
 
-Publishing this Draft changes no current language/schema, implementation,
-examples, package/lock, profile, frozen corpus/oracle, diagnostic or public claim.
-S1-S6 would accept only their named declarative/conditional safety slices, not
-all future behavior in their owning Draft RFCs. Parent RFCs retain their stage.
+S1-S6 accept only the named declarative/conditional safety slices. Parent RFCs
+retain their stages. The available 0.1 schemas, readers, examples, locks,
+profiles, diagnostic interfaces and frozen corpus/oracle are unchanged.
 
-Some proposed requirements (cycle/lineage checks, resource eligibility, audit/
-deny references and strict authority composition) exceed currently checked
-semantics. That is a real normative/qualification delta even with unchanged
-field shape. Current partial tools cannot be labeled fully conformant by prose.
-NF-126 must report actual supported/unsupported/failed cases without changing
-old expected outputs to conceal differences. Unknown prompt-target meaning
-remains an explicit excluded field; broader PromptSet support is not claimed.
+The selected 1.0 contract adds real normative duties beyond current checked
+semantics: cycles/lineage, resource eligibility, audit/deny references and strict
+authority composition. Partial tools remain partial; the five retained
+interoperability differences and 306 outside-common cases are not relabeled.
+PromptSet appliesTo remains explicitly excluded/unsupported.
 
-Before the recommended 1.0 dispatch exists, approve C01/C18 separately and
-project the selected schemas/local references, supported parser/validator/CLI
-versions, examples and migration fixtures coherently. Old 0.1 readers must
-continue rejecting 1.0 rather than treating it as their own format. Do not
-publish a 1.0 schema URL, promise dual-version support or claim a converter
-before the corresponding bytes and tests exist. Neither this proposal nor a
-source task number changes a version.
+The **next PR under NF-125** must project complete 1.0 schemas/local references,
+add explicit 0.1/1.0 reader dispatch and supported before/after/unsupported plus
+rollback fixtures without changing original 0.1 inputs. Old 0.1 readers continue
+to reject 1.0. No schema URL is claimed published, no dual-version reader or
+converter is claimed available before its actual bytes and tests exist.
+NF-126 then qualifies real implementation claims; NF-127 reviews release.
 
 ## Security and Safety Impact
 
-The proposed safety clauses are normative conditions for a claimant and retain
+The adopted safety clauses are normative conditions for a claimant and retain
 human authority, neutral core semantics, least privilege and fail-closed unknown
 facts. They implement no authentication, credential broker, network service,
 policy evaluator, cancellation, state store or production runtime. A compromised
@@ -430,8 +434,8 @@ real secrets, new paid infrastructure or someone else's signing credentials.
 - Retain 0.1 as the stable dialect and add only a profile label. Fewer dispatch
   changes, but historical 0.1 snapshots have different acceptance and the new
   semantic/support contract still needs an exact identity and migration. Not
-  recommended as an unqualified stable claim; an explicit snapshot-bound option
-  remains available for the maintainer's version decision.
+  recommended as an unqualified stable claim; the snapshot-bound option
+  was not selected in the 2026-12-05 decision.
 - Stabilize only Project/participants. A valid smaller profile, but insufficient
   to settle included work, policy and reference meanings. A smaller implementation
   claim remains allowed; it is not the selected complete declaration vocabulary.
@@ -440,34 +444,30 @@ real secrets, new paid infrastructure or someone else's signing credentials.
 - Infer stable acceptance from CI or a 1.0 repository tag. Rejected: neither
   supplies a human policy decision or conformance qualification.
 
-## Validation And Acceptance
+## Adoption And Completion
 
-The accompanying [technical review](reviews/2026-12-02-stable-core-review.md)
-records exact source pins, current executable checks and retained gaps. A pass of
-existing 0.1 checks proves retained baseline compatibility, not the new proposed
-cycle/policy/1.0 semantics. Do not label those new duties passed or tested.
+The [machine-readable decision](reviews/2026-12-05-stable-core-adoption.json)
+binds the exact original proposal and unchanged S1-S6 clauses. It separately
+records the scope and 1.0 language/schema/migration choices. The
+[adoption review](reviews/2026-12-05-stable-core-adoption.md) maps owning documents,
+current evidence and the remaining work without creating duplicate tasks.
+The [original technical review](reviews/2026-12-02-stable-core-review.md) remains
+historical source evidence, including its original failures/not-tested results.
 
-Acceptance needs a separate revision-bound decision for:
+Normative adoption, owning-document synchronization and source consistency are
+NF-125's completed preparation scope. Actual 1.0 schemas, reader/dispatcher and
+migration/rollback evidence remain **NF-125 implementation prerequisites**:
+the task is not Done until those criteria are met in their actual scope.
+NF-126 must then qualify supported semantics and safety with the common corpus
+and real independent implementations; NF-127 must close exact-candidate release
+criteria and obtain separate publication authority. Neither task is started.
 
-1. S1-S6 and the C01-C18 dispositions, including the excluded prompt-target
-   semantic field, retained compatibility forms and all operational exclusions.
-2. C01/C18's language/schema/migration option: recommended 1.0 with the immutable
-   schema namespace above, preserved original 0.1 tuples and no automatic
-   conversion. This remains distinguishable from accepting declarative rules.
+No new owner, independent human reviewer, support SLA, signature, runtime,
+merge or release consent is inferred. Single-maintainer/best-effort ownership
+and accepted RFC-0026 P1-P6 remain unchanged.
 
-After a decision, synchronize the accepted owning slices, actual schema/tool
-support and migration evidence; only then close NF-125's acceptance objective.
-NF-126 qualifies adopters/conformance and NF-127 reviews any 1.0 publication.
-No maintainer, independent reviewer, support obligation or signature is invented.
-Current owner Alexander Agafonov retains only the previously acknowledged
-single-maintainer/best-effort scopes. This is technical preparation, no claimed
-personal sign-off or independent assurance. Merge and release remain separate.
+## Remaining Qualification Questions
 
-## Open Questions
-
-- Does the maintainer accept S1-S6 and the explicit scope/exclusions on this
-  exact proposal, or choose a smaller declared stable scope?
-- Does the maintainer select the recommended 1.0 dialect/schema identity and
-  migration option, or the explicitly snapshot-bound 0.1 alternative?
-- Which new normative requirements pass actual independent implementation and
-  migration qualification in NF-126? Unexecuted requirements stay not-tested.
+- Which selected 1.0 schema/reader/migration paths pass their actual NF-125 checks?
+- Which new normative duties pass independent NF-126 conformance qualification?
+- Which mandatory unsupported/failed/not-tested findings still block NF-127?

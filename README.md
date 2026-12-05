@@ -21,11 +21,12 @@ retained authoring migrations and adopted version/support policy.
 
 ## Status
 
-[NF-125 / Draft RFC-0027](rfcs/RFC-0027-stable-core-contracts.md) prepares
-the normative core proposal for 1.0: declaration/reference/authority semantics,
-explicit unsupported behavior and a separate language/schema/migration choice.
-It does not accept a stable format, change current 0.1 Draft, promote tooling
-claims or publish 1.0. [Technical review](rfcs/reviews/2026-12-02-stable-core-review.md).
+[NF-125 / Accepted RFC-0027](rfcs/RFC-0027-stable-core-contracts.md) records
+the 2026-12-05 adoption of S1-S6/C01-C18 and the future authored **1.0**
+format/schema/migration choice. [Adoption and remaining work](rfcs/reviews/2026-12-05-stable-core-adoption.md).
+The available schemas/readers/examples remain **0.1 Draft**. Actual 1.0 schemas,
+reader/dispatcher and migration/rollback evidence are still NF-125 follow-up
+work before NF-126 qualification. No 1.0 implementation or release is claimed.
 
 The [0.9 source review](release/0.9/review.md) records the explicit adoption of
 [RFC-0026](rfcs/RFC-0026-stable-version-support-and-compatibility.md) and technical

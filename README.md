@@ -21,6 +21,14 @@ retained authoring migrations and adopted version/support policy.
 
 ## Status
 
+[NF-125 / Accepted RFC-0027](rfcs/RFC-0027-stable-core-contracts.md) records
+the 2026-12-05 adoption of S1-S6/C01-C18 and the future authored **1.0**
+format/schema/migration choice. [1.0 contract index](docs/1.0/stable-core-contracts.md).
+[Adoption and remaining work](rfcs/reviews/2026-12-05-stable-core-adoption.md).
+The available schemas/readers/examples remain **0.1 Draft**. Actual 1.0 schemas,
+reader/dispatcher and migration/rollback evidence are still NF-125 follow-up
+work before NF-126 qualification. No 1.0 implementation or release is claimed.
+
 The [0.9 source review](release/0.9/review.md) records the explicit adoption of
 [RFC-0026](rfcs/RFC-0026-stable-version-support-and-compatibility.md) and technical
 readiness with retained limitations. The separately authorized

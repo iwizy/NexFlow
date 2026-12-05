@@ -10,13 +10,14 @@ option shown at proposal `828813f06275e8c618bcadad11124637010e82b5`.
 The [revision-bound adoption](reviews/2026-12-05-stable-core-adoption.md)
 records both decisions. The S1-S6 rule clauses below retain the approved bytes;
 the separate version choice satisfies their decision predicate, not their
-still-unimplemented schema/tool/qualification requirements.
+schema/tool/qualification requirements independently of the decision.
 
 This accepts the bounded normative contract, not all parent Draft RFCs,
 current tooling conformance, a production runtime, merge or publication.
-Available schemas/readers/manifests remain **0.1 / Draft**. NF-125 is not Done:
-a subsequent implementation PR under the same task must supply 1.0 schemas,
-reader/dispatcher and migration/rollback evidence before NF-126 qualification.
+The [NF-125 source-authoring implementation](../docs/1.0/schema-reader-migration.md)
+now provides versioned 1.0 schemas, an explicit 0.1/1.0 reader and bounded
+migration/rollback evidence. Original 0.1 inputs remain exact. Full independent
+semantic qualification remains NF-126 and release readiness remains NF-127.
 
 ## Summary
 
@@ -67,7 +68,8 @@ contract; **MUST NOT** prohibits behavior. S1-S6 are normative for the named 1.0
 scope. Runtime clauses are conditional duties of a separately claimed enforcing
 implementation, not evidence that it exists. Historical recommendation/decision
 predicates in the unchanged clauses are resolved by the 2026-12-05 selection;
-schema/tool/migration readiness predicates remain open.
+schema/tool/migration predicates require actual scoped evidence, not inference
+from adoption. The current source-authoring scope and limitations are linked above.
 
 ### S1: Shapes, Assembly And Unknown Inputs
 
@@ -412,11 +414,12 @@ authority composition. Partial tools remain partial; the five retained
 interoperability differences and 306 outside-common cases are not relabeled.
 PromptSet appliesTo remains explicitly excluded/unsupported.
 
-The **next PR under NF-125** must project complete 1.0 schemas/local references,
-add explicit 0.1/1.0 reader dispatch and supported before/after/unsupported plus
-rollback fixtures without changing original 0.1 inputs. Old 0.1 readers continue
-to reject 1.0. No schema URL is claimed published, no dual-version reader or
-converter is claimed available before its actual bytes and tests exist.
+The [NF-125 implementation](../docs/1.0/schema-reader-migration.md) projects
+complete 1.0 schemas/local references, provides explicit 0.1/1.0 source reader
+dispatch and before/after/unsupported plus exact rollback fixtures without
+changing original 0.1 inputs. Its qualified migration is limited to inert
+Project/AgentSet identity assemblies; other intent returns unsupported. Old 0.1
+readers continue to reject 1.0. No schema URL or new package is claimed published.
 NF-126 then qualifies real implementation claims; NF-127 reviews release.
 
 ## Security and Safety Impact
@@ -454,10 +457,11 @@ current evidence and the remaining work without creating duplicate tasks.
 The [original technical review](reviews/2026-12-02-stable-core-review.md) remains
 historical source evidence, including its original failures/not-tested results.
 
-Normative adoption, owning-document synchronization and source consistency are
-NF-125's completed preparation scope. Actual 1.0 schemas, reader/dispatcher and
-migration/rollback evidence remain **NF-125 implementation prerequisites**:
-the task is not Done until those criteria are met in their actual scope.
+NF-125's normative adoption, owning synchronization, versioned schemas, source
+reader/dispatcher and bounded migration/rollback deliverables are implemented.
+The [implementation scope](../docs/1.0/schema-reader-migration.md) records actual
+checks and unsupported routes; completion requires exact-head CI and authorized
+integration, never an inferred full-semantic or generic-migration pass.
 NF-126 must then qualify supported semantics and safety with the common corpus
 and real independent implementations; NF-127 must close exact-candidate release
 criteria and obtain separate publication authority. Neither task is started.
@@ -468,6 +472,6 @@ and accepted RFC-0026 P1-P6 remain unchanged.
 
 ## Remaining Qualification Questions
 
-- Which selected 1.0 schema/reader/migration paths pass their actual NF-125 checks?
+- NF-125 schema/reader/minimal-migration paths and checks are listed in the implementation scope; other migration profiles remain unsupported.
 - Which new normative duties pass independent NF-126 conformance qualification?
 - Which mandatory unsupported/failed/not-tested findings still block NF-127?

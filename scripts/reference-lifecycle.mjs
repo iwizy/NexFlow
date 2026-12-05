@@ -8,13 +8,14 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 import {createRequire} from "node:module";
 import {verifyPackage} from "../packages/cli/distribution/verify-package.mjs";
 import {sha,fileSha,json,run,checked,sourceBinding,writeRecord,windowsSession} from "./qualification/common.mjs";
+import {provisionBuildNpm} from "./build-npm/provision.mjs";
 
 const repository=fileURLToPath(new URL("../",import.meta.url));
 const [target,previousDirectory,currentDirectory,outputDirectory]=process.argv.slice(2);
 const contract=json("qualification/reference-lifecycle/contract.json");
 const plan=contract.targets.find(t=>t.id===target);assert.ok(plan);
 const output=path.resolve(outputDirectory);mkdirSync(output,{recursive:true});
-const producer=sourceBinding(["scripts/reference-lifecycle.mjs","qualification/reference-lifecycle/contract.json",".github/workflows/reference-lifecycle.yml",
+const producer=sourceBinding(["scripts/reference-lifecycle.mjs","scripts/build-npm/provision.mjs","scripts/build-npm/pins.json","scripts/build-npm/tar8-compatibility.json","qualification/reference-lifecycle/contract.json",".github/workflows/reference-lifecycle.yml",
   "packages/cli/distribution/verify-package.mjs","scripts/qualification/common.mjs","scripts/qualification/windows-session.ps1","scripts/qualification/windows-session.cs",
   "scripts/test/no-runtime-deny.mjs","scripts/test/reference-cli-read-guard.mjs","scripts/test/package-network-deny.mjs"]);
 const scope=realpathSync(mkdtempSync(path.join(process.env.RUNNER_TEMP??os.tmpdir(),"nexflow-native-")));
@@ -59,12 +60,14 @@ async function provision(runtime, current){
   assert.ok(names.every(n=>n.startsWith(root+"/")&&!n.split(/[\\/]/u).includes("..")));
   checked(tar,["-xf",archive,"-C",tools]);const sdk=path.join(tools,root),node=path.join(sdk,process.platform==="win32"?"node.exe":"bin/node");
   if(current)assert.equal(fileSha(node),fileSha(process.execPath),"Qualified binary must match the exact official native Node archive");
-  const npm=path.join(sdk,process.platform==="win32"?"node_modules/npm/bin/npm-cli.js":"lib/node_modules/npm/bin/npm-cli.js");
+  // Both historical and current artifacts are installed with the repaired tool;
+  // original Node binaries, package bytes and predecessor provenance stay exact.
+  const tool=await provisionBuildNpm(path.join(tools,"qualified-build-tool")),npm=tool.cli;
   assert.equal(checked(node,[npm,"--version"]),runtime.npm);
   const components=JSON.parse(checked(node,["-p","JSON.stringify(process.versions)"]));assert.equal(components.node,runtime.node);
   const prefix=current?"node":"predecessor-node";
   writeFileSync(path.join(output,prefix+"-SHASUMS256.txt"),sums);cpSync(path.join(sdk,"LICENSE"),path.join(output,prefix+"-LICENSE.txt"));
-  record[current?"runtime":"predecessorRuntime"]={node:runtime.node,npm:runtime.npm,platform:process.platform,architecture:process.arch,url:base+filename,archiveSha256:expected,
+  record[current?"runtime":"predecessorRuntime"]={node:runtime.node,npm:runtime.npm,buildToolchain:tool.receipt,platform:process.platform,architecture:process.arch,url:base+filename,archiveSha256:expected,
     archiveBytes:bytes.length,binarySha256:fileSha(node),licenseSha256:fileSha(path.join(sdk,"LICENSE")),embeddedComponents:components,
     verification:"Official HTTPS archive and same-origin checksum; independent publisher signature not verified"};
   return {sdk,node,npm};

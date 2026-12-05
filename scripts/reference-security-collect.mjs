@@ -4,7 +4,7 @@ import {execFileSync} from "node:child_process";
 import {existsSync,lstatSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,rmSync,writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import path from "node:path";
-import {extract,npm,repository,sha256} from "./reference-packages.mjs";
+import {extract,npm,repository,sha256,buildToolchain} from "./reference-packages.mjs";
 
 const option=name=>{const i=process.argv.indexOf(name);assert.ok(i>0&&process.argv[i+1]);return path.resolve(process.argv[i+1]);};
 const candidate=option("--candidate"),out=option("--out");
@@ -21,6 +21,7 @@ assert.equal(execFileSync("git",["status","--porcelain","--untracked-files=norma
 assert.equal(provenance.sourceRevision,execFileSync("git",["rev-parse","HEAD"],{cwd:repository,encoding:"utf8"}).trim());
 assert.equal(process.versions.node,"26.13.1");
 assert.equal(execFileSync(process.execPath,[npm,"--version"],{encoding:"utf8"}).trim(),"11.20.0");
+assert.deepEqual(provenance.buildToolchain,buildToolchain,"Scan the actual build/install tool, not the SDK's unmodified npm");
 const scratch=mkdtempSync(path.join(tmpdir(),"nexflow-inventory-"));
 const graphs=[];
 function ownFiles(directory,prefix="") {
@@ -162,7 +163,7 @@ try {
       licenses:[{license:{name:typeof c.license==="string"?c.license:JSON.stringify(c.license)}}],
       hashes:c.files.find(f=>f.path==="package.json")?[{alg:"SHA-256",content:c.files.find(f=>f.path==="package.json").sha256}]:[]})),
     dependencies:components.map(c=>({ref:c.id,dependsOn:c.dependencies}))};
-  write("sbom.cdx.json",bom);write("dependency-inventory.json",{graphs,externalRuntime:runtime});
+  write("sbom.cdx.json",bom);write("dependency-inventory.json",{graphs,externalRuntime:runtime,buildToolchain});
   const report={task:"NF-108",sourceRevision:provenance.sourceRevision,recordedAt:new Date().toISOString(),artifacts:provenance.artifacts,locks,
     scanner:{name:"OSV exact-version API",collectorVersion:1,responseHashMethod:"SHA-256 of recursively key-sorted JSON; array order preserved",collectorSha256:sha256(readFileSync(new URL(import.meta.url))),policySha256:sha256(readFileSync(path.join(repository,"scripts/test/reference-security-policy.json"))),
       limitations:"Dated advisory matches, not proof of absence; non-npm native/OS components require separate target qualification"},

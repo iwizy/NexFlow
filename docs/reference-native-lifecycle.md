@@ -5,6 +5,12 @@ Node **26.13.1** / npm **11.20.0**, requalified after the November security upda
 The original NF-109 record below retains its exact 26.13.0 cohort and is not
 a recommendation to install that older runtime.
 
+Current candidate runs use the [repaired private npm](build-npm-toolchain.md)
+for installation, upgrade, rollback and uninstall on every target. The original
+predecessor archives, Node binaries and provenance remain exact; native records
+identify the repaired installer separately. Historical results below are not
+silently relabeled as runs of the new toolchain.
+
 ## Original NF-109 Qualification
 
 NF-109 qualifies the actual private CLI and library archives from the bounded

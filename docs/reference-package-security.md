@@ -11,6 +11,18 @@ It is not an independent human audit. Qualification binds the exact source
 revision, both archive digests and dated inputs in the CI evidence; it grants
 neither publication authority nor native target acceptance.
 
+## Current Build Tool Repair
+
+The [isolated build toolchain](build-npm-toolchain.md) replaces the current
+candidate's tar/minimatch copies and their required transitive inputs, with
+explicit tar 8 API adaptations. It preserves the original failed NF-125 scan
+and all published archive evidence. The current five-graph scan inventories
+the actual repaired npm, bound to the same receipt as the package build;
+unknown/changed advisory inputs still fail. The dated sections below describe
+their original inputs, not an assertion that the repaired tree is unchanged
+or an acceptance of new risk. Product schema/package/runtime versions and
+source/library locks do not change in this repair.
+
 ## Repairs And Closure
 
 The original NF-107 source `54facf50320168e099f2909f0e9ae65ae46fb6b3`

@@ -38,10 +38,10 @@ try {
   check("archive preflight rejects duplicate paths and links before extraction",()=>{
     const tar=createRequire(pathToFileURL(path.resolve(path.dirname(npm),"../package.json")))("tar");
     const cwd=path.join(scratch,"archive-refusals");mkdirSync(path.join(cwd,"package"),{recursive:true});writeFileSync(path.join(cwd,"package/file"),"data");
-    const duplicate=path.join(scratch,"duplicate.tgz");tar.c({cwd,file:duplicate,sync:true,gzip:true,portable:true},["package/file","package/file"]);
+    const duplicate=path.join(scratch,"duplicate.tgz");tar.createSync({cwd,file:duplicate,gzip:true,portable:true},["package/file","package/file"]);
     assert.throws(()=>archiveEntries(duplicate));
     symlinkSync("file",path.join(cwd,"package/link"));const linked=path.join(scratch,"link.tgz");
-    tar.c({cwd,file:linked,sync:true,gzip:true,portable:true},["package/link"]);assert.throws(()=>archiveEntries(linked));
+    tar.createSync({cwd,file:linked,gzip:true,portable:true},["package/link"]);assert.throws(()=>archiveEntries(linked));
   });
   const installed={};
   for(const artifact of built.artifacts) {

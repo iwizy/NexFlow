@@ -328,15 +328,6 @@
       ],
       "previousSha256": "3689b433aa7081fea8d5ca441ce48d818bccbf1d29acf6221ef2eb3412cb71be",
       "notice": "\n**Accepted 1.0 contract — S1/S6:** [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) and its [2026-12-05 decision](../rfcs/reviews/2026-12-05-stable-core-adoption.md). Future 1.0 IDs use https://nexflow.dev/schemas/spec/1.0/<existing-schema-filename> with complete same-dialect local references. Old unqualified 0.1 IDs/bytes remain exact. The namespace decision does not publish schema bytes, a bundle, package or endpoint. The broader Draft proposals and current 0.1 implementation limits below retain their separate scope.\n"
-    },
-    {
-      "path": "schemas/README.md",
-      "slices": [
-        "S1",
-        "S6"
-      ],
-      "previousSha256": "28d1715b391c414c1a4c46410046277e783f5df60768761ea127630c8773a890",
-      "notice": "\nThe [accepted 1.0 contract](../rfcs/RFC-0027-stable-core-contracts.md) selects future versioned schema IDs and preserves this exact 0.1 schema baseline. No 1.0 schemas or dual-dialect reader are supplied here yet; see the [adoption and remaining work](../rfcs/reviews/2026-12-05-stable-core-adoption.md).\n"
     }
   ],
   "implementationAtAdoption": {

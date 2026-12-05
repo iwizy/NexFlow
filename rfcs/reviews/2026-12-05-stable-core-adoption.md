@@ -72,3 +72,7 @@ validates immutable review/source pins and exact accepted RFC-0026 P1-P6.
 The adoption guard rejected an unapproved MUST-to-MAY rule edit and a changed
 authored-version choice, then passed again after byte-exact restoration.
 These are normative/source consistency checks, not 1.0 implementation tests.
+
+The schema directory README is itself part of the frozen 0.1 corpus and remains
+byte-exact with that corpus. New 1.0 policy notices live in the owning guides
+outside that directory; no corpus hash or protective check is relaxed.

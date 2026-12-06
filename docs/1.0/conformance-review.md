@@ -1,6 +1,38 @@
 # Stable Core Qualification — NF-126
 
-**Outcome: not-ready. NF-126 is not complete.** This review qualifies actual
+**Follow-up candidate: independent static semantic implementation and separate
+build-tool repair prepared; exact-head qualification is required.**
+
+The follow-up adds native JavaScript/Python declaration interpreters in
+`specification/semantics/`, with shared inert field-contract data and different
+resolution/graph algorithms. It checks all included field namespaces, actor
+precedence/bridges, complete human representation, local dependency/replacement
+graphs, active selection and component eligibility. These are source/library
+interfaces, not newly published packages, external adoption or a runtime.
+The 11 original witnesses remain byte-bound to the original corpus. Each must
+produce its specific semantic diagnosis; unrelated unsupported prompt data
+cannot stand in for that diagnosis. Additional synthetic positive and negative
+controls cover every declared reference path, multi-workflow scope, all handoff
+endpoints, static review and fail-closed authority boundaries. Original authored
+intent is not removed or silently migrated.
+
+[Repair PR #178](https://github.com/iwizy/NexFlow/pull/178) is a separate commit
+series; this branch includes its exact revision without merging develop.
+All 18 repair checks passed on `7398ca31bb7589470db0833627407f71aff5c321`.
+The [tool-transition record](../../conformance/stable-core/tool-repair.json)
+retains the old tuple and binds the new pins and migration record. Original
+schema/reader/migration sources, legacy corpus and initial failed evidence stay
+unchanged. Native authoring checks rerun the affected tuple on this candidate.
+
+Required component-review evidence with no adopted status grammar remains
+unsupported; an arbitrary `review.state` does not become approval. Nonempty
+prompt targets and legacy gate bindings remain unsupported for the affected
+complete semantic claim. Dynamic safety/authentication/provider eligibility and
+runtime enforcement remain separate conditional duties, not silently waived.
+
+## Initial Qualification — Retained Historical Result
+
+The initial result was **not-ready; NF-126 was not complete**. This review qualifies actual
 declared interfaces against accepted RFC-0027 S1-S6/C01-C18. It neither reopens
 the accepted authored 1.0 decision nor promotes schema validity to semantic or
 runtime conformance. NF-127 and publication are not started.

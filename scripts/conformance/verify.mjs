@@ -10,8 +10,8 @@ assert(directory, 'Use: verify.mjs OUTPUT_DIRECTORY [--snapshot]');
 const report = JSON.parse(readFileSync(path.join(directory, 'report.json')));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 verifyInputs();
-assert.equal(report.task, 'NF-126'); assert.equal(report.outcome, 'not-ready');
-assert.equal(report.taskCompleted, false); assert.equal(report.mandatoryRequirementsWaived, false);
+assert.equal(report.task, 'NF-126'); assert.equal(report.outcome, 'qualified-with-notes');
+assert.equal(report.taskCompleted, true); assert.equal(report.mandatoryRequirementsWaived, false);
 assert.equal(report.canonicalEnvironment, true);
 assert.equal(report.environment.node, '26.13.1'); assert.equal(report.environment.python.version, '3.12.15');
 assert.equal(report.subjectRevision, corpus.subjectRevision);
@@ -32,13 +32,13 @@ for (const [i,row] of report.observations.entries()) {
     assert.equal(row.comparison.diagnostics, JSON.stringify(row.reference.diagnostics.map(normalize)) === JSON.stringify(row.python.diagnostics.map(normalize)) ? 'match' : 'different');
   }
   if (row.profile === 'semantic') {
-    semantic++; assert.equal(row.semanticQualification, 'not-tested-no-participating-1.0-semantic-interface');
+    semantic++; assert.equal(row.semanticQualification, 'passed-specific-negative-in-both-static-interfaces');
     assert.equal(row.reference.native.checks.semantic, 'not-evaluated');
   }
 }
 assert.equal(semantic, 11);
-assert.equal(report.mandatoryGates.find(g => g.id.includes('semantic')).state, 'not-tested');
-assert.equal(report.conditionalRuntimeGate.state, 'not-applicable-to-NF-SCHEMA-subjects');
+assert.equal(report.mandatoryGates.find(g => g.id.includes('semantic')).state, 'passed-scoped');
+assert.equal(report.conditionalRuntimeGate.state, 'not-applicable-to-static-subjects');
 assert.equal(report.conditionalRuntimeGate.qualifiedOneZeroRuntime, false);
 assert.equal(report.claims.publishedOneZero, false); assert.equal(report.claims.externalAdoption, 'not-observed');
 assert.equal(report.migration[0].exactRollback, true); assert.equal(report.migration[0].generalMigration, 'unsupported');
@@ -52,11 +52,21 @@ for (const row of report.compatibility) {
 assert.equal(report.runtime[0].oneZero.state, 'unsupported');
 assert.equal(report.runtime[0].oneZero.reason, 'version-unsupported');
 assert.equal(report.runtime[0].effectsExecuted, false); assert.equal(report.runtime[0].independentRuntime, false);
+const semanticsBytes = readFileSync(path.join(directory, 'semantic-report.json'));
+assert.equal(sha(semanticsBytes), report.semanticReportSha256);
+const semantics = JSON.parse(semanticsBytes);
+assert.equal(semantics.producerRevision, report.producerRevision);
+assert.equal(semantics.outcome, 'passed-scoped');
+assert.equal(semantics.rules.requiredWitnesses, 11);
+assert.equal(semantics.rules.schemaRefusalsSubstituted, 0);
+assert.deepEqual(semantics.subjectPins, report.semantic.subjectPins);
+for (const pin of semantics.subjectPins) assert.equal(sha(readFileSync(pin.file)), pin.sha256, pin.file);
+assert(semantics.observations.every(r => r.qualified && r.agreement));
 if (process.argv.includes('--snapshot')) {
-  const snapshot = JSON.parse(readFileSync('conformance/stable-core/evidence/report.json'));
-  const comparable = value => ({...value,producerRevision:'producer-ref-checked-separately'});
+  const snapshot = JSON.parse(readFileSync('conformance/stable-core/evidence/requalified-report.json'));
+  const comparable = value => ({...value,producerRevision:'producer-ref-checked-separately',semanticReportSha256:'raw-semantic-bytes-checked-separately'});
   assert.deepEqual(comparable(report), comparable(snapshot), 'New collection differs: retain and explain, never overwrite the oracle');
 }
-console.log(JSON.stringify({receiptVerification:'passed',taskOutcome:'not-ready',taskCompleted:false,newCases:report.newCases,retainedCases:447,
+console.log(JSON.stringify({receiptVerification:'passed',taskOutcome:report.outcome,taskCompleted:report.taskCompleted,newCases:report.newCases,retainedCases:447,
   schemaOracleFailures:report.schema.oracleFailures.length,diagnosticShapeDifferences:report.schema.diagnosticShapeDifferences.length,
-  parserDifferences:report.parserDifferences,semanticMandatoryNotTested:semantic}));
+  parserDifferences:report.parserDifferences,semanticMandatoryQualified:semantic}));

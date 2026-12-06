@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   qualification:
-    name: Scoped independent schema and compatibility evidence
+    name: Scoped independent schema, semantics and compatibility
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12.15'
-      - name: Provision unchanged locked subjects
+      - name: Provision locked subjects with separate build repair
         shell: bash
         run: |
           node scripts/build-npm/provision.mjs --out "$RUNNER_TEMP/nf126-npm" --github-env
@@ -41,7 +41,7 @@ jobs:
         run: |
           node scripts/interoperability-comparison-smoke.mjs
           node scripts/conformance/collect.mjs "$RUNNER_TEMP/nf126-python/bin/python" "$RUNNER_TEMP/nf126-evidence" --canonical
-          if test -f conformance/stable-core/evidence/report.json; then
+          if test -f conformance/stable-core/evidence/requalified-report.json; then
             node scripts/conformance/verify.mjs "$RUNNER_TEMP/nf126-evidence" --snapshot
           else
             node scripts/conformance/verify.mjs "$RUNNER_TEMP/nf126-evidence"

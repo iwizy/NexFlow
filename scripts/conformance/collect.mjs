@@ -79,12 +79,19 @@ export function verifyInputs() {
   for (const pin of [...previous.implementationPins, ...previous.adapterSources]) assert.equal(sha256(read(pin.file)), pin.sha256, pin.file);
   const reused = json('conformance/stable-core/reused-evidence.json').nf125;
   assert.equal(reused.sourceRevision, corpus.subjectRevision);
-  assert.deepEqual(reused.tuple, schemaTuple());
+  const repair = json('conformance/stable-core/tool-repair.json'), currentTuple = schemaTuple();
+  assert.equal(repair.baseRevision, corpus.subjectRevision);
+  assert.equal(repair.priorPinsSha256, reused.tuple.buildNpmPinsSha256);
+  assert.equal(currentTuple.buildNpmPinsSha256, repair.pinsSha256);
+  assert.equal(currentTuple.buildNpmProvisionerSha256, repair.provisionerSha256);
+  assert.equal(sha256(git('show', repair.revision + ':scripts/build-npm/pins.json')), repair.pinsSha256);
+  assert.deepEqual({ ...currentTuple, buildNpmPinsSha256: repair.priorPinsSha256 }, reused.tuple,
+    'Only the explicitly repaired build-tool pins may differ; schema/reader/migration evidence remains immutable');
   const paths = git('ls-tree', '-r', '--name-only', corpus.subjectRevision, '--', 'scripts/specification', 'specification/1.0', 'fixtures/specification/1.0',
     'scripts/specification-smoke.mjs', 'scripts/test/no-runtime-deny.mjs', 'prototype/host', 'prototype/host-contracts', 'prototype/tests/fixture.mjs').toString().trim().split('\n');
   const pins = paths.map(file => ({ file, sha256: sha256(read(file)) }));
   for (const pin of pins) assert.equal(pin.sha256, sha256(git('show', corpus.subjectRevision + ':' + pin.file)), pin.file);
-  return { pins, previous, reused };
+  return { pins, previous, reused, repair };
 }
 const command = (executable, args, input) => {
   const env = Object.fromEntries(['PATH','SystemRoot','WINDIR','TEMP','TMP','TMPDIR','LANG','LC_ALL'].filter(key => process.env[key]).map(key => [key,process.env[key]]));
@@ -103,7 +110,7 @@ async function main() {
   assert(python && output, 'Use: collect.mjs PYTHON NEW_DIRECTORY [--canonical|--reference-only]');
   const canonical = mode === '--canonical', referenceOnly = mode === '--reference-only';
   if (canonical) { assert.equal(process.versions.node, '26.13.1'); assert.equal(git('status', '--porcelain').toString(), ''); }
-  const { pins, previous, reused } = verifyInputs();
+  const { pins, previous, reused, repair } = verifyInputs();
   mkdirSync(output);
   const entries = corpus.cases.map(materialize), packet = JSON.stringify(entries), before = sha256(packet);
   assert(!packet.includes('expectedSchemaValid') && !packet.includes('requiredSemanticOutcome'), 'Oracle must not enter subject packet');
@@ -145,10 +152,10 @@ async function main() {
   const compatibility = [], migration = [], runtime = [];
   try {
     const fixture = json('fixtures/specification/1.0/migration.json'), prepared = prepareMigration(fixture.sources);
-    assert.equal(prepared.status, 'prepared'); assert.equal(sha256(JSON.stringify(prepared)), '57bac915cd3e66c7d221da58f859adeecadfad9f6ef75c261084da003004406d');
+    assert.equal(prepared.status, 'prepared'); assert.equal(sha256(JSON.stringify(prepared)), repair.migrationRecordSha256);
     assert.deepEqual(restoreMigration(prepared).sources, fixture.sources);
     migration.push({ state: 'observed', profile: prepared.profile, before: prepared.before.status, after: prepared.after.status, exactRollback: true,
-      recordSha256: sha256(JSON.stringify(prepared)), generalMigration: 'unsupported', restoresAuthority: false });
+      recordSha256: sha256(JSON.stringify(prepared)), priorRecordSha256: repair.priorMigrationRecordSha256, toolTupleRequalified: true, generalMigration: 'unsupported', restoresAuthority: false });
     for (const dialect of ['0.1', '1.0']) {
       const directory = path.join(scratch, dialect); mkdirSync(directory);
       for (const [i, source] of fixture.sources.entries()) writeFileSync(path.join(directory, source.source), dialect === '0.1' ? source.text : Buffer.from(prepared.files[i].targetBase64, 'base64'));
@@ -191,19 +198,30 @@ async function main() {
   const rawEncoded = JSON.stringify({ observations, compatibility, runtime });
   assert(!rawEncoded.includes(root) && !rawEncoded.includes(scratch), 'Private root leak');
   assert(!rawEncoded.includes('Traceback (most recent call last)'));
+  const semanticReport = referenceOnly ? null : (await import('./semantic-qualification.mjs')).collectSemantics(python);
+  const semanticBytes = semanticReport ? JSON.stringify(semanticReport, null, 2) + '\n' : null;
+  if (semanticBytes) writeFileSync(path.join(output, 'semantic-report.json'), semanticBytes, { flag: 'wx' });
+  if (semanticReport) for (const row of observations.filter(r => r.profile === 'semantic')) {
+    const qualification = semanticReport.observations.find(r => r.caseId === row.caseId);
+    assert.equal(qualification.qualified, true); row.semanticQualification = 'passed-specific-negative-in-both-static-interfaces';
+  }
   const semanticRows = observations.filter(r => r.profile === 'semantic');
   const schemaRows = observations.filter(r => r.profile === 'schema');
   const schemaFailures = schemaRows.filter(r => Object.values(r.schemaOracle).includes('failed'));
   const schemaNotTested = schemaRows.filter(r => Object.values(r.schemaOracle).includes('not-tested'));
   const report = {
-    task: 'NF-126', outcome: 'not-ready', taskCompleted: false, mandatoryRequirementsWaived: false,
+    task: 'NF-126', outcome: referenceOnly ? 'not-ready' : 'qualified-with-notes', taskCompleted: !referenceOnly, mandatoryRequirementsWaived: false,
     subjectRevision: corpus.subjectRevision, producerRevision: git('rev-parse', 'HEAD').toString().trim(),
     canonicalEnvironment: canonical, environment: { platform: process.platform, architecture: process.arch, node: process.versions.node, python: environment },
     corpusSha256: sha256(read('conformance/stable-core/corpus.json')), newCases: observations.length, retainedCases: 447,
     retainedEvidence: { scope: '0.1 only; exact subject/input pins verified unchanged', corpusSha256: corpus.retainedCorpus.sha256,
-      comparison: { matches: 136, differences: 5, outsideCommonScope: 306 }, nf125: { run: reused.run, sourceRevision: reused.sourceRevision, checksPerTarget: 157, reusedWithoutRerun: true } },
+      comparison: { matches: 136, differences: 5, outsideCommonScope: 306 }, nf125: { run: reused.run, sourceRevision: reused.sourceRevision, checksPerTarget: 157, originalRunRetained: true, unchangedSourceEvidenceReused: true, toolTupleChanged: true, nativeRerunWorkflow: 'Stable Core Authoring' } },
     subjectPins: pins,
-    harnessPins: ['scripts/conformance/collect.mjs', 'scripts/conformance/python-schema.py', 'conformance/stable-core/corpus.json', 'conformance/stable-core/reused-evidence.json'].map(file => ({ file, sha256: sha256(read(file)) })),
+    harnessPins: ['scripts/conformance/collect.mjs', 'scripts/conformance/python-schema.py', 'conformance/stable-core/corpus.json', 'conformance/stable-core/reused-evidence.json', 'conformance/stable-core/tool-repair.json'].map(file => ({ file, sha256: sha256(read(file)) })),
+    toolRepair: repair,
+    semantic: semanticReport ? { outcome: semanticReport.outcome, rules: semanticReport.rules,
+      repeatability: semanticReport.repeatability, subjectPins: semanticReport.subjectPins } : { outcome: 'not-tested' },
+    semanticReportSha256: semanticBytes ? sha256(semanticBytes) : null,
     independence: { schema: 'AJV/yaml source reader versus existing native Python SchemaEngine with jsonschema/referencing and fixed 1.0 resources; no JavaScript backend in Python',
       limits: 'internal source/library experiment, not external adoption, independent human audit, full Python CLI 1.0 support or independent runtime' },
     repeatability: { reference: true, python: referenceOnly ? 'not-tested' : true, cli: true, inputMutation: 'none' },
@@ -214,17 +232,17 @@ async function main() {
     parserDifferences: observations.filter(r => r.profile === 'parser' && r.python.state === 'observed' && r.reference.native.valid !== r.python.native.valid).map(r => r.caseId),
     mandatoryGates: [
       { id: 'schema-declared-scope', state: schemaFailures.length ? 'failed' : schemaNotTested.length ? 'not-tested' : 'passed-scoped', fullSemanticClaim: false },
-      { id: 'independent-1.0-semantic-resolution-graphs-authority', state: 'not-tested', affectedCases: semanticRows.map(r => r.caseId), blocker: 'Both participating schema interfaces leave these normative rules unevaluated; legacy CLIs reject 1.0 before semantics.' },
+      { id: 'independent-1.0-semantic-resolution-graphs-authority', state: semanticReport ? 'passed-scoped' : 'not-tested', affectedCases: semanticRows.map(r => r.caseId), basis: 'Actual JavaScript/Python static interpreters diagnose each original defect; positive/negative field, graph and authority controls qualify the included declaration scope.' },
     ],
-    conditionalRuntimeGate: { state: 'not-applicable-to-NF-SCHEMA-subjects', qualifiedOneZeroRuntime: false, observation: '0.1 host preflight only; 1.0 unsupported', externalOwner: 'not-confirmed', noRuntimeClaimWaiver: true },
+    conditionalRuntimeGate: { state: 'not-applicable-to-static-subjects', qualifiedOneZeroRuntime: false, observation: '0.1 host preflight only; 1.0 unsupported', externalOwner: 'not-confirmed', noRuntimeClaimWaiver: true },
     migration, compatibility, runtime, observations,
     claims: { authoredVersion: '1.0 accepted', legacyDialect: '0.1 Draft preserved', claimFormat: '0.1 independently versioned', previewPackages: '0.5.0-alpha.1 / 0.1 only',
       publishedOneZero: false, support: 'single-maintainer best effort; no new SLA/certificate/owner', certification: 'none', externalAdoption: 'not-observed' },
-    remainingBeforeNF127: ['Implement/qualify the included 1.0 semantic scope using actual independent interfaces and retain all failures; do not close NF-126 on schema agreement.',
+    remainingBeforeNF127: ['Review the exact static qualification and separate repair PR; merge requires maintainer authorization, NF-127 is not started.',
       'Keep general migration, runtime, signing and external support explicitly outside unsupported claims; no new promises or authority are inferred.'],
   };
   for (const [name, value] of [['reference', referenceRuns[0]], ['python', pythonRuns[0] ?? []], ['report', report]]) writeFileSync(path.join(output, name + '.json'), JSON.stringify(value, null, 2) + '\n', { flag: 'wx' });
-  console.log(JSON.stringify({ outcome: report.outcome, taskCompleted: false, canonical, cases: observations.length, schema: report.schema, parserDifferences: report.parserDifferences,
-    semanticNotTested: semanticRows.length, runtime: report.conditionalRuntimeGate.state }, null, 2));
+  console.log(JSON.stringify({ outcome: report.outcome, taskCompleted: report.taskCompleted, canonical, cases: observations.length, schema: report.schema, parserDifferences: report.parserDifferences,
+    semanticNotTested: semanticReport ? 0 : semanticRows.length, runtime: report.conditionalRuntimeGate.state }, null, 2));
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

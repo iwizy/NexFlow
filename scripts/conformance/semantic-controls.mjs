@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { at } from '../../specification/semantics/javascript.mjs';
-import { corpus, materialize } from './collect.mjs';
+import { corpus, materialize } from './inputs.mjs';
 
 const read = file => readFileSync(new URL('../../' + file, import.meta.url));
 export const fields = JSON.parse(read('specification/semantics/fields.json'));

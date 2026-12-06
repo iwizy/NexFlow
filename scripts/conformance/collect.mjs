@@ -14,37 +14,10 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = p => readFileSync(path.join(root, p));
 const json = p => JSON.parse(read(p));
 const git = (...args) => execFileSync('git', args, { cwd: root, maxBuffer: 8 * 1024 * 1024 });
-export const corpus = json('conformance/stable-core/corpus.json');
+import { corpus, materialize } from './inputs.mjs';
+export { corpus, materialize };
 const reader = createReader();
-const sourceValue = file => parse(read(file).toString());
 
-export function materialize(item) {
-  if (item.profile === 'parser') return { id: item.id, profile: item.profile, text: item.text };
-  if (!['schema', 'semantic', 'dispatch'].includes(item.profile)) return { id: item.id, profile: item.profile };
-  let documents;
-  if (item.assembly) {
-    documents = item.assembly.map(file => ({ source: path.basename(file), value: sourceValue(file) }));
-    for (const patch of item.patches) {
-      let value = documents.find(d => d.source === patch.file).value;
-      for (const part of patch.path.slice(0, -1)) {
-        assert(!['__proto__', 'constructor', 'prototype'].includes(String(part))); value = value[part];
-      }
-      value[patch.path.at(-1)] = structuredClone(patch.value);
-    }
-  } else {
-    const value = item.migrationDocument ? parse(json('fixtures/specification/1.0/migration.json').sources.find(s => s.source === item.migrationDocument).text)
-      : item.supplementalId ? structuredClone(json('fixtures/interoperability/v1/supplemental.json').schemaCases.find(c => c.id === item.supplementalId).input.value) : sourceValue(item.sourceFile);
-    if (item.removeRootField) delete value[item.removeRootField];
-    if (item.valuePatch) {
-      let target = value;
-      for (const part of item.valuePatch.path.slice(0, -1)) target = target[part];
-      target[item.valuePatch.path.at(-1)] = structuredClone(item.valuePatch.value);
-    }
-    documents = [{ source: 'input.yaml', value }];
-  }
-  for (const document of documents) document.value.specVersion = item.dialect;
-  return { id: item.id, profile: item.profile, dialect: item.dialect, documents };
-}
 export function reference(entry) {
   if (entry.profile === 'parser') {
     const parsed = parseText(entry.text);
@@ -217,7 +190,7 @@ async function main() {
     retainedEvidence: { scope: '0.1 only; exact subject/input pins verified unchanged', corpusSha256: corpus.retainedCorpus.sha256,
       comparison: { matches: 136, differences: 5, outsideCommonScope: 306 }, nf125: { run: reused.run, sourceRevision: reused.sourceRevision, checksPerTarget: 157, originalRunRetained: true, unchangedSourceEvidenceReused: true, toolTupleChanged: true, nativeRerunWorkflow: 'Stable Core Authoring' } },
     subjectPins: pins,
-    harnessPins: ['scripts/conformance/collect.mjs', 'scripts/conformance/python-schema.py', 'conformance/stable-core/corpus.json', 'conformance/stable-core/reused-evidence.json', 'conformance/stable-core/tool-repair.json'].map(file => ({ file, sha256: sha256(read(file)) })),
+    harnessPins: ['scripts/conformance/collect.mjs', 'scripts/conformance/inputs.mjs', 'scripts/conformance/python-schema.py', 'conformance/stable-core/corpus.json', 'conformance/stable-core/reused-evidence.json', 'conformance/stable-core/tool-repair.json'].map(file => ({ file, sha256: sha256(read(file)) })),
     toolRepair: repair,
     semantic: semanticReport ? { outcome: semanticReport.outcome, rules: semanticReport.rules,
       repeatability: semanticReport.repeatability, subjectPins: semanticReport.subjectPins } : { outcome: 'not-tested' },

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { sha256 } from '../specification/reader.mjs';
 import { validateSources } from '../../specification/semantics/javascript.mjs';
-import { corpus, materialize } from './collect.mjs';
+import { corpus, materialize } from './inputs.mjs';
 import { semanticControls, fields } from './semantic-controls.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -46,7 +46,7 @@ function native(python, entries) {
 }
 export function collectSemantics(python) {
   const files = ['specification/semantics/fields.json', 'specification/semantics/javascript.mjs', 'specification/semantics/python_validator.py',
-    'scripts/conformance/semantic-controls.mjs', 'scripts/conformance/semantic-qualification.mjs', 'evaluation/prototypes/python/requirements.lock'];
+    'scripts/conformance/inputs.mjs', 'scripts/conformance/semantic-controls.mjs', 'scripts/conformance/semantic-qualification.mjs', 'evaluation/prototypes/python/requirements.lock'];
   const subjectPins = files.map(file => ({ file, sha256: sha256(readFileSync(path.join(root, file))) }));
   const witnesses = corpus.cases.filter(c => c.profile === 'semantic').map(item => {
     const expectation = witnessExpectations.find(r => 'semantic/' + r[0] === item.id);

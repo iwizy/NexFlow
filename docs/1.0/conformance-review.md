@@ -67,13 +67,50 @@ new dependency graph, new architecture decision or new support promise is added.
 
 ## Current Result And Remaining Gate
 
-Canonical comparison is collected by the
-[qualification evidence workflow](../../.github/workflows/stable-core-conformance.yml)
-using Node 26.13.1 and Python 3.12.15 with unchanged locks. Local Node-only
-preflight passed the declared reference expectations; local Python provisioning
-could not finish because the registry connection reset. That is not Python
-comparison evidence. Exact canonical observations and their CI source revision
-are attached to the task PR after the actual run.
+[Canonical CI run 47631920815](https://github.com/iwizy/NexFlow/actions/runs/47631920815)
+on producer `25f1867641310e3377f348843bcb51197a8fa38f` collected both real
+backends twice using Node 26.13.1 and Python 3.12.15 with the unchanged complete
+Python lock. The downloaded ZIP SHA-256 is
+`139c5b8bf793b582c50800fb16cefafb4332b61e00efddcf25252da6e39c1211`.
+[Raw/source-bound results](../../conformance/stable-core/evidence/report.json),
+[archive/file receipts](../../conformance/stable-core/evidence/receipts.json)
+retain the complete native outputs in the report; separate original channels
+remain in the checksum-bound CI ZIP. The final PR CI compares
+new collection with this snapshot using the identical harness/subject/input
+hashes; producer commit metadata is distinct from the immutable subject.
+
+| Observation | Actual result | Meaning |
+| --- | --- | --- |
+| Schema validity | 290/290 common cases agree; both satisfy the schema oracle | Scoped structural agreement across 0.1 and 1.0, not NF-SEMANTIC |
+| Diagnostic shape | 50 case-level differences retained | Missing category/source/severity/meaning and native path/error multiplicity remain real; preview diagnostic ABI is not unified |
+| Parser policy/interface | Two differences: aliases and empty document | The legacy Python parser is not a claimed 1.0 manifest reader; differences are retained, not repaired by changing the oracle |
+| Mandatory semantic witnesses | All 11 not-tested at the semantic layer | Both selected schema interfaces leave these rules unevaluated |
+| CLI compatibility | validate/inspect pass on 0.1 for all three CLIs; only the new source CLI accepts 1.0; legacy CLIs return exit 3 | Source/dialect/package axes remain separate |
+| Migration | Minimal identity pair validates structurally in both backends; exact rollback passes | No general intent/authority or runtime-state rollback claim |
+| Fixture host | 0.1 preflight ready; pending approval/unknown facts block; 1.0 is unsupported before facts, zero effects | Existing shared-backend fixture, not an independent 1.0 runtime |
+
+Local registry provisioning failures were superseded only for this comparison
+by the actual pinned canonical CI, not labeled local Python passes.
+
+### Current Package/Security Gate
+
+The separate [package/security run](https://github.com/iwizy/NexFlow/actions/runs/47631920775)
+failed at the unchanged policy gate with **two requires-review matches** in the
+isolated build npm: [glob 13.0.6 / GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g)
+and [minimatch 11.0.8 / GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w).
+The delivered library/CLI graphs have no advisory matches in this dated scan;
+that is not a general/deployed absence claim. Existing bounded findings remain.
+
+The [unaltered security report](../../conformance/stable-core/evidence/security-report.json)
+and [read-only dependency assessment](../../conformance/stable-core/security-review.json)
+bind the producer, lock/tool digests, source parent chains and official ranges.
+Official fixed versions are glob 14.0.6 and minimatch 11.0.10. Glob crosses the
+current npm/consumer major range; minimatch is an existing-overlay patch. Neither
+replacement nor a backport was installed or qualified. The runtime trigger
+conditions and reachable exposure are not declared absent merely from version
+inventory. A separate compatible repair/applicability decision and exact-candidate
+checks are needed. No new risk acceptance, gate disabling or automatic lock/pin
+change is included in NF-126 qualification evidence.
 
 The mandatory remaining gate is independent qualification of the **included
 1.0 semantic resolution/graph/authority scope**. The 11 counterexamples expose

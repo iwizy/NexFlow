@@ -1,0 +1,86 @@
+{
+  "task": "NF-126",
+  "outcome": "qualified-with-notes",
+  "producerRevision": "036b74d8643413876f30637c79d5d561efec8e54",
+  "pr": 177,
+  "checks": {
+    "passed": 19,
+    "failed": 0,
+    "pending": 0
+  },
+  "qualification": {
+    "run": 47639371109,
+    "artifactId": 15983522057,
+    "zipSha256": "cc852a522e2d2c139460a950c39caa32b96dcb98a2312a776de2d07b3ffc1935",
+    "files": {
+      "report.json": {
+        "sha256": "b2eef4af38b9ef1137c6b657617209a54033dfcbde4f82afd42238e3afac8b7b",
+        "bytes": 593815
+      },
+      "reference.json": {
+        "sha256": "1f71773b5b4c6ca4a79237603f699d57d0fef5f82f96c9e7c8a8207ca7d23757",
+        "bytes": 243725
+      },
+      "semantic-report.json": {
+        "sha256": "40647ce4fc7faee820ef80240725420058d17f8eb1cdc841ce53a60a783d94e7",
+        "bytes": 1271666
+      },
+      "python.json": {
+        "sha256": "712104e43ef7a13372b6a4b2f0a1b77270004b03f0fc12212bbbd20adfa3cb3a",
+        "bytes": 120926
+      }
+    }
+  },
+  "security": {
+    "run": 47639371021,
+    "artifactId": 15983022057,
+    "packageZipSha256": "e3abaca07f3bfdba0bf8dcf2eacec872c7e04a270c304ec78ec12436d54691fc",
+    "reportSha256": "639a3a408d3ed329ddc8594915cb242e08d8b085482d8d68ad1fad8617b97bd9",
+    "requiresReview": 0,
+    "unresolved": 0,
+    "outcome": "qualified-with-bounded-tooling-risks",
+    "policyChanged": false
+  },
+  "nativeAuthoring": [
+    {
+      "target": "linux-amd64",
+      "run": 47639371017,
+      "artifactId": 15982953705,
+      "zipSha256": "d14f3f4c86da8b9bc043cc51951096d3bc1dd171575484d6da60db6a196ab9db",
+      "reportSha256": "ad5167efd6b4a6996555568d78c2865f1825259cd5ed4fbccccdebd09c9151b9",
+      "assertions": 157,
+      "migrationRecordSha256": "4439fbf33f8dadfe79a24df33ccb4e099d5c9a3c94402faeeb67d04d18d8e750"
+    },
+    {
+      "target": "macos-arm64",
+      "run": 47639371017,
+      "artifactId": 15983207612,
+      "zipSha256": "e3e117905e1d7f040c61ef47eaafd74ac336617bcfcdc44e2d92a6346d5a0a43",
+      "reportSha256": "63ae658294470bc4a22b2e90227a0c859a38e7f305df68ca0faf3cf382f2c713",
+      "assertions": 157,
+      "migrationRecordSha256": "4439fbf33f8dadfe79a24df33ccb4e099d5c9a3c94402faeeb67d04d18d8e750"
+    },
+    {
+      "target": "windows-amd64",
+      "run": 47639371017,
+      "artifactId": 15982844976,
+      "zipSha256": "191193f981dcbfc4ea2dca4b3711cfa25e3cc9ab32452fb2aae286ca9c76ebb3",
+      "reportSha256": "37e7ccb2d5ce08563c67e5569a990ac75a0570bf88cea17bc9bb89a27aeb19e6",
+      "assertions": 157,
+      "migrationRecordSha256": "4439fbf33f8dadfe79a24df33ccb4e099d5c9a3c94402faeeb67d04d18d8e750"
+    }
+  ],
+  "repair": {
+    "pr": 178,
+    "revision": "7398ca31bb7589470db0833627407f71aff5c321",
+    "checksPassed": 18,
+    "checksFailed": 0,
+    "packageRun": 47637246564,
+    "securityReportSha256": "d689d2e2189c9d4d29bc6847ce6e0f2b93b6222e2c444c6abdba3a4fd29b13ad"
+  },
+  "retained": [
+    "Initial failed schema-only semantic qualification and old package/security failures remain unchanged.",
+    "Local Node 22.23.3 / Python 3.12.14 exploratory orchestration had intermittent child-process timeouts; not counted as canonical success.",
+    "General migration, enforcing runtime, external adoption, signing and publication are not qualified by this task."
+  ]
+}

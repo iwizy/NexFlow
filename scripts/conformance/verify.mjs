@@ -37,6 +37,9 @@ for (const [i,row] of report.observations.entries()) {
   }
 }
 assert.equal(semantic, 11);
+assert.equal(report.schema.oracleFailures.length, 0, 'Mandatory schema failures cannot complete qualification');
+assert.equal(report.schema.notTested.length, 0, 'Mandatory missing schema evidence cannot complete qualification');
+assert.equal(report.mandatoryGates.find(g => g.id === 'schema-declared-scope').state, 'passed-scoped');
 assert.equal(report.mandatoryGates.find(g => g.id.includes('semantic')).state, 'passed-scoped');
 assert.equal(report.conditionalRuntimeGate.state, 'not-applicable-to-static-subjects');
 assert.equal(report.conditionalRuntimeGate.qualifiedOneZeroRuntime, false);
@@ -66,6 +69,9 @@ if (process.argv.includes('--snapshot')) {
   const snapshot = JSON.parse(readFileSync('conformance/stable-core/evidence/requalified-report.json'));
   const comparable = value => ({...value,producerRevision:'producer-ref-checked-separately',semanticReportSha256:'raw-semantic-bytes-checked-separately'});
   assert.deepEqual(comparable(report), comparable(snapshot), 'New collection differs: retain and explain, never overwrite the oracle');
+  const semanticSnapshot = JSON.parse(readFileSync('conformance/stable-core/evidence/semantic-report.json'));
+  const semanticComparable = value => ({...value,producerRevision:'producer-ref-checked-separately'});
+  assert.deepEqual(semanticComparable(semantics), semanticComparable(semanticSnapshot), 'Every raw semantic observation must replay, not merely its summary');
 }
 console.log(JSON.stringify({receiptVerification:'passed',taskOutcome:report.outcome,taskCompleted:report.taskCompleted,newCases:report.newCases,retainedCases:447,
   schemaOracleFailures:report.schema.oracleFailures.length,diagnosticShapeDifferences:report.schema.diagnosticShapeDifferences.length,

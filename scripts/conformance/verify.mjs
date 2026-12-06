@@ -1,0 +1,62 @@
+// Verify receipt fidelity/completeness. Not an approval or a conformance pass.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { corpus, verifyInputs, normalize } from './collect.mjs';
+
+const directory = process.argv[2];
+assert(directory, 'Use: verify.mjs OUTPUT_DIRECTORY [--snapshot]');
+const report = JSON.parse(readFileSync(path.join(directory, 'report.json')));
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+verifyInputs();
+assert.equal(report.task, 'NF-126'); assert.equal(report.outcome, 'not-ready');
+assert.equal(report.taskCompleted, false); assert.equal(report.mandatoryRequirementsWaived, false);
+assert.equal(report.canonicalEnvironment, true);
+assert.equal(report.environment.node, '26.13.1'); assert.equal(report.environment.python.version, '3.12.15');
+assert.equal(report.subjectRevision, corpus.subjectRevision);
+assert.equal(report.corpusSha256, sha(readFileSync('conformance/stable-core/corpus.json')));
+assert.deepEqual(report.observations.map(r => r.caseId), corpus.cases.map(c => c.id));
+assert.equal(report.newCases, corpus.cases.length); assert.equal(report.retainedCases, 447);
+assert.deepEqual(report.retainedEvidence.comparison, {matches:136,differences:5,outsideCommonScope:306});
+for (const pin of [...report.harnessPins, ...report.subjectPins]) assert.equal(sha(readFileSync(pin.file)), pin.sha256, pin.file);
+assert.deepEqual(report.repeatability, {reference:true,python:true,cli:true,inputMutation:'none'});
+let semantic = 0;
+for (const [i,row] of report.observations.entries()) {
+  const item = corpus.cases[i]; assert.equal(row.profile, item.profile);
+  assert.notEqual(row.reference.state, 'error'); assert.notEqual(row.python.state, 'error');
+  if (['schema','semantic'].includes(row.profile)) {
+    assert.equal(row.schemaOracle.reference, row.reference.schemaValid === item.expectedSchemaValid ? 'passed' : 'failed');
+    assert.equal(row.schemaOracle.python, row.python.state !== 'observed' ? 'not-tested' : row.python.schemaValid === item.expectedSchemaValid ? 'passed' : 'failed');
+    assert.equal(row.comparison.schemaValidity, row.reference.schemaValid === row.python.schemaValid ? 'match' : 'different');
+    assert.equal(row.comparison.diagnostics, JSON.stringify(row.reference.diagnostics.map(normalize)) === JSON.stringify(row.python.diagnostics.map(normalize)) ? 'match' : 'different');
+  }
+  if (row.profile === 'semantic') {
+    semantic++; assert.equal(row.semanticQualification, 'not-tested-no-participating-1.0-semantic-interface');
+    assert.equal(row.reference.native.checks.semantic, 'not-evaluated');
+  }
+}
+assert.equal(semantic, 11);
+assert.equal(report.mandatoryGates.find(g => g.id.includes('semantic')).state, 'not-tested');
+assert.equal(report.conditionalRuntimeGate.state, 'not-applicable-to-NF-SCHEMA-subjects');
+assert.equal(report.conditionalRuntimeGate.qualifiedOneZeroRuntime, false);
+assert.equal(report.claims.publishedOneZero, false); assert.equal(report.claims.externalAdoption, 'not-observed');
+assert.equal(report.migration[0].exactRollback, true); assert.equal(report.migration[0].generalMigration, 'unsupported');
+for (const row of report.compatibility) {
+  assert.equal(row.observations.length, 6);
+  for (const observed of row.observations) {
+    const expectedSuccess = row.dialect === '0.1' || observed.subject === 'source-cli';
+    assert.equal(observed.exitCode === 0, expectedSuccess); assert.equal(observed.native.executionAuthorized, false);
+  }
+}
+assert.equal(report.runtime[0].oneZero.state, 'unsupported');
+assert.equal(report.runtime[0].oneZero.reason, 'version-unsupported');
+assert.equal(report.runtime[0].effectsExecuted, false); assert.equal(report.runtime[0].independentRuntime, false);
+if (process.argv.includes('--snapshot')) {
+  const snapshot = JSON.parse(readFileSync('conformance/stable-core/evidence/report.json'));
+  const comparable = value => ({...value,producerRevision:'producer-ref-checked-separately'});
+  assert.deepEqual(comparable(report), comparable(snapshot), 'New collection differs: retain and explain, never overwrite the oracle');
+}
+console.log(JSON.stringify({receiptVerification:'passed',taskOutcome:'not-ready',taskCompleted:false,newCases:report.newCases,retainedCases:447,
+  schemaOracleFailures:report.schema.oracleFailures.length,diagnosticShapeDifferences:report.schema.diagnosticShapeDifferences.length,
+  parserDifferences:report.parserDifferences,semanticMandatoryNotTested:semantic}));

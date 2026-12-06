@@ -148,6 +148,7 @@ uncataloged documentation pages, and missing top-level guide links.
 | [Historical 1.0 Proposal Review](../rfcs/reviews/2026-12-02-stable-core-review.md) | Original 2026-12-02 preparation, source/compatibility and safety lenses, actual checks and retained gaps; preserved as historical evidence. |
 | [1.0 Core Adoption](../rfcs/reviews/2026-12-05-stable-core-adoption.md) | Exact 2026-12-05 decisions, owning synchronization, retained evidence and remaining NF-125/126/127 work. |
 | [1.0 Schema Reader And Migration](1.0/schema-reader-migration.md) | Versioned local schemas, dual-version source tooling, qualified minimal identity migration/rollback, exact checks and unsupported boundaries. |
+| [Stable Core Qualification](1.0/conformance-review.md) | NF-126 actual independent schema-library comparison, retained differences, semantic not-tested gates and scoped package/runtime compatibility. |
 | [0.9 Publication Result](../release/0.9/publication-result.md) | Released revision, public ZIP/TAR.GZ hashes, actual native source checks and retained scope limits. |
 | [Release Plan](release-plan.md) | Public readiness criteria from `0.1` draft through `1.0`. |
 | [0.4 Alpha Preparation Checkpoint](0.4-alpha-checkpoint.md) | Records the gate-by-gate CLI alpha readiness assessment, evidence inventory, blockers, claim ceiling, and current `not-ready` decision. |

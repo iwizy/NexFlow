@@ -28,7 +28,8 @@ format/schema/migration choice. [1.0 contract index](docs/1.0/stable-core-contra
 Versioned **1.0 schemas and source authoring tools** now accompany the preserved
 0.1 Draft inputs. [Schema/reader/migration scope](docs/1.0/schema-reader-migration.md)
 covers all 17 kinds at schema level and a bounded minimal identity migration
-with exact rollback. Full independent semantic qualification remains NF-126;
+with exact rollback. [NF-126 qualification evidence](docs/1.0/conformance-review.md) records the current
+schema/semantic boundary; full independent semantic qualification remains open;
 release review remains NF-127. Published preview packages still support 0.1 only;
 no 1.0 release, stable tool ABI or production runtime is claimed.
 

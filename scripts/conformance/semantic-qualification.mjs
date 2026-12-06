@@ -47,6 +47,10 @@ function native(python, entries) {
 export function collectSemantics(python) {
   const files = ['specification/semantics/fields.json', 'specification/semantics/javascript.mjs', 'specification/semantics/python_validator.py',
     'scripts/conformance/inputs.mjs', 'scripts/conformance/semantic-controls.mjs', 'scripts/conformance/semantic-qualification.mjs', 'evaluation/prototypes/python/requirements.lock'];
+  const baseline = JSON.parse(readFileSync(path.join(root, fields.inventoryBaseline)));
+  assert.equal(baseline.semanticReferenceRows.length, 86);
+  assert.deepEqual([...new Set(fields.references.flatMap(r => r.inventoryRows ?? []))].sort((a, b) => a - b),
+    Array.from({ length: 86 }, (_, i) => i), 'Every accepted reference row must remain included');
   const subjectPins = files.map(file => ({ file, sha256: sha256(readFileSync(path.join(root, file))) }));
   const witnesses = corpus.cases.filter(c => c.profile === 'semantic').map(item => {
     const expectation = witnessExpectations.find(r => 'semantic/' + r[0] === item.id);
@@ -89,7 +93,7 @@ export function collectSemantics(python) {
       'Original prompt targets, parser/diagnostic differences and old CLI/fixture-host 1.0 refusals are preserved.',
       'Unknown required component-review evidence remains unsupported; no invented review state is accepted.',
       'Dynamic safety, approvals, revocation, provider eligibility and effects require a separately qualified enforcing host.'],
-    rules: { resourceNamespaces: fields.resources.length, fieldSpecificReferencePaths: fields.references.length,
+    rules: { resourceNamespaces: fields.resources.length, fieldSpecificReferencePaths: fields.references.length, baselineInventoryRows: baseline.semanticReferenceRows.length,
       requiredWitnesses: witnesses.length, additionalControls: cases.length - witnesses.length, schemaRefusalsSubstituted: 0 },
     repeatability: { javascript: true, python: true, reversedSourceOrder: true, inputMutation: 'none', redaction: 'passed' },
     observations };

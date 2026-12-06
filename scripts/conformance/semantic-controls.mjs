@@ -135,6 +135,19 @@ export function semanticControls() {
   add('control/workflow-local-duplicate-spelling-positive', multi, 'semantic-valid');
   const outside = structuredClone(multi); value(outside, 'Workflow').workflow.stages[0].steps[0].dependsOn = ['only-second'];
   add('control/no-cross-workflow-scalar-fallback', outside, 'invalid', 'NF-REFERENCE-MISSING');
+  for (const kind of ['agent-definition', 'capability', 'permission', 'context-source', 'memory-scope', 'provider', 'task', 'workflow', 'workflow-stage', 'workflow-step', 'extension']) {
+    const docs = structuredClone(full), resource = first(docs, kind);
+    const target = { kind, id: resource.value[resource.definition.identity] };
+    if (['workflow-stage', 'workflow-step'].includes(kind)) target.scope = { kind: 'workflow', id: value(docs, 'Workflow').workflow.id };
+    value(docs, 'Project').project.approvalGates[0].targets = [target];
+    add('control/gate-target-' + kind, docs, 'semantic-valid');
+    const missing = structuredClone(docs);
+    value(missing, 'Project').project.approvalGates[0].targets[0].id = kind === 'memory-scope' ? 'organization' : 'missing-target';
+    add('control/gate-target-' + kind + '-missing', missing, 'invalid', 'NF-REFERENCE-MISSING');
+  }
+  change('control/typed-kind-does-not-search-other-namespaces', 'Project', (d, docs) => {
+    d.project.approvalGates[0].targets = [{ kind: 'capability', id: value(docs, 'TaskSet').tasks[0].id }];
+  }, 'invalid', 'NF-REFERENCE-MISSING');
   const activeDocs = structuredClone(full), active = value(activeDocs, 'AgentDefinitionSet').agentDefinitions[0];
   active.status = 'active'; active.review.state = 'approved';
   value(activeDocs, 'ModelProfileSet').modelProfiles.find(r => r.id === active.components.modelProfileRef).review.required = false;

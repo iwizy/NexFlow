@@ -11,8 +11,10 @@ graphs, active selection and component eligibility. These are source/library
 interfaces, not newly published packages, external adoption or a runtime.
 The 11 original witnesses remain byte-bound to the original corpus. Each must
 produce its specific semantic diagnosis; unrelated unsupported prompt data
-cannot stand in for that diagnosis. Additional synthetic positive and negative
-controls cover every declared reference path, multi-workflow scope, all handoff
+cannot stand in for that diagnosis. All 86 original reference inventory rows map explicitly to 96 field paths,
+including the former approval-gate/memory audit gaps. Additional synthetic positive
+and negative controls cover every path, all eleven gate target kinds,
+multi-workflow scope, all handoff
 endpoints, static review and fail-closed authority boundaries. Original authored
 intent is not removed or silently migrated.
 

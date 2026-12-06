@@ -13,8 +13,8 @@ This project follows a specification-first process. Breaking changes must includ
 ### Added
 
 - Added NF-126 source-bound normative qualification inputs and independent schema
-  observations, preserving unqualified semantic gates, legacy divergences and
-  explicit source/CLI/runtime/version limits. NF-126 remains not-ready.
+  observations and static-semantic qualification, retaining initial failed evidence,
+  legacy divergences and explicit source/CLI/runtime/version limits.
 
 - Recorded explicit 2026-12-05 adoption of RFC-0027 S1-S6/C01-C18 and the
   authored 1.0/immutable-schema-ID/migration option from exact proposal 828813f.

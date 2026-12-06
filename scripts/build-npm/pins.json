@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "node": "26.13.1",
   "npm": "11.20.0",
-  "overlayRevision": 1,
+  "overlayRevision": 2,
   "scope": "Isolated qualified build/install commands only; no global installation or published archive mutation",
   "archives": [
     {
@@ -23,11 +23,11 @@
     },
     {
       "name": "minimatch",
-      "version": "11.0.8",
-      "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.8.tgz",
-      "integrity": "sha512-nFQuYSTVrGvysVBps5Ih+0BdnYFN/Cj3C816r6+p7yK+FHrVLGE4O4N9AFwykrlNlvM2HYt+Rad1Uiro6h88Ig==",
-      "sha256": "1dc838a033c6105308d3d49c1881f9304b2b6821683dfe4815c37f8e19e7956a",
-      "bytes": 121657
+      "version": "11.0.10",
+      "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+      "sha256": "d40cebf4cdc8685dc7d4dad80e9da37e37d40a182d23232a9468062a46304258",
+      "bytes": 123772
     },
     {
       "name": "brace-expansion",
@@ -44,7 +44,23 @@
       "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
       "sha256": "d8eab172188bcaa83b950160fcd7c0b9dc68f44f7c470660e5d7f4c8a437d658",
       "bytes": 106359
+    },
+    {
+      "name": "glob",
+      "version": "14.0.6",
+      "url": "https://registry.npmjs.org/glob/-/glob-14.0.6.tgz",
+      "integrity": "sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==",
+      "sha256": "25783530017d408140b709492053f419379b272ecd6ec36b09e23b65bc2e7467",
+      "bytes": 445513
+    },
+    {
+      "name": "path-scurry",
+      "version": "3.0.3",
+      "url": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.3.tgz",
+      "integrity": "sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==",
+      "sha256": "04c716229f6826ef24c96592d30a2433f0956bb8df9575ea06b3c8a3c5404157",
+      "bytes": 106766
     }
   ],
-  "treeSha256": "68d3c87a6d43eb3e077e475a12e6af81c0762923d2c33c04c6c25da46b8faddf"
+  "treeSha256": "543c39ea73cd99234310907ed3343248ad68e6a4e5545c0550c034fb3ce2176a"
 }

@@ -6,6 +6,8 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Repair the isolated build installer: pinned glob 14.0.6, minimatch 11.0.10 and required path-scurry 3.0.3, retaining explicit parent-range provenance and package security gates.
+
 ### Added
 
 - Added NF-126 source-bound normative qualification inputs and independent schema

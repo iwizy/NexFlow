@@ -1,7 +1,7 @@
 # Isolated Reference Build npm
 
 Current reference package builds use Node **26.13.1** and an isolated,
-checksum-pinned npm **11.20.0 security overlay revision 1**. This is a qualified
+checksum-pinned npm **11.20.0 security overlay revision 2**. This is a qualified
 project build tool, not a new upstream npm release or a global installation.
 Published source/preview archives and their provenance remain unchanged.
 
@@ -11,10 +11,21 @@ The original [NF-125 package check](https://github.com/iwizy/NexFlow/actions/run
 found 21 new advisory records in the npm-tool graph: 20 for tar 7.5.22 and one
 for minimatch 10.2.5. It remains a failed historical run.
 The [source pins](../scripts/build-npm/pins.json) replace every installed copy
-of tar with **8.0.2**, minimatch with **11.0.8**, and brace-expansion with
+of tar with **8.0.2**, minimatch with **11.0.10**, and brace-expansion with
 **5.0.12**, adding minimatch's **@isaacs/nonrecursive-glob-match 1.1.0**.
 The existing balanced-match 4.0.4 satisfies the new dependency; it is not
-downgraded. All other bundled tool dependencies retain their upstream bytes.
+downgraded. NF-126 additionally selects **glob 14.0.6** and its required **path-scurry
+3.0.3**; existing lru-cache 11.5.1 satisfies the latter's range. All other
+bundled tool dependencies retain their upstream bytes.
+
+The 6 December follow-up addresses
+[glob absolute-ignore bypass](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g)
+and [minimatch shared-cache poisoning](https://github.com/advisories/GHSA-3924-r96c-gp9w).
+The first fixed versions are 14.0.6 and 11.0.10 respectively. npm 11.20.0,
+cacache, package-json and map-workspaces request glob 13; selecting 14 is an
+explicit major override, with original parent ranges retained in provenance.
+It is qualified only through the commands below, not declared upstream semver
+compatibility. No new risk acceptance or security-policy change is part of it.
 
 tar 8 changes the stream and sync APIs. Three exact-source
 [compatibility patches](../scripts/build-npm/tar8-compatibility.json) adapt
@@ -72,7 +83,10 @@ original hash-verified input and verifies literal `!`/`#` behavior with the
 replacement. A mutated private tool is refused before executable dependencies are loaded.
 Chunked sources with a valid early TAR terminator and a delayed integrity or
 transport failure are rejected with and without cache; a valid full-stream
-control succeeds. The existing package suite
+control succeeds. Both sync/async glob routes retain absolute exclusions under literal brace roots,
+relative exclusions and ordinary enumeration. Own `__proto__` options cannot
+poison a later default match; explicit case-insensitive matching still works.
+The previous isolated versions reproduced both defects locally. The existing package suite
 checks reproducibility, real offline installs, hostile/corrupt archives and
 ordinary CLI/library behavior; installed security boundaries and fresh OSV
 results remain separate gates.

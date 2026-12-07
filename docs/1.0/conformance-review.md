@@ -1,23 +1,42 @@
 # Stable Core Qualification — NF-126
 
-**7 December follow-up: shared-authority DAG repair implemented; exact-head
-qualification and repeat review are pending.** The previous scoped qualification
-below did not cover this valid shared-branch input. Its evidence is retained.
+**7 December follow-up: the shared-authority DAG repair passed canonical
+semantic qualification; repeat review remains pending.** The previous scoped
+qualification did not cover this valid shared-branch input. Its evidence is retained.
 
 Both interpreters now cache completed actor results for one validation. The
 JavaScript DFS keeps a separate active set for cycle refusal; native Python
 uses iterative postorder completion. Shared subgraphs are evaluated once rather
 than once per path. Every branch still has to resolve to a human, and a service
 or a cycle cannot acquire authority through a cached positive branch. No cache
-or authority result survives a validation call.
+or authority result survives a validation call. No normative meaning or public
+result format changed.
 
 Three new controls use a 24-level shared DAG (55 actors): all-human leaves,
-a late service branch and a cycle. Real JS/Python child processes must complete
-within an external 5-second regression budget before the in-process corpus run.
-This is a bounded regression check, not an SLA or a comparative benchmark.
-All prior 254 semantic observations must remain exactly equal; the original
-corpus, schemas, locks, runtime limitations and PR #178 remain unchanged.
-Fresh evidence will be retained separately from the 6 December records.
+a late service branch and a cycle. Real JS/Python child processes completed
+within the external **5-second regression budget** on Node **26.13.1** / Python
+**3.12.15**. The all-human input is schema-valid and semantic-valid (151 resources,
+508 references). The service input is invalid with `NF-AUTHORITY-NOT-HUMAN`;
+the cyclic input additionally reports `NF-GRAPH-CYCLE` (151 resources, 510
+references in each negative). No fast schema rejection substitutes for this
+check. The budget is a regression guard, not an SLA or a comparative benchmark.
+
+[Canonical run 47838101450](https://github.com/iwizy/NexFlow/actions/runs/47838101450)
+on `d6b2a0a56c55a1847e0d9c39f2b68c5a2d879fb0` passed **257 semantic operations**:
+11 original witnesses and 246 controls. All previous **254 observations remain
+exactly equal**, including historical differences and unsupported results.
+The original corpus, schemas, locks, runtime limitations and PR #178 remain
+unchanged. [Raw qualification](../../conformance/stable-core/evidence/authority-dag/requalified-report.json),
+[raw semantics](../../conformance/stable-core/evidence/authority-dag/semantic-report.json)
+and [download receipts](../../conformance/stable-core/evidence/authority-dag/receipts.json)
+are separate from the 6 December evidence. Downloaded ZIP SHA-256:
+`c1ae703854782e0ddaa43b8ad7612735421d54d4a01eacc49f4c54332b486f7c`.
+Subsequent report/documentation heads must replay these raw observations; current
+exact-head checks are linked from [PR #177](https://github.com/iwizy/NexFlow/pull/177/checks).
+
+The next action is repeat review of the repaired head. Neither merge, NF-127 nor
+tag/release is authorized by this repair. The 6 December qualification and the
+P2 review baseline remain historical evidence, not silently replaced acceptance.
 
 ## Retained Qualification Of 6 December
 

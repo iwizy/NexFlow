@@ -1,0 +1,82 @@
+{
+  "task": "NF-126",
+  "scope": "P2 shared authority DAG repair; canonical semantic qualification, not repeat-review approval or release readiness",
+  "producerRevision": "d6b2a0a56c55a1847e0d9c39f2b68c5a2d879fb0",
+  "qualification": {
+    "run": 47838101450,
+    "state": "success",
+    "artifactId": 16068220923,
+    "zipSha256": "c1ae703854782e0ddaa43b8ad7612735421d54d4a01eacc49f4c54332b486f7c",
+    "files": {
+      "report.json": {
+        "sha256": "58fda8d7fe331e04edeb094335bae57df35e9244113bc5de641de7fd45528457",
+        "bytes": 593815
+      },
+      "reference.json": {
+        "sha256": "1f71773b5b4c6ca4a79237603f699d57d0fef5f82f96c9e7c8a8207ca7d23757",
+        "bytes": 243725
+      },
+      "semantic-report.json": {
+        "sha256": "14af1e9b2d664da328cca70dd7f9c6cae0cbd9744748269f2307781b4d6c6695",
+        "bytes": 1288410
+      },
+      "python.json": {
+        "sha256": "712104e43ef7a13372b6a4b2f0a1b77270004b03f0fc12212bbbd20adfa3cb3a",
+        "bytes": 120926
+      }
+    }
+  },
+  "environment": {
+    "node": "26.13.1",
+    "python": "3.12.15",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "authorityDagRegression": {
+    "timeoutMs": 5000,
+    "state": "passed",
+    "cases": [
+      {
+        "caseId": "control/shared-authority-dag-human",
+        "inputSha256": "895d629c38b4c6c033218a8767f4b7baa0e60b3e958910ef900badc6b7004215",
+        "schemaValid": true,
+        "javascript": "semantic-valid",
+        "python": "semantic-valid",
+        "withinBudget": true,
+        "resources": 151,
+        "references": 508
+      },
+      {
+        "caseId": "control/shared-authority-dag-service",
+        "inputSha256": "550d0d749bb035d719f1b2268a86efbd4b9b3c5aae35dd618b07f727fb6f2392",
+        "schemaValid": true,
+        "javascript": "invalid",
+        "python": "invalid",
+        "withinBudget": true,
+        "resources": 151,
+        "references": 510
+      },
+      {
+        "caseId": "control/shared-authority-dag-cycle",
+        "inputSha256": "91337c05504ff6c1f31c6dfc0aad3a33e855b2bfd43cea59439278039f9610b1",
+        "schemaValid": true,
+        "javascript": "invalid",
+        "python": "invalid",
+        "withinBudget": true,
+        "resources": 151,
+        "references": 510
+      }
+    ]
+  },
+  "retainedObservations": {
+    "count": 254,
+    "reportSha256": "40647ce4fc7faee820ef80240725420058d17f8eb1cdc841ce53a60a783d94e7",
+    "unchanged": true
+  },
+  "newSemanticOperations": 257,
+  "repairPr178": {
+    "head": "7398ca31bb7589470db0833627407f71aff5c321",
+    "unchanged": true
+  },
+  "limitations": "Historical diagnostic/parser differences, unsupported cases, runtime limits and previous failed evidence are retained. The 5-second budget is a regression guard, not an SLA or performance comparison."
+}

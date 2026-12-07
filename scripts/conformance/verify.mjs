@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { corpus, verifyInputs, normalize } from './collect.mjs';
 
 const directory = process.argv[2];
+const snapshotDirectory = 'conformance/stable-core/evidence/authority-dag';
 assert(directory, 'Use: verify.mjs OUTPUT_DIRECTORY [--snapshot]');
 const report = JSON.parse(readFileSync(path.join(directory, 'report.json')));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -65,11 +66,22 @@ assert.equal(semantics.rules.schemaRefusalsSubstituted, 0);
 assert.deepEqual(semantics.subjectPins, report.semantic.subjectPins);
 for (const pin of semantics.subjectPins) assert.equal(sha(readFileSync(pin.file)), pin.sha256, pin.file);
 assert(semantics.observations.every(r => r.qualified && r.agreement));
+assert.equal(semantics.retainedObservations.count, 254);
+assert.equal(semantics.retainedObservations.unchanged, true);
+assert.equal(sha(readFileSync('conformance/stable-core/evidence/semantic-report.json')), semantics.retainedObservations.reportSha256);
+assert.equal(semantics.authorityDagRegression.state, 'passed');
+assert.equal(semantics.authorityDagRegression.timeoutMs, 5000);
+assert.equal(semantics.authorityDagRegression.cases.length, 3);
+for (const regression of semantics.authorityDagRegression.cases) {
+  assert.equal(regression.schemaValid, true); assert.equal(regression.withinBudget, true);
+  assert.equal(regression.javascript, regression.python);
+}
+
 if (process.argv.includes('--snapshot')) {
-  const snapshot = JSON.parse(readFileSync('conformance/stable-core/evidence/requalified-report.json'));
+  const snapshot = JSON.parse(readFileSync(path.join(snapshotDirectory, 'requalified-report.json')));
   const comparable = value => ({...value,producerRevision:'producer-ref-checked-separately',semanticReportSha256:'raw-semantic-bytes-checked-separately'});
   assert.deepEqual(comparable(report), comparable(snapshot), 'New collection differs: retain and explain, never overwrite the oracle');
-  const semanticSnapshot = JSON.parse(readFileSync('conformance/stable-core/evidence/semantic-report.json'));
+  const semanticSnapshot = JSON.parse(readFileSync(path.join(snapshotDirectory, 'semantic-report.json')));
   const semanticComparable = value => ({...value,producerRevision:'producer-ref-checked-separately'});
   assert.deepEqual(semanticComparable(semantics), semanticComparable(semanticSnapshot), 'Every raw semantic observation must replay, not merely its summary');
 }

@@ -1,5 +1,26 @@
 # Stable Core Qualification — NF-126
 
+**7 December follow-up: shared-authority DAG repair implemented; exact-head
+qualification and repeat review are pending.** The previous scoped qualification
+below did not cover this valid shared-branch input. Its evidence is retained.
+
+Both interpreters now cache completed actor results for one validation. The
+JavaScript DFS keeps a separate active set for cycle refusal; native Python
+uses iterative postorder completion. Shared subgraphs are evaluated once rather
+than once per path. Every branch still has to resolve to a human, and a service
+or a cycle cannot acquire authority through a cached positive branch. No cache
+or authority result survives a validation call.
+
+Three new controls use a 24-level shared DAG (55 actors): all-human leaves,
+a late service branch and a cycle. Real JS/Python child processes must complete
+within an external 5-second regression budget before the in-process corpus run.
+This is a bounded regression check, not an SLA or a comparative benchmark.
+All prior 254 semantic observations must remain exactly equal; the original
+corpus, schemas, locks, runtime limitations and PR #178 remain unchanged.
+Fresh evidence will be retained separately from the 6 December records.
+
+## Retained Qualification Of 6 December
+
 **Outcome: qualified-with-notes for the included source/static declaration scope.**
 NF-126's two technical blockers are closed on producer
 `036b74d8643413876f30637c79d5d561efec8e54`: all **19 checks passed**.

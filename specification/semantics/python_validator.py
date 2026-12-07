@@ -247,19 +247,37 @@ def validate_documents(documents, effective=False):
             if agent["number"] not in bridges:
                 report("NF-MISSING-BRIDGE", agent)
 
+    # Per-validation completed results, independent of the JS recursive walk.
+    # Explicit postorder frames bound shared-DAG work by actors and edges.
+    human_results = {}
+
     def human_authority(row):
-        pending = [(row, frozenset())]
+        if not row:
+            return False
+        pending, active = [(row, None)], set()
         while pending:
-            current, trail = pending.pop()
-            if not current or current["number"] in trail:
-                return False
+            current, children = pending.pop()
+            number = current["number"]
+            if number in human_results:
+                continue
+            if children is not None:
+                active.discard(number)
+                human_results[number] = all(child is not None and human_results.get(child["number"], False) for child in children)
+                continue
+            if number in active:
+                human_results[number] = False
+                continue
             value = current["value"]
             if value["kind"] == "human":
-                continue
-            if value["kind"] != "authority" or not value.get("representedBy"):
-                return False
-            pending.extend((single("actor", r["id"]), trail | {current["number"]}) for r in value["representedBy"])
-        return True
+                human_results[number] = True
+            elif value["kind"] != "authority" or not value.get("representedBy"):
+                human_results[number] = False
+            else:
+                children = [single("actor", r["id"]) for r in value["representedBy"]]
+                active.add(number)
+                pending.append((current, children))
+                pending.extend((child, None) for child in children if child is not None)
+        return human_results[row["number"]]
 
     for ref in references:
         if ref["definition"]["path"] == ["policies", "humanOverride", "authorities", "*"]:

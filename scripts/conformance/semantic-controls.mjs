@@ -170,5 +170,20 @@ export function semanticControls() {
     definitions.push({ ...structuredClone(active), id: 'active-' + agent.id, agentRef: agent.id });
   }
   add('control/all-agent-unscoped-selection', allEffective, 'semantic-valid', null, null, true);
+  // Review regression: 55 actors form a valid 24-level DAG with shared pairs.
+  // Traversing every path used to expand 50,331,647 authority/human visits.
+  for (const variant of ['human', 'service', 'cycle']) {
+    const docs = structuredClone(full), actors = value(docs, 'ActorSet').actors;
+    const refs = ids => ids.map(id => ({ kind: 'actor', id }));
+    actors.find(a => a.id === 'board').representedBy = refs(['layer-0-a', 'layer-0-b']);
+    for (let layer = 0; layer < 24; layer++) for (const suffix of ['a', 'b']) {
+      const targets = layer < 23 ? [`layer-${layer + 1}-a`, `layer-${layer + 1}-b`]
+        : variant === 'human' ? ['reviewer'] : ['reviewer', variant === 'service' ? 'service' : 'board'];
+      actors.push({ id: `layer-${layer}-${suffix}`, kind: 'authority', displayName: 'Shared authority',
+        description: 'Synthetic shared representation branches.', roles: ['reviewer'], responsibilities: ['Review.'], representedBy: refs(targets) });
+    }
+    add(`control/shared-authority-dag-${variant}`, docs, variant === 'human' ? 'semantic-valid' : 'invalid',
+      variant === 'human' ? null : 'NF-AUTHORITY-NOT-HUMAN');
+  }
   return cases;
 }

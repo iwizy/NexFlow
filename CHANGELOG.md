@@ -6,6 +6,8 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Cache completed actor authority results per validation in both static interpreters, avoiding exponential shared-DAG expansion while preserving every-branch human checks and cycle refusal.
+
 - Add independent source-level 1.0 static semantic interpreters and qualification for exact references, graph and declared authority rules; preserve prior unsupported and runtime boundaries.
 
 - Repair the isolated build installer: pinned glob 14.0.6, minimatch 11.0.10 and required path-scurry 3.0.3, retaining explicit parent-range provenance and package security gates.

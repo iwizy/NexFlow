@@ -41,7 +41,7 @@ jobs:
         run: |
           node scripts/interoperability-comparison-smoke.mjs
           node scripts/conformance/collect.mjs "$RUNNER_TEMP/nf126-python/bin/python" "$RUNNER_TEMP/nf126-evidence" --canonical
-          if test -f conformance/stable-core/evidence/requalified-report.json; then
+          if test -f conformance/stable-core/evidence/authority-dag/requalified-report.json; then
             node scripts/conformance/verify.mjs "$RUNNER_TEMP/nf126-evidence" --snapshot
           else
             node scripts/conformance/verify.mjs "$RUNNER_TEMP/nf126-evidence"

@@ -123,12 +123,23 @@ export function validateSources(sources, { effective = false } = {}) {
     bridges.set(target, row);
   }
   if (actorMode) for (const agent of byKind('agent')) if (!bridges.has(agent)) add('NF-MISSING-BRIDGE', agent);
-  function human(row, seen = new Set()) {
-    if (!row || seen.has(row)) return false;
-    if (row.value.kind === 'human') return true;
-    if (row.value.kind !== 'authority' || !row.value.representedBy?.length) return false;
-    const next = new Set(seen).add(row);
-    return row.value.representedBy.every(ref => human(one('actor', ref.id), next));
+  // Cache completed actors for this validation only. Shared DAG branches must
+  // not be expanded once per path; the active set still refuses back edges.
+  const humanResults = new Map(), humanActive = new Set();
+  function human(row) {
+    if (!row || humanActive.has(row)) return false;
+    if (humanResults.has(row)) return humanResults.get(row);
+    let result = false;
+    if (row.value.kind === 'human') result = true;
+    else if (row.value.kind === 'authority' && row.value.representedBy?.length) {
+      humanActive.add(row);
+      // Evaluate every representative, including branches after a bad one.
+      const branches = row.value.representedBy.map(ref => human(one('actor', ref.id)));
+      humanActive.delete(row);
+      result = branches.every(Boolean);
+    }
+    humanResults.set(row, result);
+    return result;
   }
   for (const ref of references.filter(r => r.rule.path.join('.') === 'policies.humanOverride.authorities.*')) {
     if (!actorMode) add('NF-AUTHORITY-ACTORSET-REQUIRED', { ...ref.row, path: ref.path });

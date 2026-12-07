@@ -28,13 +28,13 @@ const witnessExpectations = [
 function js(entry) {
   return validateSources(entry.documents.map(d => ({ source: d.source, text: JSON.stringify(d.value) })), { effective: entry.effective });
 }
-function native(python, entries) {
+function native(python, entries, timeout = 120000) {
   const env = Object.fromEntries(['PATH','SystemRoot','WINDIR','TEMP','TMP','TMPDIR','LANG','LC_ALL'].filter(k => process.env[k]).map(k => [k,process.env[k]]));
   const results = [];
   for (let i = 0; i < entries.length; i += 25) {
     const packet = entries.slice(i, i + 25).map(({ id, documents, effective }) => ({ id, documents, effective }));
     const run = spawnSync(python, ['-I', '-B', 'specification/semantics/python_validator.py'], {
-      cwd: root, encoding: 'utf8', input: JSON.stringify(packet), timeout: 120000, maxBuffer: 8 * 1024 * 1024,
+      cwd: root, encoding: 'utf8', input: JSON.stringify(packet), timeout, maxBuffer: 8 * 1024 * 1024,
       env: { ...env, PYTHONDONTWRITEBYTECODE: '1', PYTHONUTF8: '1' },
     });
     assert(!run.error, `Native case batch ${i} failed: ${run.error?.code}`); assert.equal(run.signal, null); assert.equal(run.status, 0, 'Native semantic interpreter must actually run'); assert.equal(run.stderr, '');
@@ -58,6 +58,36 @@ export function collectSemantics(python) {
     return { ...materialize(item), expected: 'invalid', code: expectation[1], path: expectation[2] };
   });
   const cases = [...witnesses, ...semanticControls()], before = sha256(JSON.stringify(cases));
+  // Run the shared-branch regressions in real child processes first: the old
+  // exponential JS walk must fail a bounded test rather than hang this collector.
+  const dagCases = cases.filter(c => c.id.startsWith('control/shared-authority-dag-'));
+  assert.equal(dagCases.length, 3);
+  const authorityDagRegression = { timeoutMs: 5000, state: 'passed', cases: [] };
+  const javascriptProbe = `import {readFileSync} from 'node:fs';
+    import {validateSources} from './specification/semantics/javascript.mjs';
+    const entry=JSON.parse(readFileSync(0,'utf8'));
+    process.stdout.write(JSON.stringify(validateSources(entry.documents.map(d=>({source:d.source,text:JSON.stringify(d.value)})),{effective:entry.effective})));`;
+  for (const entry of dagCases) {
+    const packet = JSON.stringify({ documents: entry.documents, effective: entry.effective });
+    const env = Object.fromEntries(['PATH','SystemRoot','WINDIR','TEMP','TMP','TMPDIR','LANG','LC_ALL'].filter(k => process.env[k]).map(k => [k,process.env[k]]));
+    const run = spawnSync(process.execPath, ['--input-type=module', '-e', javascriptProbe], {
+      cwd: root, encoding: 'utf8', input: packet, timeout: authorityDagRegression.timeoutMs, maxBuffer: 1024 * 1024, env,
+    });
+    assert(!run.error, entry.id + ': JS budget exceeded or process unavailable');
+    assert.equal(run.signal, null); assert.equal(run.status, 0); assert.equal(run.stderr, '');
+    const javascript = JSON.parse(run.stdout), pythonResult = native(python, [entry], authorityDagRegression.timeoutMs)[0];
+    for (const result of [javascript, pythonResult]) {
+      assert.equal(result.schemaValid, true); assert.equal(result.status, entry.expected);
+      const codes = result.diagnostics.map(d => d.code);
+      if (entry.code) assert(codes.includes(entry.code));
+      assert.equal(codes.includes('NF-GRAPH-CYCLE'), entry.id.endsWith('-cycle'));
+      assert.equal(result.executionAuthorized, false); assert.equal(result.runtime, 'not-run');
+    }
+    assert.deepEqual(javascript, pythonResult);
+    authorityDagRegression.cases.push({ caseId: entry.id, inputSha256: sha256(JSON.stringify(entry.documents)),
+      schemaValid: true, javascript: javascript.status, python: pythonResult.status, withinBudget: true,
+      resources: javascript.resources, references: javascript.references });
+  }
   const left = cases.map(js), right = native(python, cases);
   assert.deepEqual(cases.map(js), left, 'Reference must repeat without mutation');
   assert.deepEqual(native(python, cases), right, 'Native subject must repeat without mutation');
@@ -76,6 +106,11 @@ export function collectSemantics(python) {
     return { caseId: entry.id, inputSha256: sha256(JSON.stringify(entry.documents)), expected: { status: entry.expected, code: entry.code ?? null, path: entry.path ?? null },
       javascript: left[i], python: right[i], agreement: isDeepStrictEqual(left[i], right[i]), qualified: true };
   });
+  const priorBytes = readFileSync(path.join(root, 'conformance/stable-core/evidence/semantic-report.json'));
+  const prior = JSON.parse(priorBytes);
+  assert.equal(prior.observations.length, 254);
+  assert.deepEqual(observations.slice(0, prior.observations.length), prior.observations,
+    'The authority repair must preserve every previously qualified observation');
   const sentinel = structuredClone(cases.find(c => c.id === 'control/full-static-positive'));
   const task = sentinel.documents.find(d => d.value.kind === 'TaskSet').value.tasks[0];
   task.owner = 'private-sentinel'; task.description = 'PRIVATE_SENTINEL_NF126';
@@ -95,6 +130,8 @@ export function collectSemantics(python) {
       'Dynamic safety, approvals, revocation, provider eligibility and effects require a separately qualified enforcing host.'],
     rules: { resourceNamespaces: fields.resources.length, fieldSpecificReferencePaths: fields.references.length, baselineInventoryRows: baseline.semanticReferenceRows.length,
       requiredWitnesses: witnesses.length, additionalControls: cases.length - witnesses.length, schemaRefusalsSubstituted: 0 },
+    authorityDagRegression,
+    retainedObservations: { count: prior.observations.length, reportSha256: sha256(priorBytes), unchanged: true },
     repeatability: { javascript: true, python: true, reversedSourceOrder: true, inputMutation: 'none', redaction: 'passed' },
     observations };
 }

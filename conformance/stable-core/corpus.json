@@ -1,0 +1,4294 @@
+{
+  "formatVersion": "1",
+  "id": "nf-126-stable-core-v1",
+  "subjectRevision": "019f2afc1b327a600acde1f758d8ff3f3801981b",
+  "normativeSource": {
+    "path": "rfcs/RFC-0027-stable-core-contracts.md",
+    "sha256": "bb17d5189828db595b676d2f1169414cf7bfa181c181597204eae57f6618adaa"
+  },
+  "retainedCorpus": {
+    "path": "fixtures/interoperability/v1/corpus.json",
+    "sha256": "d080a4cf0cfc82a16d74b9b43f5d24b3f7949970b106b763f7922447f8af5439",
+    "cases": 447,
+    "scope": "0.1 source-bound evidence, not 1.0 qualification",
+    "report": "docs/0.8/nf-120-evidence/summary.json",
+    "reportSha256": "3f85da612008e31a8b66e5419b0ed0055a00089dea6d26ca865a5707b5d26fd1"
+  },
+  "sources": [
+    {
+      "path": "conformance/conformance-claim.schema.json",
+      "sha256": "c2357e0a4f16cc7edf6f36bc21ba0388de65a3c7d5d7cae16eaacd389c0c794e"
+    },
+    {
+      "path": "conformance/repository-validator-claim.yaml",
+      "sha256": "f553dab3be521b560b17b5bad1ce1589b3ec8273562fc796cbfc1c86d4ea396e"
+    },
+    {
+      "path": "examples/enterprise-team/agent-definitions.yaml",
+      "sha256": "ae6664121697cafcbe3edcb1f34ec8164ec3f4d4814e7ce33c51c5ea581bffb0"
+    },
+    {
+      "path": "examples/enterprise-team/agents.yaml",
+      "sha256": "8ec8e536104ce5281f46ceb8ae375f80fde19ed6093d4bb6df8babcd07fbe270"
+    },
+    {
+      "path": "examples/enterprise-team/capabilities.yaml",
+      "sha256": "25b04c8858c0f8f4fd3007313aff2fc2906efa6b23f920d858c5797992a1991a"
+    },
+    {
+      "path": "examples/enterprise-team/context.yaml",
+      "sha256": "ba17d2090250df79333f52d1edd18a412d3053f89e52989bb356e421dd0c49d8"
+    },
+    {
+      "path": "examples/enterprise-team/events.yaml",
+      "sha256": "7671d5ee5db1ee5def62a8e7a8d8982aef1e9e463ca9508b58ce594d1d45afb5"
+    },
+    {
+      "path": "examples/enterprise-team/extensions.yaml",
+      "sha256": "a7f4c67e0e0ea30bc8f5bc2fb1f4c8f1efdc219a4527974c29408f0cae9cf383"
+    },
+    {
+      "path": "examples/enterprise-team/handoffs.yaml",
+      "sha256": "e869900ae875498c37a3acad0a1dab6b231699c194f8ebff4498c7b8c1d444eb"
+    },
+    {
+      "path": "examples/enterprise-team/memory.yaml",
+      "sha256": "8fa849e899f40ab1bbe695beab618a77b2af88c42124a21977194295c19a8890"
+    },
+    {
+      "path": "examples/enterprise-team/model-profiles.yaml",
+      "sha256": "b9ae52d12cd5ad9ab687cd4188f61a19dd57d7a52c2207b92c762d608d4a0f2b"
+    },
+    {
+      "path": "examples/enterprise-team/permissions.yaml",
+      "sha256": "7c56997c444a494c6fe07be3800dec47ead589d7dc301cdd37005669f3e7d214"
+    },
+    {
+      "path": "examples/enterprise-team/project.yaml",
+      "sha256": "c4a9131240675a9a7e035d779ccd3431920637702650c3c629fae3f120479110"
+    },
+    {
+      "path": "examples/enterprise-team/prompt-sets.yaml",
+      "sha256": "17b64c2c8eceb7c9799c854176aefb60ce7ef865fd4e1a95799ec0bacd96d793"
+    },
+    {
+      "path": "examples/enterprise-team/providers.yaml",
+      "sha256": "9b3dc07b8b1ea30314ec0d049a4c2905141d45e41d8d57129d5da07b05771e47"
+    },
+    {
+      "path": "examples/enterprise-team/retrieval-profiles.yaml",
+      "sha256": "af09798f3ee088c2b01d9d9722b45b2980891f7f6f1b90d58e5bd37f7d98dd1f"
+    },
+    {
+      "path": "examples/enterprise-team/tasks.yaml",
+      "sha256": "21fb4b4532c5c759ea50a26eabca218ad3fd7db2adf95c79d8b014cfdfa5a5b6"
+    },
+    {
+      "path": "examples/enterprise-team/workflow.yaml",
+      "sha256": "0a595b142f8146875afc64b41a19c075937e6d9de85a9d5ba8cc49086ed68303"
+    },
+    {
+      "path": "examples/minimal-team/actors.yaml",
+      "sha256": "b15ada86e692fdd7a9b609330ecae11b92f8213e83040897743051372a3e2a98"
+    },
+    {
+      "path": "examples/minimal-team/agents.yaml",
+      "sha256": "efb3e6b660c37fdeeb732d6fc45a8521ed1b9305c518ff996771d2a95df53433"
+    },
+    {
+      "path": "examples/minimal-team/project.yaml",
+      "sha256": "9378f343486172dcd8758fba5ac8a311697d806032f319b0c4bd8654f0c5cc56"
+    },
+    {
+      "path": "examples/open-source-maintainer/agent-definitions.yaml",
+      "sha256": "67d7ef8edac5dcc70419e78addbad62836f8abf489f00350594c4a6dac6737f5"
+    },
+    {
+      "path": "examples/open-source-maintainer/agents.yaml",
+      "sha256": "887b329689b021efe39347a28e126f3175287d9d6a42e3979e26e5e1c4dc24ea"
+    },
+    {
+      "path": "examples/open-source-maintainer/capabilities.yaml",
+      "sha256": "9cd197468f204f67fea14399ae1d5be7be285272879a05f622f18c9baf3a0869"
+    },
+    {
+      "path": "examples/open-source-maintainer/context.yaml",
+      "sha256": "351473c0b5d0de14ae65c1b6ccf1744417a08eca38abb92c73a900388dc059d7"
+    },
+    {
+      "path": "examples/open-source-maintainer/events.yaml",
+      "sha256": "99c6619954f425bdcf36a243cd935e3d2d2a1cba4cc51c0055a841cb13d9989c"
+    },
+    {
+      "path": "examples/open-source-maintainer/extensions.yaml",
+      "sha256": "4d30dcebe4488cb245a31688630adda603f0f133a427e5824529c96f8d4fd2b9"
+    },
+    {
+      "path": "examples/open-source-maintainer/handoffs.yaml",
+      "sha256": "c1b68290899570d478edbb72cf0fd54537e24497e678226be920d32bb4306b56"
+    },
+    {
+      "path": "examples/open-source-maintainer/memory.yaml",
+      "sha256": "0c73110a536f2779401d73a12c6951fb3a3f6e0d51ce97dc4ecb72d04a2ac382"
+    },
+    {
+      "path": "examples/open-source-maintainer/model-profiles.yaml",
+      "sha256": "5a85acb5ee84f98a1e07fc7b18487dea905612ba17109a5e70edcd68c7bdbe9e"
+    },
+    {
+      "path": "examples/open-source-maintainer/permissions.yaml",
+      "sha256": "070ab68e0fff64bef22fb71aaea632c791a2ee2d6b2aa1b06d44c6b579ca0fe2"
+    },
+    {
+      "path": "examples/open-source-maintainer/project.yaml",
+      "sha256": "3a6be3835634e05da819dda993d94cbb7f6b9c11cd0bdfb4bb7a5f3dc4a91a09"
+    },
+    {
+      "path": "examples/open-source-maintainer/prompt-sets.yaml",
+      "sha256": "e6b6870c02776cb467f9453babdac3b104efa2fff4922ef60c00e644b51836a2"
+    },
+    {
+      "path": "examples/open-source-maintainer/providers.yaml",
+      "sha256": "855e3b334bd3ca72df73f8300ee4c345d8b891c614b76955245f18bd0b7ed937"
+    },
+    {
+      "path": "examples/open-source-maintainer/retrieval-profiles.yaml",
+      "sha256": "85407d3bbc0da72d4edf654384d4a95b4055ae90fd6309f1b9e548cb5dd04d0f"
+    },
+    {
+      "path": "examples/open-source-maintainer/tasks.yaml",
+      "sha256": "1eb51f0729dae9eb4cdbb7e64b31ce21a8de205939991b96915aa69eb111fdb2"
+    },
+    {
+      "path": "examples/open-source-maintainer/workflow.yaml",
+      "sha256": "53b6adf982d37f74532acb4ae1bbcf63b122df83b13a96011d890651ada06dfb"
+    },
+    {
+      "path": "examples/product-delivery-team/agent-definitions.yaml",
+      "sha256": "fa626fc526649dc1259c3388a0d65fbab702b9024ce790efabbf71ab0749e38f"
+    },
+    {
+      "path": "examples/product-delivery-team/agents.yaml",
+      "sha256": "bd2dbdf75c2adb7ef95e74a3f1d82043e8f1025996f23b46ef246d90281d7b07"
+    },
+    {
+      "path": "examples/product-delivery-team/capabilities.yaml",
+      "sha256": "aea496438ab8cf2272cc3825c7a500bb271928fe0e466f44c63c11e650efe891"
+    },
+    {
+      "path": "examples/product-delivery-team/context.yaml",
+      "sha256": "9ac1a946849fbe76423f43f305012c98607b0caef82aa82535f9c7bab7985340"
+    },
+    {
+      "path": "examples/product-delivery-team/events.yaml",
+      "sha256": "d2aad69f024e84f0dd5a6882a5915db3e5226bd010781e50d91119b993e56b31"
+    },
+    {
+      "path": "examples/product-delivery-team/extensions.yaml",
+      "sha256": "e178ea1a077f80e2f6eae396180821de562ac36950dfaabfcbac6223b655a7ce"
+    },
+    {
+      "path": "examples/product-delivery-team/handoffs.yaml",
+      "sha256": "a2fc92f244070ee618be6db4194b23b30f5bd253cae7f07093772463767c6630"
+    },
+    {
+      "path": "examples/product-delivery-team/memory.yaml",
+      "sha256": "cef7a2cedc8702f03c30f0823303845efbfa05fd121f9537aeb264b768550607"
+    },
+    {
+      "path": "examples/product-delivery-team/model-profiles.yaml",
+      "sha256": "57bd49423426ef98efa2ffd20a1c7fb20ff96b6f590914e82a35f7c45c02d073"
+    },
+    {
+      "path": "examples/product-delivery-team/permissions.yaml",
+      "sha256": "fca714c58f1db719d504ad7cbd61f69592386e3fa96ce5d05d191922b2a9e5af"
+    },
+    {
+      "path": "examples/product-delivery-team/project.yaml",
+      "sha256": "2fa38effb2c0bbc31d9a65aba29d55a223542b1257a46751d2e92e8ee78c7483"
+    },
+    {
+      "path": "examples/product-delivery-team/prompt-sets.yaml",
+      "sha256": "1f69ebfd8cb535b55db47522c0fc1e83c81256e885b221de73da1fddc60f59f6"
+    },
+    {
+      "path": "examples/product-delivery-team/providers.yaml",
+      "sha256": "37ab888b3ba7d1cdc32964cdc62d161fcdcd59fdef897ab22cebdba487ba569e"
+    },
+    {
+      "path": "examples/product-delivery-team/retrieval-profiles.yaml",
+      "sha256": "422f44e5ab42aaa5fbbb47ca12e21930bd1cbb365700e8a7c7411e691ab52f1c"
+    },
+    {
+      "path": "examples/product-delivery-team/tasks.yaml",
+      "sha256": "f7e6e529746fa04b34b1d2fc13a09fc8d119824fe1499fe8883bbc4f71960e49"
+    },
+    {
+      "path": "examples/product-delivery-team/workflow.yaml",
+      "sha256": "19c292f045ce72a8595bc18b32d42666db2641278eee8386457949e47926818b"
+    },
+    {
+      "path": "examples/research-lab/agent-definitions.yaml",
+      "sha256": "1d590f708a2391f758a2dcdf7fe7b2d6b790de2886bdfb56604fe2d4b6009ad0"
+    },
+    {
+      "path": "examples/research-lab/agents.yaml",
+      "sha256": "d8be2c72deac164a8742495ea3f6da9997752616f89d0072c05de70765a35c26"
+    },
+    {
+      "path": "examples/research-lab/capabilities.yaml",
+      "sha256": "39f74db9ebf80e6f1038a9beeb68dda33abc0334ab84df944847a66021808b7c"
+    },
+    {
+      "path": "examples/research-lab/context.yaml",
+      "sha256": "9d58997c758212db99e9213dd0c6b6b7b7a5d2cbd681588774cc1fa46f84dc02"
+    },
+    {
+      "path": "examples/research-lab/events.yaml",
+      "sha256": "8c33d1559bede3cf312da0bbb02137adb3083bb1fdaa469ce7d3968876713221"
+    },
+    {
+      "path": "examples/research-lab/extensions.yaml",
+      "sha256": "eff2f1e77524bab81b65164602b021c23c7fa1b8ecf358ad4143726cab4c34ca"
+    },
+    {
+      "path": "examples/research-lab/handoffs.yaml",
+      "sha256": "21cb8f0dff9ccf736d42a0ef02b3c202728644a22d2d5b53c946f33225bd5709"
+    },
+    {
+      "path": "examples/research-lab/memory.yaml",
+      "sha256": "9139b4ff541b845de16262450064a18a8160a8685fe7d39d1cc9504f21f66130"
+    },
+    {
+      "path": "examples/research-lab/model-profiles.yaml",
+      "sha256": "e1d79ab8182c7d6bdf3cc780baab2389f3449383457bfaa271e83653bf504128"
+    },
+    {
+      "path": "examples/research-lab/permissions.yaml",
+      "sha256": "96d04c60631832360bab393e960d7ffecd8256ebc9623b7c30dcf76959573b5f"
+    },
+    {
+      "path": "examples/research-lab/project.yaml",
+      "sha256": "bb4b82b1e02e9846aa1a6f0b1d79c234231204b1e637236ad5067c1255c20125"
+    },
+    {
+      "path": "examples/research-lab/prompt-sets.yaml",
+      "sha256": "61fc6489d6920c50f30e213a2683a7f46d9b7487a23a93e51c7bbb176f1bc821"
+    },
+    {
+      "path": "examples/research-lab/providers.yaml",
+      "sha256": "4634bce912c5a0bf20bfde7cd8f33e92436305930fc3c4743be771f2304d2aac"
+    },
+    {
+      "path": "examples/research-lab/retrieval-profiles.yaml",
+      "sha256": "7edb1340f648d372bace4c33a6ed957d8c9385bc46be82986e77ea3c21070a05"
+    },
+    {
+      "path": "examples/research-lab/tasks.yaml",
+      "sha256": "e7b06b71f8828589883b0c2b2a1cd246c7229d412724e88da2e4d3e6c6921553"
+    },
+    {
+      "path": "examples/research-lab/workflow.yaml",
+      "sha256": "1bf977e1dc48c9b183fe5956eaa4d90936409c7e17f2a8065184e19adfc9df60"
+    },
+    {
+      "path": "examples/software-team/agent-definitions.yaml",
+      "sha256": "de26b7cf43a99fca353a6ba540e8bcfc3afeac98cff33b63498de810eed288a3"
+    },
+    {
+      "path": "examples/software-team/agents.yaml",
+      "sha256": "802775391f9b991149491ceb96d5fa919224cb804e4a60d8d29a3aa270d10936"
+    },
+    {
+      "path": "examples/software-team/capabilities.yaml",
+      "sha256": "856a8e71f013a558155ea4732cabaa2ad900c0bbb6281aae41041ac26f48ad35"
+    },
+    {
+      "path": "examples/software-team/context.yaml",
+      "sha256": "48063a5e8f233e109ec945e37370af0a8b41f8426d98c5110b4c26a969596833"
+    },
+    {
+      "path": "examples/software-team/events.yaml",
+      "sha256": "0699c370ef3bc1fcab8900cf55be57a2dacf350920ca45fec1c7e5ee1e953d4f"
+    },
+    {
+      "path": "examples/software-team/extensions.yaml",
+      "sha256": "bfde6db7b38dd0fe0daf9d5aae9ad7298b786fd20c9eeb37db00df9f07f0bf1a"
+    },
+    {
+      "path": "examples/software-team/handoffs.yaml",
+      "sha256": "84f28e190d52143c519896a7cbe209f4bd2a9ff8ec3bbe5609c06522c15a8f06"
+    },
+    {
+      "path": "examples/software-team/memory.yaml",
+      "sha256": "1f3b35757ca3685126a9e29bbde0f1e34694147cac52f598996f71ff5fadcfcb"
+    },
+    {
+      "path": "examples/software-team/model-profiles.yaml",
+      "sha256": "e1d16dff14349f7c3997ce884ebe5d5be7c1361d2122a64465a17ac0282a5b51"
+    },
+    {
+      "path": "examples/software-team/permissions.yaml",
+      "sha256": "adf8a6fad711dd30dd1632d07d9ce7d1fe0875e9c2c5f5778b0849992d5b3687"
+    },
+    {
+      "path": "examples/software-team/project.yaml",
+      "sha256": "abe42bb25e2682cd1724f3c60151d127015b3f349a15d8480bad4e40a168bed1"
+    },
+    {
+      "path": "examples/software-team/prompt-sets.yaml",
+      "sha256": "30875f43ec7e710b3f85670f11c7df5c6d7df07daf50012a2f4a0b7db539e6a6"
+    },
+    {
+      "path": "examples/software-team/providers.yaml",
+      "sha256": "96526260fbb4d8bf1353ad2f1dfc1f4a48a157d05a237a3c59931bae030af866"
+    },
+    {
+      "path": "examples/software-team/retrieval-profiles.yaml",
+      "sha256": "443d4b68de3e2302d98f63127dc85f808e166697ac79e0b8cebc0033b5a5c567"
+    },
+    {
+      "path": "examples/software-team/tasks.yaml",
+      "sha256": "45636e5a18594529f86f8e5c0ff8f845df5d4267b13b79d90da8d17fdf28a7e6"
+    },
+    {
+      "path": "examples/software-team/workflow.yaml",
+      "sha256": "3750bdbd5533d807261164cdd45d023b81e74b5f83aa7396559106f37ee81fae"
+    },
+    {
+      "path": "examples/solo-developer/actors.yaml",
+      "sha256": "836e4233f3ebfbcae58b4f940d3a880791df625a3625ce1fb853eae3c8657671"
+    },
+    {
+      "path": "examples/solo-developer/agents.yaml",
+      "sha256": "3a5181b0a9dba29df263b0b71a560579b1d788e941ae7eff2d56fe82e4906db3"
+    },
+    {
+      "path": "examples/solo-developer/capabilities.yaml",
+      "sha256": "135255cd8d601f175ec8a8e40a5d7e531ee3c4eb1e5db03bc64415a9e2ffe1fe"
+    },
+    {
+      "path": "examples/solo-developer/context.yaml",
+      "sha256": "5c3e867971c6c199856c5f5da8e1a160bccb2fc5fe71b53d91542e6636a6c7b2"
+    },
+    {
+      "path": "examples/solo-developer/events.yaml",
+      "sha256": "c4605096bcd6271b82e2d23b0f6242f632e68a6c53144ab2d31fa7915e0ceed3"
+    },
+    {
+      "path": "examples/solo-developer/handoffs.yaml",
+      "sha256": "50129417ca79431e24f9ab7c95871d3028ccafde75f912e0eb8ad1cce36b622b"
+    },
+    {
+      "path": "examples/solo-developer/permissions.yaml",
+      "sha256": "cf7df45a25e715dcd78410ba152afde92d1c30634b518d792f929da6621e5579"
+    },
+    {
+      "path": "examples/solo-developer/project.yaml",
+      "sha256": "9049e7272c5de05697a5cb1f3e90646aa17c7d9084bc3cb1201ec873c31c612d"
+    },
+    {
+      "path": "examples/solo-developer/tasks.yaml",
+      "sha256": "f7850fe5709960f049fa8451cd118cf62250b0977fdd0617f6a82f1c290765f0"
+    },
+    {
+      "path": "examples/solo-developer/workflow.yaml",
+      "sha256": "1e1d7310c900ed2678bb115fbaa01443d5b51a9f819f9a96cfe69805f34410ee"
+    },
+    {
+      "path": "examples/startup-team/agent-definitions.yaml",
+      "sha256": "c13fb11e3eb340e5f63554315fa6c08d1ccd64763cd1da8f2a69d7a49dea02a6"
+    },
+    {
+      "path": "examples/startup-team/agents.yaml",
+      "sha256": "a2390e901d47520db65b7916fce6f7a4788bdad50fc5c5ef0f7ff26032271387"
+    },
+    {
+      "path": "examples/startup-team/capabilities.yaml",
+      "sha256": "263946e1780ac2bb052a070a1587ab7585c59b7bcd02651e53b01e7701b0671a"
+    },
+    {
+      "path": "examples/startup-team/context.yaml",
+      "sha256": "31f678b1f646e3f6f3afa02b7c2a01d00aa7001b38696cba3614d33736424586"
+    },
+    {
+      "path": "examples/startup-team/events.yaml",
+      "sha256": "eb90bba402f2780ef9564814bc46ae6d479e8080aaff625f3483bd443452e609"
+    },
+    {
+      "path": "examples/startup-team/extensions.yaml",
+      "sha256": "ca72707bde5ea39b10a64959a2ae0509aff63e4303d2911bf3e448c05cdb4a63"
+    },
+    {
+      "path": "examples/startup-team/handoffs.yaml",
+      "sha256": "7d20f574d27336226cf4fa3f9e36d3f53fec7b2c6e9ea18d1485046106978f6a"
+    },
+    {
+      "path": "examples/startup-team/memory.yaml",
+      "sha256": "c2e724ce937744aa16e6fbaf370a6c9fee7ce41f8b3881d6921a689cb0d14743"
+    },
+    {
+      "path": "examples/startup-team/model-profiles.yaml",
+      "sha256": "6b37395bb0683eb688a4709e88279587253e9c212f62e96e1f7fbc51fe62c70f"
+    },
+    {
+      "path": "examples/startup-team/permissions.yaml",
+      "sha256": "7a6d63a0e9c8dc1160950a9da580ccb6f650d5eb0c92f8f48f2b3104f4ff658d"
+    },
+    {
+      "path": "examples/startup-team/project.yaml",
+      "sha256": "0b9f441a0a554de722c50f5f140e2b7592c9861d6905e0ca9721fda54c921237"
+    },
+    {
+      "path": "examples/startup-team/prompt-sets.yaml",
+      "sha256": "e13c0b563c683e88b79b6fc42c32a055c97cf7edcddc18d966210deaa037ba04"
+    },
+    {
+      "path": "examples/startup-team/providers.yaml",
+      "sha256": "e99a6e3bd24c159603e9a0ac8d3c7e5e6043ffb2ad3e367d5cb7ce58443edb04"
+    },
+    {
+      "path": "examples/startup-team/retrieval-profiles.yaml",
+      "sha256": "8439aac349def59c1d1f02125bba91c75e4e976fd220fa9d836f5de399e95c65"
+    },
+    {
+      "path": "examples/startup-team/tasks.yaml",
+      "sha256": "6bd7d6d499caaf08a61912abdf573d9f93ce332484f44ae7f375b6123cddd544"
+    },
+    {
+      "path": "examples/startup-team/workflow.yaml",
+      "sha256": "90ec42dee97b3a314b96e11816e91d7888ea24a8b04fa19a1cb774dade5b110f"
+    },
+    {
+      "path": "fixtures/interoperability/v1/supplemental.json",
+      "sha256": "125e16bfdef7176b168895343f78609c18fe2e2bf5ca08c026996f557575196c"
+    },
+    {
+      "path": "fixtures/specification/1.0/migration.json",
+      "sha256": "7d02ef68d7863d08f85d1a3eb0266125927cac9b4ed0f2050a08b334b92be045"
+    },
+    {
+      "path": "packages/cli/package.json",
+      "sha256": "99718f35229579e55afd81208b0467833e9c52005d2746d6af235f1362665ce6"
+    },
+    {
+      "path": "packages/validation/package.json",
+      "sha256": "feeb986a253aa5a17d0b4dee4a76adbeb2fb9f668aa69e7441ef521c80f89079"
+    },
+    {
+      "path": "packages/validation/schema-snapshot.json",
+      "sha256": "be5ff8d8d32f1fa099e253da8472c749c67cb6fd12786cda28263fa05b633d85"
+    },
+    {
+      "path": "rfcs/RFC-0026-stable-version-support-and-compatibility.md",
+      "sha256": "d78141c3e867c67b344df192449987a5c731c3dc76a58f9bd7ad743c4241b9b7"
+    },
+    {
+      "path": "specification/1.0/index.json",
+      "sha256": "8e4dfe11cc3cd49f923b2e4f3f7d242f7b693ec7317395cd32a347af61741909"
+    }
+  ],
+  "cases": [
+    {
+      "id": "schema/0.1/examples/enterprise-team/agent-definitions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/agent-definitions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/agent-definitions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/agent-definitions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/capabilities.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/capabilities.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/capabilities.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/capabilities.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/context.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/context.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/context.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/context.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/events.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/events.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/events.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/events.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/extensions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/extensions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/extensions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/extensions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/handoffs.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/handoffs.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/handoffs.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/handoffs.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/memory.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/memory.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/memory.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/memory.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/model-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/model-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/model-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/model-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/permissions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/permissions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/permissions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/permissions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/prompt-sets.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/prompt-sets.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/prompt-sets.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/prompt-sets.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/providers.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/providers.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/providers.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/providers.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/retrieval-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/retrieval-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/retrieval-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/retrieval-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/tasks.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/tasks.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/tasks.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/tasks.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/enterprise-team/workflow.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/workflow.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/enterprise-team/workflow.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/workflow.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/minimal-team/actors.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/minimal-team/actors.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/minimal-team/actors.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/minimal-team/actors.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/minimal-team/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/minimal-team/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/minimal-team/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/minimal-team/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/minimal-team/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/minimal-team/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/minimal-team/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/minimal-team/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/agent-definitions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/agent-definitions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/agent-definitions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/agent-definitions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/capabilities.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/capabilities.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/capabilities.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/capabilities.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/context.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/context.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/context.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/context.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/events.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/events.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/events.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/events.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/extensions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/extensions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/extensions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/extensions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/handoffs.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/handoffs.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/handoffs.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/handoffs.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/memory.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/memory.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/memory.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/memory.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/model-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/model-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/model-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/model-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/permissions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/permissions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/permissions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/permissions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/prompt-sets.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/prompt-sets.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/prompt-sets.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/prompt-sets.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/providers.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/providers.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/providers.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/providers.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/retrieval-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/retrieval-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/retrieval-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/retrieval-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/tasks.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/tasks.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/tasks.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/tasks.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/open-source-maintainer/workflow.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/open-source-maintainer/workflow.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/open-source-maintainer/workflow.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/open-source-maintainer/workflow.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/agent-definitions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/agent-definitions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/agent-definitions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/agent-definitions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/capabilities.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/capabilities.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/capabilities.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/capabilities.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/context.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/context.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/context.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/context.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/events.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/events.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/events.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/events.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/extensions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/extensions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/extensions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/extensions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/handoffs.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/handoffs.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/handoffs.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/handoffs.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/memory.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/memory.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/memory.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/memory.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/model-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/model-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/model-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/model-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/permissions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/permissions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/permissions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/permissions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/prompt-sets.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/prompt-sets.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/prompt-sets.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/prompt-sets.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/providers.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/providers.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/providers.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/providers.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/retrieval-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/retrieval-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/retrieval-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/retrieval-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/tasks.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/tasks.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/tasks.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/tasks.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/product-delivery-team/workflow.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/product-delivery-team/workflow.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/product-delivery-team/workflow.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/product-delivery-team/workflow.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/agent-definitions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/agent-definitions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/agent-definitions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/agent-definitions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/capabilities.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/capabilities.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/capabilities.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/capabilities.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/context.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/context.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/context.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/context.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/events.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/events.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/events.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/events.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/extensions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/extensions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/extensions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/extensions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/handoffs.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/handoffs.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/handoffs.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/handoffs.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/memory.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/memory.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/memory.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/memory.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/model-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/model-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/model-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/model-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/permissions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/permissions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/permissions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/permissions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/prompt-sets.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/prompt-sets.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/prompt-sets.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/prompt-sets.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/providers.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/providers.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/providers.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/providers.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/retrieval-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/retrieval-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/retrieval-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/retrieval-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/tasks.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/tasks.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/tasks.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/tasks.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/research-lab/workflow.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/research-lab/workflow.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/research-lab/workflow.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/research-lab/workflow.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/agent-definitions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/agent-definitions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/agent-definitions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/agent-definitions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/capabilities.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/capabilities.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/capabilities.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/capabilities.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/context.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/context.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/context.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/context.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/events.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/events.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/events.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/events.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/extensions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/extensions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/extensions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/extensions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/handoffs.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/handoffs.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/handoffs.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/handoffs.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/memory.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/memory.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/memory.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/memory.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/model-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/model-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/model-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/model-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/permissions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/permissions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/permissions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/permissions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/prompt-sets.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/prompt-sets.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/prompt-sets.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/prompt-sets.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/providers.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/providers.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/providers.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/providers.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/retrieval-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/retrieval-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/retrieval-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/retrieval-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/tasks.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/tasks.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/tasks.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/tasks.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/software-team/workflow.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/workflow.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/software-team/workflow.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/workflow.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/solo-developer/actors.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/solo-developer/actors.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/solo-developer/actors.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/solo-developer/actors.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/solo-developer/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/solo-developer/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/solo-developer/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/solo-developer/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/solo-developer/capabilities.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/solo-developer/capabilities.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/solo-developer/capabilities.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/solo-developer/capabilities.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/solo-developer/context.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/solo-developer/context.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/solo-developer/context.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/solo-developer/context.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/solo-developer/events.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/solo-developer/events.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/solo-developer/events.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/solo-developer/events.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/solo-developer/handoffs.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/solo-developer/handoffs.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/solo-developer/handoffs.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/solo-developer/handoffs.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/solo-developer/permissions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/solo-developer/permissions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/solo-developer/permissions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/solo-developer/permissions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/solo-developer/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/solo-developer/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/solo-developer/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/solo-developer/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/solo-developer/tasks.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/solo-developer/tasks.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/solo-developer/tasks.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/solo-developer/tasks.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/solo-developer/workflow.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/solo-developer/workflow.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/solo-developer/workflow.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/solo-developer/workflow.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/agent-definitions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/agent-definitions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/agent-definitions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/agent-definitions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/capabilities.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/capabilities.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/capabilities.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/capabilities.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/context.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/context.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/context.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/context.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/events.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/events.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/events.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/events.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/extensions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/extensions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/extensions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/extensions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/handoffs.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/handoffs.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/handoffs.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/handoffs.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/memory.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/memory.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/memory.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/memory.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/model-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/model-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/model-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/model-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/permissions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/permissions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/permissions.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/permissions.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/prompt-sets.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/prompt-sets.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/prompt-sets.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/prompt-sets.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/providers.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/providers.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/providers.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/providers.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/retrieval-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/retrieval-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/retrieval-profiles.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/retrieval-profiles.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/tasks.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/tasks.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/tasks.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/tasks.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/0.1/examples/startup-team/workflow.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/startup-team/workflow.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "schema/1.0/examples/startup-team/workflow.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/startup-team/workflow.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "required/0.1/ActorSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/minimal-team/actors.yaml",
+      "removeRootField": "actors",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/ActorSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/minimal-team/actors.yaml",
+      "removeRootField": "actors",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/AgentDefinitionSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/agent-definitions.yaml",
+      "removeRootField": "agentDefinitions",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/AgentDefinitionSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/agent-definitions.yaml",
+      "removeRootField": "agentDefinitions",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/AgentSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/agents.yaml",
+      "removeRootField": "agents",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/AgentSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/agents.yaml",
+      "removeRootField": "agents",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/CapabilitySet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/capabilities.yaml",
+      "removeRootField": "capabilities",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/CapabilitySet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/capabilities.yaml",
+      "removeRootField": "capabilities",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/ContextSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/context.yaml",
+      "removeRootField": "contextSources",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/ContextSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/context.yaml",
+      "removeRootField": "contextSources",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/EventSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/events.yaml",
+      "removeRootField": "events",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/EventSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/events.yaml",
+      "removeRootField": "events",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/ExtensionSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/extensions.yaml",
+      "removeRootField": "extensions",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/ExtensionSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/extensions.yaml",
+      "removeRootField": "extensions",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/HandoffSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/handoffs.yaml",
+      "removeRootField": "handoffs",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/HandoffSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/handoffs.yaml",
+      "removeRootField": "handoffs",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/MemorySet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/memory.yaml",
+      "removeRootField": "memoryScopes",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/MemorySet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/memory.yaml",
+      "removeRootField": "memoryScopes",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/ModelProfileSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/model-profiles.yaml",
+      "removeRootField": "modelProfiles",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/ModelProfileSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/model-profiles.yaml",
+      "removeRootField": "modelProfiles",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/PermissionSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/permissions.yaml",
+      "removeRootField": "permissions",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/PermissionSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/permissions.yaml",
+      "removeRootField": "permissions",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/Project",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/project.yaml",
+      "removeRootField": "project",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/Project",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/project.yaml",
+      "removeRootField": "project",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/PromptSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/prompt-sets.yaml",
+      "removeRootField": "promptSets",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/PromptSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/prompt-sets.yaml",
+      "removeRootField": "promptSets",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/ProviderSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/providers.yaml",
+      "removeRootField": "providers",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/ProviderSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/providers.yaml",
+      "removeRootField": "providers",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/RetrievalProfileSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/retrieval-profiles.yaml",
+      "removeRootField": "retrievalProfiles",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/RetrievalProfileSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/retrieval-profiles.yaml",
+      "removeRootField": "retrievalProfiles",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/TaskSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/tasks.yaml",
+      "removeRootField": "tasks",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/TaskSet",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/tasks.yaml",
+      "removeRootField": "tasks",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/0.1/Workflow",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/enterprise-team/workflow.yaml",
+      "removeRootField": "workflow",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "required/1.0/Workflow",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/enterprise-team/workflow.yaml",
+      "removeRootField": "workflow",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "compatibility-schema/0.1/provider-features-before",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "provider-features-before",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/1.0/provider-features-before",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "provider-features-before",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/0.1/provider-features-after",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "provider-features-after",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/1.0/provider-features-after",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "provider-features-after",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/0.1/provider-features-conflict",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "provider-features-conflict",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "compatibility-schema/1.0/provider-features-conflict",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "provider-features-conflict",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "compatibility-schema/0.1/training-use-before",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "training-use-before",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/1.0/training-use-before",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "training-use-before",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/0.1/training-use-after",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "training-use-after",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/1.0/training-use-after",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "training-use-after",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/0.1/training-use-conflict",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "training-use-conflict",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "compatibility-schema/1.0/training-use-conflict",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "training-use-conflict",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "compatibility-schema/0.1/workflow-hint-before",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "workflow-hint-before",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/1.0/workflow-hint-before",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "workflow-hint-before",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/0.1/workflow-hint-after",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "workflow-hint-after",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/1.0/workflow-hint-after",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "workflow-hint-after",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/0.1/workflow-hint-conflict",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "workflow-hint-conflict",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "compatibility-schema/1.0/workflow-hint-conflict",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "workflow-hint-conflict",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "compatibility-schema/0.1/approval-target-before",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "approval-target-before",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/1.0/approval-target-before",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "approval-target-before",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/0.1/approval-target-after",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "approval-target-after",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/1.0/approval-target-after",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "approval-target-after",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/0.1/approval-target-conflict",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "approval-target-conflict",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "compatibility-schema/1.0/approval-target-conflict",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "approval-target-conflict",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "compatibility-schema/0.1/credential-policy-opaque-before",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "credential-policy-opaque-before",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "compatibility-schema/1.0/credential-policy-opaque-before",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "credential-policy-opaque-before",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "compatibility-schema/0.1/credential-policy-deny-after",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "credential-policy-deny-after",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/1.0/credential-policy-deny-after",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "credential-policy-deny-after",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "compatibility-schema/0.1/credential-policy-allow-conflict",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "supplementalId": "credential-policy-allow-conflict",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "compatibility-schema/1.0/credential-policy-allow-conflict",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "supplementalId": "credential-policy-allow-conflict",
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "semantic/owner-unresolved",
+      "profile": "semantic",
+      "dialect": "1.0",
+      "slices": [
+        "S2"
+      ],
+      "assembly": [
+        "examples/software-team/agent-definitions.yaml",
+        "examples/software-team/agents.yaml",
+        "examples/software-team/capabilities.yaml",
+        "examples/software-team/context.yaml",
+        "examples/software-team/events.yaml",
+        "examples/software-team/extensions.yaml",
+        "examples/software-team/handoffs.yaml",
+        "examples/software-team/memory.yaml",
+        "examples/software-team/model-profiles.yaml",
+        "examples/software-team/permissions.yaml",
+        "examples/software-team/project.yaml",
+        "examples/software-team/prompt-sets.yaml",
+        "examples/software-team/providers.yaml",
+        "examples/software-team/retrieval-profiles.yaml",
+        "examples/software-team/tasks.yaml",
+        "examples/software-team/workflow.yaml"
+      ],
+      "patches": [
+        {
+          "file": "tasks.yaml",
+          "path": [
+            "tasks",
+            0,
+            "owner"
+          ],
+          "value": "missing-owner"
+        }
+      ],
+      "expectedSchemaValid": true,
+      "requiredSemanticOutcome": "invalid-or-unsupported-for-complete-semantic-claim"
+    },
+    {
+      "id": "semantic/task-self-cycle",
+      "profile": "semantic",
+      "dialect": "1.0",
+      "slices": [
+        "S3"
+      ],
+      "assembly": [
+        "examples/software-team/agent-definitions.yaml",
+        "examples/software-team/agents.yaml",
+        "examples/software-team/capabilities.yaml",
+        "examples/software-team/context.yaml",
+        "examples/software-team/events.yaml",
+        "examples/software-team/extensions.yaml",
+        "examples/software-team/handoffs.yaml",
+        "examples/software-team/memory.yaml",
+        "examples/software-team/model-profiles.yaml",
+        "examples/software-team/permissions.yaml",
+        "examples/software-team/project.yaml",
+        "examples/software-team/prompt-sets.yaml",
+        "examples/software-team/providers.yaml",
+        "examples/software-team/retrieval-profiles.yaml",
+        "examples/software-team/tasks.yaml",
+        "examples/software-team/workflow.yaml"
+      ],
+      "patches": [
+        {
+          "file": "tasks.yaml",
+          "path": [
+            "tasks",
+            0,
+            "dependsOn"
+          ],
+          "value": [
+            "implement-feature"
+          ]
+        }
+      ],
+      "expectedSchemaValid": true,
+      "requiredSemanticOutcome": "invalid-or-unsupported-for-complete-semantic-claim"
+    },
+    {
+      "id": "semantic/task-two-cycle",
+      "profile": "semantic",
+      "dialect": "1.0",
+      "slices": [
+        "S3"
+      ],
+      "assembly": [
+        "examples/software-team/agent-definitions.yaml",
+        "examples/software-team/agents.yaml",
+        "examples/software-team/capabilities.yaml",
+        "examples/software-team/context.yaml",
+        "examples/software-team/events.yaml",
+        "examples/software-team/extensions.yaml",
+        "examples/software-team/handoffs.yaml",
+        "examples/software-team/memory.yaml",
+        "examples/software-team/model-profiles.yaml",
+        "examples/software-team/permissions.yaml",
+        "examples/software-team/project.yaml",
+        "examples/software-team/prompt-sets.yaml",
+        "examples/software-team/providers.yaml",
+        "examples/software-team/retrieval-profiles.yaml",
+        "examples/software-team/tasks.yaml",
+        "examples/software-team/workflow.yaml"
+      ],
+      "patches": [
+        {
+          "file": "tasks.yaml",
+          "path": [
+            "tasks",
+            0,
+            "dependsOn"
+          ],
+          "value": [
+            "test-feature"
+          ]
+        },
+        {
+          "file": "tasks.yaml",
+          "path": [
+            "tasks",
+            1,
+            "dependsOn"
+          ],
+          "value": [
+            "implement-feature"
+          ]
+        }
+      ],
+      "expectedSchemaValid": true,
+      "requiredSemanticOutcome": "invalid-or-unsupported-for-complete-semantic-claim"
+    },
+    {
+      "id": "semantic/step-self-cycle",
+      "profile": "semantic",
+      "dialect": "1.0",
+      "slices": [
+        "S3"
+      ],
+      "assembly": [
+        "examples/software-team/agent-definitions.yaml",
+        "examples/software-team/agents.yaml",
+        "examples/software-team/capabilities.yaml",
+        "examples/software-team/context.yaml",
+        "examples/software-team/events.yaml",
+        "examples/software-team/extensions.yaml",
+        "examples/software-team/handoffs.yaml",
+        "examples/software-team/memory.yaml",
+        "examples/software-team/model-profiles.yaml",
+        "examples/software-team/permissions.yaml",
+        "examples/software-team/project.yaml",
+        "examples/software-team/prompt-sets.yaml",
+        "examples/software-team/providers.yaml",
+        "examples/software-team/retrieval-profiles.yaml",
+        "examples/software-team/tasks.yaml",
+        "examples/software-team/workflow.yaml"
+      ],
+      "patches": [
+        {
+          "file": "workflow.yaml",
+          "path": [
+            "workflow",
+            "stages",
+            0,
+            "steps",
+            0,
+            "dependsOn"
+          ],
+          "value": [
+            "step-implement-feature"
+          ]
+        }
+      ],
+      "expectedSchemaValid": true,
+      "requiredSemanticOutcome": "invalid-or-unsupported-for-complete-semantic-claim"
+    },
+    {
+      "id": "semantic/artifact-duplicate",
+      "profile": "semantic",
+      "dialect": "1.0",
+      "slices": [
+        "S3"
+      ],
+      "assembly": [
+        "examples/software-team/agent-definitions.yaml",
+        "examples/software-team/agents.yaml",
+        "examples/software-team/capabilities.yaml",
+        "examples/software-team/context.yaml",
+        "examples/software-team/events.yaml",
+        "examples/software-team/extensions.yaml",
+        "examples/software-team/handoffs.yaml",
+        "examples/software-team/memory.yaml",
+        "examples/software-team/model-profiles.yaml",
+        "examples/software-team/permissions.yaml",
+        "examples/software-team/project.yaml",
+        "examples/software-team/prompt-sets.yaml",
+        "examples/software-team/providers.yaml",
+        "examples/software-team/retrieval-profiles.yaml",
+        "examples/software-team/tasks.yaml",
+        "examples/software-team/workflow.yaml"
+      ],
+      "patches": [
+        {
+          "file": "tasks.yaml",
+          "path": [
+            "tasks",
+            0,
+            "artifacts",
+            1,
+            "id"
+          ],
+          "value": "feature_branch"
+        }
+      ],
+      "expectedSchemaValid": true,
+      "requiredSemanticOutcome": "invalid-or-unsupported-for-complete-semantic-claim"
+    },
+    {
+      "id": "semantic/handoff-artifact-unresolved",
+      "profile": "semantic",
+      "dialect": "1.0",
+      "slices": [
+        "S2",
+        "S3"
+      ],
+      "assembly": [
+        "examples/software-team/agent-definitions.yaml",
+        "examples/software-team/agents.yaml",
+        "examples/software-team/capabilities.yaml",
+        "examples/software-team/context.yaml",
+        "examples/software-team/events.yaml",
+        "examples/software-team/extensions.yaml",
+        "examples/software-team/handoffs.yaml",
+        "examples/software-team/memory.yaml",
+        "examples/software-team/model-profiles.yaml",
+        "examples/software-team/permissions.yaml",
+        "examples/software-team/project.yaml",
+        "examples/software-team/prompt-sets.yaml",
+        "examples/software-team/providers.yaml",
+        "examples/software-team/retrieval-profiles.yaml",
+        "examples/software-team/tasks.yaml",
+        "examples/software-team/workflow.yaml"
+      ],
+      "patches": [
+        {
+          "file": "handoffs.yaml",
+          "path": [
+            "handoffs",
+            0,
+            "artifacts"
+          ],
+          "value": [
+            "missing-artifact"
+          ]
+        }
+      ],
+      "expectedSchemaValid": true,
+      "requiredSemanticOutcome": "invalid-or-unsupported-for-complete-semantic-claim"
+    },
+    {
+      "id": "semantic/required-approver-unresolved",
+      "profile": "semantic",
+      "dialect": "1.0",
+      "slices": [
+        "S2",
+        "S4"
+      ],
+      "assembly": [
+        "examples/software-team/agent-definitions.yaml",
+        "examples/software-team/agents.yaml",
+        "examples/software-team/capabilities.yaml",
+        "examples/software-team/context.yaml",
+        "examples/software-team/events.yaml",
+        "examples/software-team/extensions.yaml",
+        "examples/software-team/handoffs.yaml",
+        "examples/software-team/memory.yaml",
+        "examples/software-team/model-profiles.yaml",
+        "examples/software-team/permissions.yaml",
+        "examples/software-team/project.yaml",
+        "examples/software-team/prompt-sets.yaml",
+        "examples/software-team/providers.yaml",
+        "examples/software-team/retrieval-profiles.yaml",
+        "examples/software-team/tasks.yaml",
+        "examples/software-team/workflow.yaml"
+      ],
+      "patches": [
+        {
+          "file": "project.yaml",
+          "path": [
+            "project",
+            "approvalGates",
+            0,
+            "requiredApprovers"
+          ],
+          "value": [
+            "missing-reviewer"
+          ]
+        }
+      ],
+      "expectedSchemaValid": true,
+      "requiredSemanticOutcome": "invalid-or-unsupported-for-complete-semantic-claim"
+    },
+    {
+      "id": "semantic/approval-gate-unresolved",
+      "profile": "semantic",
+      "dialect": "1.0",
+      "slices": [
+        "S2",
+        "S4"
+      ],
+      "assembly": [
+        "examples/software-team/agent-definitions.yaml",
+        "examples/software-team/agents.yaml",
+        "examples/software-team/capabilities.yaml",
+        "examples/software-team/context.yaml",
+        "examples/software-team/events.yaml",
+        "examples/software-team/extensions.yaml",
+        "examples/software-team/handoffs.yaml",
+        "examples/software-team/memory.yaml",
+        "examples/software-team/model-profiles.yaml",
+        "examples/software-team/permissions.yaml",
+        "examples/software-team/project.yaml",
+        "examples/software-team/prompt-sets.yaml",
+        "examples/software-team/providers.yaml",
+        "examples/software-team/retrieval-profiles.yaml",
+        "examples/software-team/tasks.yaml",
+        "examples/software-team/workflow.yaml"
+      ],
+      "patches": [
+        {
+          "file": "permissions.yaml",
+          "path": [
+            "permissions",
+            0,
+            "approvalGate"
+          ],
+          "value": "missing-gate"
+        }
+      ],
+      "expectedSchemaValid": true,
+      "requiredSemanticOutcome": "invalid-or-unsupported-for-complete-semantic-claim"
+    },
+    {
+      "id": "semantic/permission-subject-unresolved",
+      "profile": "semantic",
+      "dialect": "1.0",
+      "slices": [
+        "S2",
+        "S4"
+      ],
+      "assembly": [
+        "examples/software-team/agent-definitions.yaml",
+        "examples/software-team/agents.yaml",
+        "examples/software-team/capabilities.yaml",
+        "examples/software-team/context.yaml",
+        "examples/software-team/events.yaml",
+        "examples/software-team/extensions.yaml",
+        "examples/software-team/handoffs.yaml",
+        "examples/software-team/memory.yaml",
+        "examples/software-team/model-profiles.yaml",
+        "examples/software-team/permissions.yaml",
+        "examples/software-team/project.yaml",
+        "examples/software-team/prompt-sets.yaml",
+        "examples/software-team/providers.yaml",
+        "examples/software-team/retrieval-profiles.yaml",
+        "examples/software-team/tasks.yaml",
+        "examples/software-team/workflow.yaml"
+      ],
+      "patches": [
+        {
+          "file": "permissions.yaml",
+          "path": [
+            "permissions",
+            0,
+            "subjects"
+          ],
+          "value": [
+            "missing-subject"
+          ]
+        }
+      ],
+      "expectedSchemaValid": true,
+      "requiredSemanticOutcome": "invalid-or-unsupported-for-complete-semantic-claim"
+    },
+    {
+      "id": "semantic/event-type-unresolved",
+      "profile": "semantic",
+      "dialect": "1.0",
+      "slices": [
+        "S2",
+        "S5"
+      ],
+      "assembly": [
+        "examples/software-team/agent-definitions.yaml",
+        "examples/software-team/agents.yaml",
+        "examples/software-team/capabilities.yaml",
+        "examples/software-team/context.yaml",
+        "examples/software-team/events.yaml",
+        "examples/software-team/extensions.yaml",
+        "examples/software-team/handoffs.yaml",
+        "examples/software-team/memory.yaml",
+        "examples/software-team/model-profiles.yaml",
+        "examples/software-team/permissions.yaml",
+        "examples/software-team/project.yaml",
+        "examples/software-team/prompt-sets.yaml",
+        "examples/software-team/providers.yaml",
+        "examples/software-team/retrieval-profiles.yaml",
+        "examples/software-team/tasks.yaml",
+        "examples/software-team/workflow.yaml"
+      ],
+      "patches": [
+        {
+          "file": "workflow.yaml",
+          "path": [
+            "workflow",
+            "stages",
+            0,
+            "steps",
+            0,
+            "emits"
+          ],
+          "value": [
+            "missing.event"
+          ]
+        }
+      ],
+      "expectedSchemaValid": true,
+      "requiredSemanticOutcome": "invalid-or-unsupported-for-complete-semantic-claim"
+    },
+    {
+      "id": "semantic/replacement-self-cycle",
+      "profile": "semantic",
+      "dialect": "1.0",
+      "slices": [
+        "S2"
+      ],
+      "assembly": [
+        "examples/software-team/agent-definitions.yaml",
+        "examples/software-team/agents.yaml",
+        "examples/software-team/capabilities.yaml",
+        "examples/software-team/context.yaml",
+        "examples/software-team/events.yaml",
+        "examples/software-team/extensions.yaml",
+        "examples/software-team/handoffs.yaml",
+        "examples/software-team/memory.yaml",
+        "examples/software-team/model-profiles.yaml",
+        "examples/software-team/permissions.yaml",
+        "examples/software-team/project.yaml",
+        "examples/software-team/prompt-sets.yaml",
+        "examples/software-team/providers.yaml",
+        "examples/software-team/retrieval-profiles.yaml",
+        "examples/software-team/tasks.yaml",
+        "examples/software-team/workflow.yaml"
+      ],
+      "patches": [
+        {
+          "file": "agent-definitions.yaml",
+          "path": [
+            "agentDefinitions",
+            0,
+            "replaces"
+          ],
+          "value": "implementation_agent_2026_09"
+        }
+      ],
+      "expectedSchemaValid": true,
+      "requiredSemanticOutcome": "invalid-or-unsupported-for-complete-semantic-claim"
+    },
+    {
+      "id": "parser/duplicate-key",
+      "profile": "parser",
+      "slices": [
+        "S1"
+      ],
+      "text": "x: 1\nx: 2\n",
+      "expectedReferenceValid": false
+    },
+    {
+      "id": "parser/alias",
+      "profile": "parser",
+      "slices": [
+        "S1"
+      ],
+      "text": "x: &anchor [one]\ny: *anchor\n",
+      "expectedReferenceValid": false
+    },
+    {
+      "id": "parser/multiple-documents",
+      "profile": "parser",
+      "slices": [
+        "S1"
+      ],
+      "text": "x: 1\n---\nx: 2\n",
+      "expectedReferenceValid": false
+    },
+    {
+      "id": "parser/empty-document",
+      "profile": "parser",
+      "slices": [
+        "S1"
+      ],
+      "text": "",
+      "expectedReferenceValid": false
+    },
+    {
+      "id": "dispatch/0.1",
+      "profile": "cli-compatibility",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1"
+    },
+    {
+      "id": "dispatch/1.0",
+      "profile": "cli-compatibility",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0"
+    },
+    {
+      "id": "migration/minimal-identity",
+      "profile": "migration",
+      "slices": [
+        "S6"
+      ]
+    },
+    {
+      "id": "runtime/fixture-dialect-boundary",
+      "profile": "runtime-compatibility",
+      "slices": [
+        "S4",
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "id": "migration-schema/0.1/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "migrationDocument": "project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "migration-schema/0.1/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "0.1",
+      "migrationDocument": "agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "migration-schema/1.0/project.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "migrationDocument": "project.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "migration-schema/1.0/agents.yaml",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S6"
+      ],
+      "dialect": "1.0",
+      "migrationDocument": "agents.yaml",
+      "expectedSchemaValid": true
+    },
+    {
+      "id": "format/0.1/invalid-calendar-date",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/context.yaml",
+      "valuePatch": {
+        "path": [
+          "contextSources",
+          0,
+          "freshness"
+        ],
+        "value": {
+          "lastReviewed": "2026-02-31"
+        }
+      },
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "format/0.1/invalid-review-time",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4"
+      ],
+      "dialect": "0.1",
+      "sourceFile": "examples/software-team/agent-definitions.yaml",
+      "valuePatch": {
+        "path": [
+          "agentDefinitions",
+          0,
+          "review",
+          "reviewedAt"
+        ],
+        "value": "not-a-time"
+      },
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "format/1.0/invalid-calendar-date",
+      "profile": "schema",
+      "slices": [
+        "S1"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/context.yaml",
+      "valuePatch": {
+        "path": [
+          "contextSources",
+          0,
+          "freshness"
+        ],
+        "value": {
+          "lastReviewed": "2026-02-31"
+        }
+      },
+      "expectedSchemaValid": false
+    },
+    {
+      "id": "format/1.0/invalid-review-time",
+      "profile": "schema",
+      "slices": [
+        "S1",
+        "S4"
+      ],
+      "dialect": "1.0",
+      "sourceFile": "examples/software-team/agent-definitions.yaml",
+      "valuePatch": {
+        "path": [
+          "agentDefinitions",
+          0,
+          "review",
+          "reviewedAt"
+        ],
+        "value": "not-a-time"
+      },
+      "expectedSchemaValid": false
+    }
+  ],
+  "normalization": {
+    "missingFields": "null, never inferred",
+    "deduplicate": false,
+    "order": "native order retained",
+    "equivalence": "schema validity in common declared scope; diagnostic shapes separately compared; no full-semantic equivalence"
+  },
+  "fullSemanticQualification": "not-ready-until-applicable-mandatory-gates-are-observed"
+}

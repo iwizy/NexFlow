@@ -1,0 +1,55 @@
+name: Stable Core Qualification Evidence
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+permissions:
+  contents: read
+jobs:
+  qualification:
+    name: Scoped independent schema, semantics and compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.13.1'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12.15'
+      - name: Provision locked subjects with separate build repair
+        shell: bash
+        run: |
+          node scripts/build-npm/provision.mjs --out "$RUNNER_TEMP/nf126-npm" --github-env
+      - name: Build source interfaces and provision native Python separately
+        shell: bash
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --update-notifier=false
+          npm ci --prefix packages/validation --ignore-scripts --no-audit --no-fund --update-notifier=false
+          npm run build --prefix packages/validation
+          npm run build --prefix packages/cli
+          node --input-type=module -e 'import {mkdirSync,symlinkSync} from "node:fs";import path from "node:path";mkdirSync("prototype/node_modules/@nexflow",{recursive:true});symlinkSync(path.resolve("packages/validation"),"prototype/node_modules/@nexflow/validation","dir");symlinkSync(path.resolve("packages/validation/node_modules/yaml"),"prototype/node_modules/yaml","dir");'
+          node packages/validation/node_modules/typescript/bin/tsc -p prototype/tsconfig.json
+          python -I scripts/evaluation-python-provision.py --venv "$RUNNER_TEMP/nf126-python" --wheelhouse "$RUNNER_TEMP/nf126-wheels" --provisioner "$RUNNER_TEMP/nf126-provisioner"
+      - name: Reuse applicable unchanged evidence and collect actual observations
+        shell: bash
+        run: |
+          node scripts/interoperability-comparison-smoke.mjs
+          node scripts/conformance/collect.mjs "$RUNNER_TEMP/nf126-python/bin/python" "$RUNNER_TEMP/nf126-evidence" --canonical
+          if test -f conformance/stable-core/evidence/authority-dag/requalified-report.json; then
+            node scripts/conformance/verify.mjs "$RUNNER_TEMP/nf126-evidence" --snapshot
+          else
+            node scripts/conformance/verify.mjs "$RUNNER_TEMP/nf126-evidence"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nf-126-evidence-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/nf126-evidence/
+          if-no-files-found: error
+          retention-days: 90

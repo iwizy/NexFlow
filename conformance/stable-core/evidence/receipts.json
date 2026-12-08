@@ -1,0 +1,42 @@
+{
+  "formatVersion": "1",
+  "producerRevision": "25f1867641310e3377f348843bcb51197a8fa38f",
+  "subjectRevision": "019f2afc1b327a600acde1f758d8ff3f3801981b",
+  "qualification": {
+    "run": 47631920815,
+    "artifact": 15980312149,
+    "archiveSha256": "139c5b8bf793b582c50800fb16cefafb4332b61e00efddcf25252da6e39c1211",
+    "outcome": "not-ready",
+    "archiveMembers": [
+      {
+        "name": "reference.json",
+        "sha256": "1f71773b5b4c6ca4a79237603f699d57d0fef5f82f96c9e7c8a8207ca7d23757"
+      },
+      {
+        "name": "python.json",
+        "sha256": "712104e43ef7a13372b6a4b2f0a1b77270004b03f0fc12212bbbd20adfa3cb3a"
+      },
+      {
+        "name": "report.json",
+        "sha256": "2ff731f7eef9b549ca39fbfb3aa13ec1c13ad76aa83931073da57c0234f4e0b9"
+      }
+    ]
+  },
+  "packageSecurity": {
+    "run": 47631920775,
+    "artifact": 15980052907,
+    "archiveSha256": "2cab21d39c92c23cd0b340cf43a43da261a146859d17fe927ce4bf391222d686",
+    "outcome": "requires-review",
+    "unresolved": 2
+  },
+  "files": [
+    {
+      "path": "conformance/stable-core/evidence/report.json",
+      "sha256": "2ff731f7eef9b549ca39fbfb3aa13ec1c13ad76aa83931073da57c0234f4e0b9"
+    },
+    {
+      "path": "conformance/stable-core/evidence/security-report.json",
+      "sha256": "526b1f8bdc73f088a88a4fe1687317c7b366ec26441a8ee6c1f3987fcb59f72e"
+    }
+  ]
+}

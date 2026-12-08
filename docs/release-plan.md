@@ -375,7 +375,7 @@ full semantic qualification and publication remain separate.
 | --- | --- | --- |
 | NF-125 current PR | Normative contracts, owning-document/catalog/index synchronization and revision-bound adoption. | Adopted and integrated; exact source decision retained. |
 | NF-125 follow-up implementation PR | Real 1.0 schemas with local-ref closure, 0.1/1.0 reader dispatch, before/after/unsupported migration and exact rollback evidence. Preserve original 0.1 inputs and reject unknown authority/target intent. | Implemented in bounded source-authoring scope; completion requires exact-head CI/integration. See the implementation scope and explicit unsupported migration routes. |
-| NF-126 | Qualify actual supported claims on the common normative corpus and real independent implementations, including safety/approval negatives. | Not started; needs NF-125 prerequisites. |
+| NF-126 | Qualify actual supported claims on the common normative corpus and real independent implementations, including safety/approval negatives. | NF-126 [qualification evidence](1.0/conformance-review.md): independent schema and static-semantic interfaces, exact inputs and retained limits. Release review remains NF-127; source qualification does not publish 1.0. |
 | NF-127 | Exact-candidate stable readiness, ownership/support/security boundaries and separate publication approval. | Not started; no merge/tag/package/release authority inferred. |
 
 No duplicate task cards are introduced. New source-authoring checks qualify

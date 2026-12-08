@@ -6,9 +6,17 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Cache completed actor authority results per validation in both static interpreters, avoiding exponential shared-DAG expansion while preserving every-branch human checks and cycle refusal.
+
+- Add independent source-level 1.0 static semantic interpreters and qualification for exact references, graph and declared authority rules; preserve prior unsupported and runtime boundaries.
+
 - Repair the isolated build installer: pinned glob 14.0.6, minimatch 11.0.10 and required path-scurry 3.0.3, retaining explicit parent-range provenance and package security gates.
 
 ### Added
+
+- Added NF-126 source-bound normative qualification inputs and independent schema
+  observations and static-semantic qualification, retaining initial failed evidence,
+  legacy divergences and explicit source/CLI/runtime/version limits.
 
 - Recorded explicit 2026-12-05 adoption of RFC-0027 S1-S6/C01-C18 and the
   authored 1.0/immutable-schema-ID/migration option from exact proposal 828813f.

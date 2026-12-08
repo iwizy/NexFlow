@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
-import {mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
+import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {createRequire} from "node:module";
 import {tmpdir} from "node:os";
 import path from "node:path";
@@ -24,6 +24,30 @@ try {
     assert.equal(fixed.minimatch(literal,fixed.escape(literal)),true);
     assert.equal(fixed.minimatch("unrelated",fixed.escape(literal)),false);
   }
+  // GHSA-3924-r96c-gp9w: untrusted option keys must not poison another call.
+  for(const [index,options] of [JSON.parse('{"__proto__":{"nocase":true}}'),
+    Object.defineProperty({},"__proto__",{value:{nocase:true},enumerable:true})].entries()) {
+    const pattern=`cache-control-${index}.txt`,file=pattern.toUpperCase();
+    assert.equal(fixed.minimatch(file,pattern,options),false);
+    assert.equal(fixed.minimatch(file,pattern),false);
+    assert.equal(fixed.minimatch(file,pattern,{nocase:true}),true);
+    assert.equal(fixed.minimatch(pattern,pattern),true);
+  }
+  // GHSA-c6wh-w8c3-cv3g: absolute exclusions remain literal under braces.
+  const glob=require("glob"),oldGlob=createRequire(pathToFileURL(path.join(scratch,"package/package.json")))("glob");
+  for(const directory of ["plain","root{7,8}","root{a,b}"]) {
+    const cwd=path.join(scratch,directory);mkdirSync(cwd);
+    writeFileSync(path.join(cwd,"keep.txt"),"synthetic-control");writeFileSync(path.join(cwd,"skip.log"),"synthetic-exclusion");
+    const options={cwd,root:cwd,ignore:["/skip.log"],platform:process.platform};
+    if(directory!=="plain")assert.ok(oldGlob.globSync("*",options).includes("skip.log"));
+    assert.deepEqual(glob.globSync("*",options),["keep.txt"]);
+    assert.deepEqual(await glob.glob("*",options),["keep.txt"]);
+    assert.deepEqual(glob.globSync("*",{cwd,ignore:["*.log"]}),["keep.txt"]);
+    assert.deepEqual(glob.globSync("*",{cwd}).sort(),["keep.txt","skip.log"]);
+  }
+  const globParents=receipt.overrides.filter(row=>row.name==="glob");
+  assert.deepEqual(globParents.map(row=>row.consumer).sort(),["@npmcli/map-workspaces","@npmcli/package-json","cacache","npm"]);
+  assert.ok(globParents.every(row=>row.declaredRange.startsWith("^13.")&&row.selected==="14.0.6"));
   const metadata=path.join(root,"node_modules/minimatch/package.json"),before=readFileSync(metadata);
   try {writeFileSync(metadata,Buffer.concat([before,Buffer.from(" ")]));assert.throws(()=>verifyBuildNpm(npm));}
   finally {writeFileSync(metadata,before);}
@@ -73,6 +97,6 @@ try {
       assert.equal(readFileSync(path.join(scratch,"stream-out-valid/control.txt"),"utf8"),"synthetic-control");
     } else await assert.rejects(extraction,error=>error.code===(mode==="integrity"?"EINTEGRITY":"LATE_SOURCE_ERROR"));
   }
-  console.log(JSON.stringify({scope:"Build npm regression and integrity controls",before:"literal negation defect reproduced",after:"literal !/# controls passed",tamperedTool:"refused before executable load",completeInput:"late integrity/transport refused; valid full stream passed with and without cache",overrides:receipt.overrides.length,
+  console.log(JSON.stringify({scope:"Build npm regression and integrity controls",before:"literal negation defect reproduced",after:"literal !/# controls passed",tamperedTool:"refused before executable load",completeInput:"late integrity/transport refused; valid full stream passed with and without cache",globIgnore:"sync/async literal roots and relative exclusions passed; previous bundled glob reproduced exclusion failure",matcherCache:"own proto keys refused without poisoning; explicit nocase retained",overrides:receipt.overrides.length,
     limits:"Not a dynamic exploit test of every advisory or general-purpose npm API qualification"}));
 } finally {rmSync(scratch,{recursive:true,force:true});}

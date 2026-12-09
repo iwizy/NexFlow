@@ -424,7 +424,7 @@
     },
     {
       "path": "release/1.0/review.md",
-      "sha256": "01f4119d7b6f9cc27cd1a462bafcc55c2e219e613fdf961ba84a350aff38d32b"
+      "sha256": "b484a30c72fd34ea4d66a31937ddc8ce9644abdb8cc34205db06a9156372a860"
     },
     {
       "path": "release/1.0/release-notes.md",
@@ -452,7 +452,11 @@
     },
     {
       "path": ".github/workflows/stable-core-release-review.yml",
-      "sha256": "04c9de54e9e8a9fc52c1105d517942cdaabb5ff70691ccebdfe54bfd98be68e6"
+      "sha256": "86b313560098de15ef9e2f0533a7843425a827554add7fcefd8f4abcdf86fbde"
+    },
+    {
+      "path": ".github/workflows/stable-core.yml",
+      "sha256": "d26135bbbf3351b28a17b2bb580a8f8cd29da4e41bf9d68a3d780967c3cd43ab"
     }
   ],
   "retained": {

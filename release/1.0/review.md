@@ -120,6 +120,16 @@ other current summaries. The accepted adoption record and hash guard are not
 changed. The failed head/logs remain historical; only successful checks of the
 new exact head can qualify the corrected preparation.
 
+The corrected source archive at `34f207041fe98e1109e44211889f29af98b30280`
+passed [all three native rehearsals](https://github.com/iwizy/NexFlow/actions/runs/48254409563).
+Its separate [Windows checkout authoring job](https://github.com/iwizy/NexFlow/actions/runs/48254409476/job/148132456756)
+failed the schema-integrity check. A controlled CRLF checkout reproduced that
+refusal on the unchanged reader; this local reproduction is not native Windows
+qualification. Native authoring/rehearsal workflows now disable Git CRLF
+conversion **before** checkout on their disposable runners. Neither schema
+hashes nor the reader integrity check is normalized or weakened. The new exact
+head must pass both checkout and archive jobs; the old failure stays retained.
+
 ## Actions Still Required Before A Verified Release
 
 1. Review this PR and successful exact-head CI, including all three native

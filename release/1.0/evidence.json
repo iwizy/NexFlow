@@ -412,7 +412,7 @@
     },
     {
       "path": "docs/1.0/stable-core-contracts.md",
-      "sha256": "c9ad61aa75c6cbd1d32c265ea3d6c902f26c40a90a78e2ee7e0d9fb1633472f4"
+      "sha256": "a57a1519f1df93f01424690c73b8ea9c00a0645a2dd7cdb3171ee18e3835b1b4"
     },
     {
       "path": "docs/1.0/schema-reader-migration.md",
@@ -424,7 +424,7 @@
     },
     {
       "path": "release/1.0/review.md",
-      "sha256": "737f24bb34c087bf21070157d91f40a42fafe6836f361b84163d1570dcb64617"
+      "sha256": "01f4119d7b6f9cc27cd1a462bafcc55c2e219e613fdf961ba84a350aff38d32b"
     },
     {
       "path": "release/1.0/release-notes.md",
@@ -448,7 +448,7 @@
     },
     {
       "path": "scripts/release-1-0-source-smoke.mjs",
-      "sha256": "34ab6d123aa483d057dcfe697f9bc171a6d5fe5532de9360c254ec8c84410d86"
+      "sha256": "f3ccade7e5aeba4b0fc4468b8d15410e7f6f84e8c0c245ef5a81e49454d2b385"
     },
     {
       "path": ".github/workflows/stable-core-release-review.yml",

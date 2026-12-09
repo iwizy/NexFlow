@@ -30,7 +30,9 @@ const tree=git('ls-tree','-rz','HEAD').toString().split('\0').filter(Boolean).ma
 });
 try{
   // Windows runner checkout policy must not rewrite bytes in a source artifact.
-  const archive=git('-c','core.autocrlf=false','archive','--format=tar','HEAD'),archiveFile=path.join(scratch,'source.tar');writeFileSync(archiveFile,archive);
+  const archiveFile=path.join(scratch,'source.tar');
+  git('-c','core.autocrlf=false','archive','--format=tar','--output='+archiveFile,'HEAD');
+  const archive=readFileSync(archiveFile);
   const extracted=path.join(scratch,'source');mkdirSync(extracted);
   const tar=process.platform==='win32'?path.join(process.env.SystemRoot,'System32','tar.exe'):'tar';
   const entries=execFileSync(tar,['-tf',archiveFile],{encoding:'utf8'}).split(/\r?\n/u).filter(Boolean);

@@ -104,6 +104,22 @@ old source report cannot substitute for these observations. Rehearsal is not a
 public download, installer lifecycle, network sandbox or trusted-signature test.
 This unsigned source release needs no signing/notarization credential.
 
+## Retained First Preparation Failures
+
+The first candidate `45e1df787ddda08ea937a3a4d4dbe476ffde6f4d` failed
+[native source rehearsal](https://github.com/iwizy/NexFlow/actions/runs/48254054428)
+before validation because the existing in-memory 64 MiB Git archive capture
+returned ENOBUFS. Archive generation now writes directly to a temporary file;
+all path/type and byte-exact Git-blob checks remain. No manifest input budget,
+source comparison or readiness gate was relaxed.
+
+[Schema Validation](https://github.com/iwizy/NexFlow/actions/runs/48254054194)
+also rejected an added current-status paragraph in the immutable adoption index.
+That index is restored byte-exact; current status belongs in this review and the
+other current summaries. The accepted adoption record and hash guard are not
+changed. The failed head/logs remain historical; only successful checks of the
+new exact head can qualify the corrected preparation.
+
 ## Actions Still Required Before A Verified Release
 
 1. Review this PR and successful exact-head CI, including all three native

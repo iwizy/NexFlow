@@ -56,7 +56,10 @@ the historical adoption from the implemented
 [1.0 schemas/source reader/bounded migration](1.0/schema-reader-migration.md) in
 NF-125, subsequent NF-126 qualification and NF-127 release review. Existing 0.1
 support, all retained failures and the published milestones remain unchanged.
-Neither later task nor release is started. Dated snapshots below retain their
+NF-126 is integrated into develop through #178 then #177, with successful
+post-merge CI. [NF-127](../release/1.0/review.md) now prepares the exact-candidate
+source/static release review and native archive rehearsal. Source-main promotion
+and publication remain separate decisions. Dated snapshots below retain their
 original scope and outcomes.
 
 The dated [0.2 validation/conformance checkpoint](0.2-validation-checkpoint.md)

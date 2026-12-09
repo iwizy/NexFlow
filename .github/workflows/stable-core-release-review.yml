@@ -1,0 +1,58 @@
+name: Stable Core Source Release Review
+on:
+  pull_request:
+    paths:
+      - 'release/1.0/**'
+      - 'scripts/release-1-0-*.mjs'
+      - '.github/workflows/stable-core-release-review.yml'
+  push:
+    branches: [main, develop]
+    paths:
+      - 'release/1.0/**'
+      - 'scripts/release-1-0-*.mjs'
+      - '.github/workflows/stable-core-release-review.yml'
+permissions:
+  contents: read
+jobs:
+  source-review:
+    name: 1.0 source rehearsal (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {target: linux-amd64, runner: ubuntu-24.04}
+          - {target: macos-arm64, runner: macos-15}
+          - {target: windows-amd64, runner: windows-2025}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.13.1'
+      - name: Provision pinned isolated build npm
+        shell: bash
+        run: node scripts/build-npm/provision.mjs --out "$RUNNER_TEMP/nexflow-build-npm" --github-env
+      - name: Provision unchanged locked prerequisites
+        shell: bash
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --update-notifier=false --proxy=false --https-proxy=false --registry=https://registry.npmjs.org/
+      - name: Verify adopted policy and rehearse extracted source
+        shell: bash
+        env:
+          NEXFLOW_REHEARSAL_TARGET: ${{ matrix.target }}
+        run: node scripts/release-1-0-source-smoke.mjs "$NEXFLOW_REHEARSAL_TARGET" "$RUNNER_TEMP/nf127-source-${{ matrix.target }}.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nf127-source-${{ matrix.target }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/nf127-source-${{ matrix.target }}.json
+            ${{ runner.temp }}/nf127-readiness-${{ matrix.target }}.json
+            ${{ runner.temp }}/nf127-authoring-${{ matrix.target }}.json
+          if-no-files-found: error
+          retention-days: 90

@@ -10,6 +10,17 @@ Completed commit-bound records may be published as GitHub release assets. This
 avoids embedding a self-referential commit hash in the commit being evaluated
 while keeping the record, check output, and review attached to the exact tag.
 
+## 1.0 Stable Core Source Preparation
+
+NF-127 prepares the [revision-bound review](1.0/review.md), [record](1.0/record.json),
+[evidence](1.0/evidence.json), [notes](1.0/release-notes.md) and
+[publication procedure](1.0/publication.md). The version-qualified
+[readiness schema](1.0/candidate-readiness.schema.json) retains the original
+record shape 0.1 and all mandatory decision guards, selecting authored 1.0
+without changing the historical schema. CI emits actual HEAD-bound records and
+three native source-archive rehearsal reports. No v1.0.0 publication, package
+release, enforcing runtime, general migration or trusted signing is claimed.
+
 ## 0.9 Stabilization Candidate
 
 NF-124's [review](0.9/review.md), [record](0.9/record.json) and

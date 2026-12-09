@@ -1,0 +1,126 @@
+{
+  "recordVersion": "0.1",
+  "kind": "NexFlowCandidateReadiness",
+  "candidate": {
+    "label": "1.0 Stable Core source/static technical baseline; CI emits the actual exact-head cut",
+    "specVersion": "1.0",
+    "proposedTag": "v1.0.0",
+    "commit": "0f19ae74041f1afaa6afc08f4196169cc1c1205e",
+    "evaluatedAt": "2026-12-09T07:33:09Z",
+    "changelog": "release-notes.md"
+  },
+  "decision": {
+    "outcome": "ready-with-notes",
+    "decidedBy": "NF-127 technical review under the adopted single-maintainer process; no personal release approval claimed",
+    "rationale": "All seven applicable specification criteria have adopted contracts and source-bound static evidence. Runtime/general migration/signing claims remain outside the selected scope. Exact-head CI/native rehearsal and separate publication decisions remain required."
+  },
+  "checks": {
+    "documentation": {
+      "status": "passed",
+      "summary": "Current source/legacy/published boundaries, support and instructions synchronized.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Exact source/static review and immutable input/evidence index",
+          "location": "evidence.json",
+          "revision": "0f19ae74041f1afaa6afc08f4196169cc1c1205e"
+        }
+      ]
+    },
+    "schemas": {
+      "status": "passed",
+      "summary": "18 immutable local 1.0 resources and exact preserved legacy schemas.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Exact source/static review and immutable input/evidence index",
+          "location": "evidence.json",
+          "revision": "0f19ae74041f1afaa6afc08f4196169cc1c1205e"
+        }
+      ]
+    },
+    "examples": {
+      "status": "passed",
+      "summary": "109 original manifests and qualified 1.0 source examples retained; no automatic mass migration.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Exact source/static review and immutable input/evidence index",
+          "location": "evidence.json",
+          "revision": "0f19ae74041f1afaa6afc08f4196169cc1c1205e"
+        }
+      ]
+    },
+    "validation": {
+      "status": "passed",
+      "summary": "290 schema cases and 257 independent static semantic operations qualified; differences/unsupported preserved.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Exact source/static review and immutable input/evidence index",
+          "location": "evidence.json",
+          "revision": "0f19ae74041f1afaa6afc08f4196169cc1c1205e"
+        }
+      ]
+    },
+    "rfc-governance": {
+      "status": "passed",
+      "summary": "RFC-0026 P1-P6 and RFC-0027 S1-S6/C01-C18 adoptions retained exactly; no new acceptance or release signature inferred.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Exact source/static review and immutable input/evidence index",
+          "location": "evidence.json",
+          "revision": "0f19ae74041f1afaa6afc08f4196169cc1c1205e"
+        }
+      ]
+    },
+    "compatibility-migrations": {
+      "status": "passed",
+      "summary": "Minimal identity migration/exact rollback qualified on three targets; support applies only to declared included contracts.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Exact source/static review and immutable input/evidence index",
+          "location": "evidence.json",
+          "revision": "0f19ae74041f1afaa6afc08f4196169cc1c1205e"
+        }
+      ]
+    },
+    "security-limitations": {
+      "status": "passed",
+      "summary": "Actual dated five-graph scan and scoped package checks retain known risks and non-npm/signing/runtime gaps.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Exact source/static review and immutable input/evidence index",
+          "location": "evidence.json",
+          "revision": "0f19ae74041f1afaa6afc08f4196169cc1c1205e"
+        }
+      ]
+    },
+    "release-evidence": {
+      "status": "passed",
+      "summary": "Revision-bound record, native source rehearsal and separate public-download procedure prepared; public release not claimed.",
+      "evidence": [
+        {
+          "type": "document",
+          "description": "Exact source/static review and immutable input/evidence index",
+          "location": "evidence.json",
+          "revision": "0f19ae74041f1afaa6afc08f4196169cc1c1205e"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Source/static specification release only; no enforcing production 1.0 runtime or observed external adopter.",
+    "50 diagnostic-shape and two parser differences; original five comparison differences and 306 outside-common cases retained.",
+    "Prompt targets, legacy scalar gate bindings, unadopted review grammar/scoped activation remain unsupported for dependent claims.",
+    "Migration/rollback covers only minimal Project + AgentSet identity files and exact paired tooling; no general policy or external-effect rollback.",
+    "Published CLI/library remains 0.5.0-alpha.1 / authored 0.1; no new package, stable tool/diagnostic ABI or hosted schema endpoint.",
+    "Dated advisory dispositions retain 4 maintenance and 14 npm-tool bounded instances; no universal security, independent audit, OS/CPE coverage or trusted signing claim.",
+    "Best-effort single-maintainer support, without SLA, fixed hours, new responder or independent human review.",
+    "Exact-head CI and native rehearsal must pass; merge/promotion/publication and subsequent real public-download verification remain separate actions."
+  ],
+  "blockers": []
+}

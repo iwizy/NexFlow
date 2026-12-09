@@ -1,5 +1,15 @@
 # Stable Core Qualification — NF-126
 
+**Current integration, 8 December:** repeat review closed P2 with no new findings.
+[#178](https://github.com/iwizy/NexFlow/pull/178) was merged first, then
+[#177](https://github.com/iwizy/NexFlow/pull/177). Develop
+`0f19ae74041f1afaa6afc08f4196169cc1c1205e` has the exact reviewed a4feeb6 tree;
+all 15 post-merge checks passed. [NF-127](../../release/1.0/review.md) is the
+separately instructed release review. The dated text below records the earlier
+state and exact evidence, not current merge/review blockers.
+
+## Historical Repair And Qualification — 7 December
+
 **7 December follow-up: the shared-authority DAG repair passed canonical
 semantic qualification; repeat review remains pending.** The previous scoped
 qualification did not cover this valid shared-branch input. Its evidence is retained.

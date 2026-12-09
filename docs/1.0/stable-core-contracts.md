@@ -60,6 +60,15 @@ RFC-0027 controls the selected normative meaning; summaries do not expand it.
 | S6 | [Migration Guide](https://github.com/iwizy/NexFlow/blob/828813f06275e8c618bcadad11124637010e82b5/docs/migration-guide.md) | The selected destination is authored 1.0 with version-qualified immutable schema IDs. A version-string edit is not evidence of equivalent intent. Preserve originals and stop on unknown prompt targets or authority; qualify forward and rollback pairs before claiming a migration route. Current 0.1 fixtures are not new 1.0 evidence. |
 | S1/S6 | [Schema Bundle Publication](https://github.com/iwizy/NexFlow/blob/828813f06275e8c618bcadad11124637010e82b5/docs/schema-bundle-publication.md) | Future 1.0 IDs use https://nexflow.dev/schemas/spec/1.0/<existing-schema-filename> with complete same-dialect local references. Old unqualified 0.1 IDs/bytes remain exact. The namespace decision does not publish schema bytes, a bundle, package or endpoint. |
 
+## Current Implementation And Qualification
+
+NF-125 schemas/reader and bounded identity migration are integrated in main.
+NF-126 independently qualifies schema/static declaration interfaces in develop;
+[qualification](conformance-review.md) retains all differences and unsupported
+claims. [NF-127](../../release/1.0/review.md) prepares the source release review.
+No 1.0 tag/package/runtime or general migration is published. The following
+adoption-time snapshot remains historical and does not undo that later work.
+
 ## Implementation State At Adoption
 
 At adoption the only available schemas/readers/examples support **0.1 / Draft**.

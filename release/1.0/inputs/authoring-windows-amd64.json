@@ -1,0 +1,758 @@
+{
+  "task": "NF-125",
+  "sourceRevision": "0f19ae74041f1afaa6afc08f4196169cc1c1205e",
+  "native": {
+    "os": "win32",
+    "architecture": "x64",
+    "node": "v26.13.1"
+  },
+  "tuple": {
+    "sourceRevision": "828813f06275e8c618bcadad11124637010e82b5",
+    "indexSha256": "8e4dfe11cc3cd49f923b2e4f3f7d242f7b693ec7317395cd32a347af61741909",
+    "readerSha256": "8ee68f7538993e3a72ae2dd8e2f8ab21a5bf02e6642c13ddb0b8599803e49935",
+    "migrationSha256": "520fe15faec34f4f35b6f3043c0a1eb5ea0cca01580c44384754ed0dc9e5c547",
+    "workspaceSha256": "05f38503c6f45a2f94dbd3fb26c071d236472f36822b19311f265df089157e5f",
+    "cliSha256": "01157ea3726c149c15b1487924e562087452d2698718f11a32d8838a8c1d7e2b",
+    "schemaCompilerSha256": "3d880549efe41bb6145ffc51e241f6a39b726b297d2c15247e34d2041fb0c56f",
+    "discoverySha256": "4650e59dc76a74f3554700d4514c50902d3d2c5abd9e192d114614e8c6aea05b",
+    "lockSha256": "52a0d98e38a0ffccb6e84397965918a8303b1b527e231105faab3dded7038bbd",
+    "buildNpmPinsSha256": "775f3cd11d3d2a9b77531808acb3ecef69d51f4faf1bc395d8c9325a322338bb",
+    "buildNpmProvisionerSha256": "2c47c5572f3dfb280d2f7ef359404b830515874134c3af506274ab86e47eaea1",
+    "schemas": [
+      {
+        "file": "actors.schema.json",
+        "sourceSha256": "fb376254763eaa670696618678629f049cb6f782b7816aa20e0216e9625c21a3",
+        "sha256": "3ef9a5a48bc724a763138b22cf9a06f118d6c22ac76803ac710b31a7eda9730e"
+      },
+      {
+        "file": "agent-definitions.schema.json",
+        "sourceSha256": "0faad7750d9fd95914e09ee7ffbfb23236da303fbcfd211ce77c45589bfa68d7",
+        "sha256": "8f88cb55f6ebd405493062ec888177ae2cb44bfc48d5c5ded25eb592a6669d67"
+      },
+      {
+        "file": "agents.schema.json",
+        "sourceSha256": "7505ce0ad4ce18eb74a477982b31b77ca06d8069022300171c28e1ada419b24e",
+        "sha256": "179c943315e5e50b83190109764d817259963b92798eca65449621371fd18bf8"
+      },
+      {
+        "file": "capabilities.schema.json",
+        "sourceSha256": "4fc446a356b2f7709bf259ad6fbf4632a64bc77800a43e77b81354710e5e3026",
+        "sha256": "dca15417abdd56f6927316648ceb79fc9a2e8d9758df4a1764a6a84aa7b0618f"
+      },
+      {
+        "file": "common.schema.json",
+        "sourceSha256": "a02f583325e2b20ffbb659efa451206579779a557a5fc89fbb412c10414630cc",
+        "sha256": "9f6d22dd097a02d9aa34ed13c5eb35ac9cb2e5b46de608e149586eee5f9bf8e3"
+      },
+      {
+        "file": "context.schema.json",
+        "sourceSha256": "ad0fc663f5e4bf92eb033d250e38c2ef914947834aa03fc257d601a6226ad7a8",
+        "sha256": "aebc1906dd1e4735a53fc1bafd1facf52c132482051511c221bd73076b303786"
+      },
+      {
+        "file": "events.schema.json",
+        "sourceSha256": "d08c9cce4106394c5bf53a034ff8a574bfe11ccf085ac53f508459d7a0e98a65",
+        "sha256": "dcd7e20a947eee479e83a44471bf011ff365f1d232fa9374cda50cef25232b3f"
+      },
+      {
+        "file": "extensions.schema.json",
+        "sourceSha256": "1c87855f8ec5eeba871981ab8d0feac4f026c508b943644bfbc350685270a31d",
+        "sha256": "f49165b5b20a5563d7ab287b5653014fa0a47020c792a76f5c2644662647fc02"
+      },
+      {
+        "file": "handoffs.schema.json",
+        "sourceSha256": "40af0a3c48b63f8709e8297badf4a9100fdcc3b22f66cc3c748b88628e5b1ab5",
+        "sha256": "e0819ab3e7111ae456fcff134cfa8fbe3a8180eb451e0878f8ef80e8011e14ee"
+      },
+      {
+        "file": "memory.schema.json",
+        "sourceSha256": "75a655d9b1aa57be73c6ec738e10faea327837838ecf2a4b7a1031e28486fb59",
+        "sha256": "63464ffdaa264ffc0ad59c89b2d67d13afb68656444fb9b748a88ec1ac4a920d"
+      },
+      {
+        "file": "model-profiles.schema.json",
+        "sourceSha256": "0503322e7f73d62d3bbcad226799d6615ffc36339c2e9d9afe951c542a57ed00",
+        "sha256": "bbf956489ee420b175f64776cf0cdc3af54361a00aee3847f21c03e13ae8829a"
+      },
+      {
+        "file": "permissions.schema.json",
+        "sourceSha256": "64084ad81e53b3629dfc4ecab3faf4ebd765105a3072c5f627c5d31daee2fbb0",
+        "sha256": "b853fa56a4dde3d0e764163943d93ef136c0b0aa274b9f37d36a937c13bc05f9"
+      },
+      {
+        "file": "project.schema.json",
+        "sourceSha256": "586bc846277b846f723371a734952fc30cf29e8c916d6b52db1897ac32fc0778",
+        "sha256": "234d16f2dcce6287b004e174724fbcf29b2e6f372b2111c3f93169308fd30f2d"
+      },
+      {
+        "file": "prompt-sets.schema.json",
+        "sourceSha256": "feaff935c6337638e4bd2cffdcd54d7bad516958cad0d0407185261dc2439d02",
+        "sha256": "de5d0a0b66cd9b09545f200669d60677e8707cc92460daac762d8e43b6680fc8"
+      },
+      {
+        "file": "providers.schema.json",
+        "sourceSha256": "e3b55c4fbc2a86c05a82be8a7b3ef8126e04a13d425d5654a0e2ee0bca31e4fb",
+        "sha256": "d462cab7b07b2e5d012cb98c2c84643ade77f5bf64be71cc0b8c9ef68c8b689e"
+      },
+      {
+        "file": "retrieval-profiles.schema.json",
+        "sourceSha256": "685bce372bc68e454b015afd39f412adc88c386f45c56144842fc11e4ff75ade",
+        "sha256": "abf3c8ab04c10f4addec5064a18ed5b833a25b60f90f8a7f9ea94eaac2bed71d"
+      },
+      {
+        "file": "tasks.schema.json",
+        "sourceSha256": "4cf1f1f35396240abf7da7e018e03a0e99b99c71cb9881c4f729c0175a07a250",
+        "sha256": "ce0b1d96651233979752cef47cf9168530964321bd61c73db9cc5bbb3c255b6b"
+      },
+      {
+        "file": "workflow.schema.json",
+        "sourceSha256": "1821ec6e26cc1e6060cd2388c22fc51c77a3678cf4ac8c1140934fe612a1b446",
+        "sha256": "cd0baf24495cf6b8317b8961ec33022ad35ba7ead79781b3a4c05f70e2f7275b"
+      }
+    ]
+  },
+  "schemaCount": 18,
+  "kinds": 17,
+  "examples": 109,
+  "negativeAndCompatibilityCases": 15,
+  "assertions": 157,
+  "observations": [
+    {
+      "id": "eighteen-complete-schema-projections",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/agent-definitions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/agents.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/capabilities.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/context.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/events.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/extensions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/handoffs.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/memory.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/model-profiles.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/permissions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/project.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/prompt-sets.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/providers.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/retrieval-profiles.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/tasks.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/enterprise-team/workflow.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/minimal-team/actors.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/minimal-team/agents.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/minimal-team/project.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/agent-definitions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/agents.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/capabilities.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/context.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/events.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/extensions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/handoffs.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/memory.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/model-profiles.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/permissions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/project.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/prompt-sets.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/providers.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/retrieval-profiles.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/tasks.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/open-source-maintainer/workflow.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/agent-definitions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/agents.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/capabilities.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/context.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/events.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/extensions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/handoffs.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/memory.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/model-profiles.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/permissions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/project.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/prompt-sets.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/providers.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/retrieval-profiles.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/tasks.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/product-delivery-team/workflow.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/agent-definitions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/agents.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/capabilities.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/context.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/events.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/extensions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/handoffs.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/memory.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/model-profiles.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/permissions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/project.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/prompt-sets.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/providers.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/retrieval-profiles.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/tasks.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/research-lab/workflow.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/agent-definitions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/agents.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/capabilities.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/context.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/events.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/extensions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/handoffs.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/memory.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/model-profiles.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/permissions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/project.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/prompt-sets.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/providers.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/retrieval-profiles.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/tasks.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/software-team/workflow.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/solo-developer/actors.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/solo-developer/agents.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/solo-developer/capabilities.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/solo-developer/context.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/solo-developer/events.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/solo-developer/handoffs.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/solo-developer/permissions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/solo-developer/project.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/solo-developer/tasks.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/solo-developer/workflow.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/agent-definitions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/agents.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/capabilities.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/context.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/events.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/extensions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/handoffs.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/memory.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/model-profiles.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/permissions.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/project.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/prompt-sets.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/providers.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/retrieval-profiles.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/tasks.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "example-examples/startup-team/workflow.yaml",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-provider-features-before",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-provider-features-after",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-provider-features-conflict",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-training-use-before",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-training-use-after",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-training-use-conflict",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-workflow-hint-before",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-workflow-hint-after",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-workflow-hint-conflict",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-approval-target-before",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-approval-target-after",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-approval-target-conflict",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-credential-policy-opaque-before",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-credential-policy-deny-after",
+      "status": "passed"
+    },
+    {
+      "id": "retained-schema-case-credential-policy-allow-conflict",
+      "status": "passed"
+    },
+    {
+      "id": "forward-originals-unchanged",
+      "status": "passed"
+    },
+    {
+      "id": "rollback-exact-bytes-and-complete-tuples",
+      "status": "passed"
+    },
+    {
+      "id": "reject-source-integrity",
+      "status": "passed"
+    },
+    {
+      "id": "reject-target-integrity",
+      "status": "passed"
+    },
+    {
+      "id": "reject-source-tool-tuple",
+      "status": "passed"
+    },
+    {
+      "id": "reject-target-schema-tuple",
+      "status": "passed"
+    },
+    {
+      "id": "reject-restore-scope",
+      "status": "passed"
+    },
+    {
+      "id": "unsupported-migration-policy",
+      "status": "passed"
+    },
+    {
+      "id": "unsupported-migration-opaque-data",
+      "status": "passed"
+    },
+    {
+      "id": "unsupported-migration-deprecated-permissions",
+      "status": "passed"
+    },
+    {
+      "id": "prompt-appliesTo-is-not-guessed",
+      "status": "passed"
+    },
+    {
+      "id": "reject-mixed-dialects",
+      "status": "passed"
+    },
+    {
+      "id": "reject-project-mismatch",
+      "status": "passed"
+    },
+    {
+      "id": "reject-duplicate-source",
+      "status": "passed"
+    },
+    {
+      "id": "reject-duplicate-participant",
+      "status": "passed"
+    },
+    {
+      "id": "reject-duplicate-singleton",
+      "status": "passed"
+    },
+    {
+      "id": "reject-unsafe-yaml-141",
+      "status": "passed"
+    },
+    {
+      "id": "reject-unsafe-yaml-142",
+      "status": "passed"
+    },
+    {
+      "id": "reject-unsafe-yaml-143",
+      "status": "passed"
+    },
+    {
+      "id": "unsupported-dialect-and-kind",
+      "status": "passed"
+    },
+    {
+      "id": "document-and-byte-limits",
+      "status": "passed"
+    },
+    {
+      "id": "source-accessors-not-invoked",
+      "status": "passed"
+    },
+    {
+      "id": "schema-diagnostics-do-not-print-authored-values",
+      "status": "passed"
+    },
+    {
+      "id": "pure-migration-runtime-write-denials",
+      "status": "passed"
+    },
+    {
+      "id": "offline-read-only-cli-validate",
+      "status": "passed"
+    },
+    {
+      "id": "offline-read-only-cli-inspect",
+      "status": "passed"
+    },
+    {
+      "id": "cli-forward-and-rollback",
+      "status": "passed"
+    },
+    {
+      "id": "old-reader-rejects-one-zero",
+      "status": "passed"
+    },
+    {
+      "id": "one-zero-cli-validate",
+      "status": "passed"
+    },
+    {
+      "id": "one-zero-cli-inspect",
+      "status": "passed"
+    },
+    {
+      "id": "root-escape-and-redaction",
+      "status": "passed"
+    },
+    {
+      "id": "symlink-source-rejected",
+      "status": "passed"
+    }
+  ],
+  "migrationProfile": "minimal-inert-identity",
+  "migrationRecordSha256": "4439fbf33f8dadfe79a24df33ccb4e099d5c9a3c94402faeeb67d04d18d8e750",
+  "beforeAfterRollback": "passed",
+  "fullSemanticConformance": false,
+  "independentQualification": "not-run-NF-126",
+  "runtime": "not-run",
+  "installerOrStateRollback": "not-tested",
+  "signing": "not-tested",
+  "releasePublished": false
+}

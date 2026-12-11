@@ -140,6 +140,12 @@ For the 0.9 source review and maintenance, also run
 separate current documentation from the exact published
 [0.9 source verification](release/0.9/publication-result.md).
 
+For NF-127/current stable-core release preparation, run
+`node scripts/release-1-0-readiness-smoke.mjs`. It verifies the source-bound
+[1.0 record and retained evidence](release/1.0/review.md); CI additionally
+rehearses the exact source archive on the three native targets. Review readiness,
+source-main promotion and actual publication remain separate actions.
+
 Root maintenance checks require Node.js 20 or newer. The validator checks schema
 JSON and example YAML syntax, rejects aliases and duplicate mapping keys, verifies manifest-kind
 discovery and example coverage, compiles every schema, and validates every

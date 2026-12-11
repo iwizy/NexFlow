@@ -2,8 +2,9 @@
 
 NF-125 implements the schema/authoring prerequisites of
 [accepted RFC-0027](../../rfcs/RFC-0027-stable-core-contracts.md). Its S1-S6
-contract is normative; independent semantic conformance remains NF-126 and
-exact-candidate release readiness remains NF-127. There is no 1.0 release yet.
+contract is normative. [NF-126](conformance-review.md) has qualified the separate
+static interfaces; [NF-127](../../release/1.0/review.md) prepares exact-candidate
+source readiness. There is no 1.0 release yet.
 
 ## Versioned Schemas
 
@@ -110,10 +111,10 @@ same checks on Linux AMD64, macOS ARM64 and Windows AMD64, asserts OS/architectu
 and uploads exact-head JSON reports. These are source-authoring checks, not
 installed-package lifecycle or independent implementation results.
 
-NF-125's normative/schema/reader/bounded-migration deliverables are implemented;
-completion requires successful exact-head CI and authorized integration. NF-126
-then qualifies actual supported semantics, independent implementations and
-safety negatives; NF-127 reviews remaining release gates. Existing 67 Checked /
+NF-125's normative/schema/reader/bounded-migration deliverables are implemented,
+qualified and integrated. NF-126 qualifies actual supported static semantics,
+independent implementations and safety negatives; NF-127 reviews the exact
+source release candidate and remaining publication actions. Existing 67 Checked /
 6 Partial / 13 Gap rows, five raw diagnostic/layer differences and 306
 outside-common cases remain as recorded. Neither later task nor release is
 started by completion of NF-125.

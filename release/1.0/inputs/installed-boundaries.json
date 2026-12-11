@@ -1,0 +1,160 @@
+{
+  "task": "NF-108",
+  "candidateSourceRevision": "0f19ae74041f1afaa6afc08f4196169cc1c1205e",
+  "artifacts": [
+    {
+      "name": "@nexflow/validation",
+      "version": "0.5.0-alpha.1",
+      "file": "nexflow-validation-0.5.0-alpha.1.tgz",
+      "sha256": "d996769b482742b6dd261a2fa3dc627d92a9f1df4f2496a2130ce82cd600af99",
+      "bytes": 359769,
+      "schemaIndex": "nexflow-validation-0.5.0-alpha.1.schemas.json",
+      "schemaIndexSha256": "4a1e2389025f8ee8e9af225e77a4b7690b09bcfcdaf089cc2e57bec1650622b1",
+      "files": 577,
+      "inventorySha256": "146c53815841033b1a17d063de7f58cba5bf463c743a4a12e8d12cf3c2fa023f"
+    },
+    {
+      "name": "@nexflow/cli",
+      "version": "0.5.0-alpha.1",
+      "file": "nexflow-cli-0.5.0-alpha.1.tgz",
+      "sha256": "708330d19866a84f157b23369e2e8b8da33893b6422d43cb62cae7c827006fb6",
+      "bytes": 402601,
+      "schemaIndex": "nexflow-cli-0.5.0-alpha.1.schemas.json",
+      "schemaIndexSha256": "91f4e0c1dfdefd7145911b322cca49665939ca45fe523172e580c9e9e4d294ff",
+      "files": 619,
+      "inventorySha256": "e2734ea46aeb4480c14355fa3332c32b698b0f1cc40f75cb982e545e6418e4d3"
+    }
+  ],
+  "recordedAt": "2026-12-08T20:01:13.283Z",
+  "verifierSha256": "5fad10557b41723d356ad2d9933969dca3b3fe2fab9ce29c6b492d99e0655795",
+  "node": "26.13.1",
+  "records": [
+    {
+      "name": "actual candidate offline install with scripts and network disabled",
+      "result": "passed"
+    },
+    {
+      "name": "bounded whitespace-hint refusal: installed validate",
+      "result": "passed"
+    },
+    {
+      "name": "bounded whitespace-hint refusal: installed inspect",
+      "result": "passed"
+    },
+    {
+      "name": "bounded whitespace-hint refusal: installed graph",
+      "result": "passed"
+    },
+    {
+      "name": "bounded whitespace-hint refusal: public validateManifest",
+      "result": "passed"
+    },
+    {
+      "name": "bounded whitespace-hint refusal: public validateDocuments",
+      "result": "passed"
+    },
+    {
+      "name": "bounded whitespace-hint refusal: public inspectDocuments",
+      "result": "passed"
+    },
+    {
+      "name": "linear matcher preserves short Unicode/whitespace acceptance and diagnostic keyword",
+      "result": "passed"
+    },
+    {
+      "name": "installed parser refusal: duplicate-key",
+      "result": "passed"
+    },
+    {
+      "name": "installed parser refusal: multiple-documents",
+      "result": "passed"
+    },
+    {
+      "name": "installed parser refusal: executable-tag",
+      "result": "passed"
+    },
+    {
+      "name": "installed parser refusal: alias-cycle",
+      "result": "passed"
+    },
+    {
+      "name": "installed parser refusal: malformed-raw-value",
+      "result": "passed"
+    },
+    {
+      "name": "installed parser refusal: invalid-utf8",
+      "result": "passed"
+    },
+    {
+      "name": "installed parser refusal: byte-limit",
+      "result": "passed"
+    },
+    {
+      "name": "unsafe locator refusal 15",
+      "result": "passed"
+    },
+    {
+      "name": "unsafe locator refusal 16",
+      "result": "passed"
+    },
+    {
+      "name": "unsafe locator refusal 17",
+      "result": "passed"
+    },
+    {
+      "name": "unsafe locator refusal 18",
+      "result": "passed"
+    },
+    {
+      "name": "duplicate file locators reject",
+      "result": "passed"
+    },
+    {
+      "name": "nonregular input rejects",
+      "result": "passed"
+    },
+    {
+      "name": "symlinked selected file rejects",
+      "result": "passed"
+    },
+    {
+      "name": "symlinked root rejects",
+      "result": "passed"
+    },
+    {
+      "name": "authored schema/reference cannot cause remote loading: validate",
+      "result": "passed"
+    },
+    {
+      "name": "authored schema/reference cannot cause remote loading: inspect",
+      "result": "passed"
+    },
+    {
+      "name": "authored schema/reference cannot cause remote loading: graph",
+      "result": "passed"
+    },
+    {
+      "name": "unsupported effectful command: run",
+      "result": "passed"
+    },
+    {
+      "name": "unsupported effectful command: init",
+      "result": "passed"
+    },
+    {
+      "name": "unsupported effectful command: discover",
+      "result": "passed"
+    },
+    {
+      "name": "installed current closure contains fixed URI parser",
+      "result": "passed"
+    }
+  ],
+  "scope": "actual installed CLI and public API; application effect/read guards; five-second regression deadline, not performance ranking",
+  "notTested": [
+    "OS-level sandbox/race containment",
+    "native three-target lifecycle",
+    "publisher authentication",
+    "full semantic/runtime conformance"
+  ]
+}

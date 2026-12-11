@@ -30,7 +30,9 @@ Versioned **1.0 schemas and source authoring tools** now accompany the preserved
 covers all 17 kinds at schema level and a bounded minimal identity migration
 with exact rollback. [NF-126 qualification evidence](docs/1.0/conformance-review.md) records the current
 schema/semantic boundary and independent source-level static interpreters for
-exact references, graphs and declared authority. Release review remains NF-127. Published preview packages still support 0.1 only;
+exact references, graphs and declared authority. The [NF-127 release review](release/1.0/review.md) prepares a ready-with-notes
+source/static 1.0 candidate, pending exact-head CI and separate publication.
+Published preview packages still support 0.1 only;
 no 1.0 release, stable tool ABI or production runtime is claimed.
 
 The [0.9 source review](release/0.9/review.md) records the explicit adoption of
@@ -46,7 +48,7 @@ its [public-source verification receipt](https://github.com/iwizy/NexFlow/releas
 records both source archives and offline checks on all three native targets.
 The reference CLI and pure validator are distributed as
 [`v0.5.0-alpha.1`](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1).
-Manifest `specVersion` remains `"0.1"`. The completed
+That published source snapshot retains manifest `specVersion: "0.1"`. The completed
 [0.9 version decision](docs/0.9/version-decision.md) retains **0.1 / Draft** for
 the unchanged language. Five interoperability differences and 306 cases outside
 common support remain; the source-milestone readiness stays ready-with-notes.
@@ -106,7 +108,7 @@ states, not synonyms for the implementation evidence summarized below.
 
 | Surface | Current State | Evidence |
 | --- | --- | --- |
-| Specification | Specified in draft form | [Documentation](docs/index.md), [Manifest Reference](docs/manifest-reference.md) |
+| Specification | Accepted 1.0 S1-S6/C01-C18 in current source; legacy 0.1 Draft remains preserved; v1.0.0 not published | [1.0 contract](docs/1.0/stable-core-contracts.md), [release review](release/1.0/review.md), [legacy reference](docs/manifest-reference.md) |
 | JSON Schemas | Implemented for 17 manifest kinds plus common definitions; language-neutral bundle publication is specified but no artifact is released | [Schemas](schemas/), [Schema Guide](schemas/README.md), [Schema Bundle Publication](docs/schema-bundle-publication.md) |
 | Reference examples | Implemented as two compact learning examples and 6 complete project sets containing 109 schema-backed manifests | [Examples](examples/), [Examples Guide](examples/README.md) |
 | Structural validation | Unified Node-based repository validation is implemented for schema and YAML syntax, manifest discovery and kind coverage, schema compilation, and all maintained examples; focused negative and model-boundary checks remain separate | `npm run validate`, `npm run negative-schema-fixtures`, [Validation](docs/validation.md) |
@@ -426,8 +428,9 @@ See [Governance](docs/governance.md) and [RFCs](rfcs/README.md).
   documented compatibility and migration guidance.
 - The current schemas validate useful structure, not complete cross-manifest
   meaning, policy correctness, graph safety, or runtime enforceability.
-- Semantic reference checks cover selected repository invariants only and do not
-  establish full `NF-SEMANTIC` conformance.
+- Legacy semantic checks cover selected invariants. Separate 1.0 static libraries
+  qualify exact declared references/graphs/authority; retained unsupported cases
+  prevent a blanket full `NF-SEMANTIC` or enforcing-runtime claim.
 - Minimal Team intentionally stops at Project, ActorSet, and compact AgentSet.
   Active-definition authority is demonstrated by focused checks and
   documentation; the six complete examples retain draft definitions and cannot
@@ -443,9 +446,10 @@ See [Governance](docs/governance.md) and [RFCs](rfcs/README.md).
   identify a reproducible schema snapshot.
 - Draft RFCs may describe behavior that has not yet been incorporated into the
   manifest reference, schemas, examples, or compatibility contract.
-- Reference CLI commands and an offline-installable candidate exist; a publicly qualified CLI,
-  runtime engine, provider adapter, extension loader, live integration, task
-  execution, workflow orchestration or deployment support does not exist.
+- The unsigned reference CLI developer preview is published with bounded
+  validation/install evidence. Stable production CLI support, an enforcing
+  runtime, provider adapter, executable extension loader, live integration,
+  workflow orchestration and deployment support remain unavailable.
   The `0.5` beta checklist is preparation, not a release decision or
   support claim.
 - GitHub, MCP, and A2A profiles are offline policy maps. They do not discover endpoints,

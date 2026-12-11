@@ -6,6 +6,11 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Prepared NF-127 source/static 1.0 release review, exact evidence, support/version
+  boundaries, notes, publication instructions and three-target source archive
+  rehearsal. Preserved historical failures, 0.1 inputs and published preview
+  package versions; no release or expanded runtime/migration support is claimed.
+
 - Cache completed actor authority results per validation in both static interpreters, avoiding exponential shared-DAG expansion while preserving every-branch human checks and cycle refusal.
 
 - Add independent source-level 1.0 static semantic interpreters and qualification for exact references, graph and declared authority rules; preserve prior unsupported and runtime boundaries.
@@ -32,8 +37,9 @@ This project follows a specification-first process. Breaking changes must includ
 - Prepared NF-125 / Draft RFC-0027 with six proposed stable-core slices,
   C01-C18 dispositions, exact required/reference baseline and compatibility/
   safety review. Scope adoption and a separate language/schema/migration
-  decision remain pending; current 0.1 Draft, schemas, implementation and all
-  frozen evidence remain unchanged. This is not a stable format or 1.0 release.
+  decision were pending at proposal time. The later explicit adoption and
+  implementation entries above supersede that preparation state; its frozen
+  evidence remains historical. This entry did not publish 1.0.
 
 ### Fixed
 

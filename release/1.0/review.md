@@ -47,6 +47,12 @@ inputs. The published preview remains a separately versioned snapshot with its
 original Node requirement. Use this review together with the CI for the selected
 source revision before promoting a release candidate.
 
+The first Node 26.15.0 PR run exposed a historical 0.7 check that compared the
+current package trees and security collector to the old release. The verifier
+still checks the old Git sources exactly. Current package deltas now require
+the explicit version-pin transition and the current package/security checks.
+See the [retained 0.7 check failure](https://github.com/iwizy/NexFlow/actions/runs/49154656044).
+
 ## Every 1.0 Release-Plan Criterion
 
 | Criterion | Disposition and exact evidence |

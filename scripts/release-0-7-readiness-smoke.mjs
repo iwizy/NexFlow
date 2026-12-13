@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { verifyCurrentInput } from './build-npm/node-requalification.mjs';
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -48,16 +49,18 @@ for (const input of evidence.sourceInputs) {
   // Dated applicability and version/support guidance can advance under their
   // own review/adoption. Original Git bytes above remain exact; this does not
   // qualify the changed current documents or waive current package/security CI.
-  if (!["scripts/test/reference-security-policy.json", "docs/versioning.md"].includes(input.path)) assert.equal(sha256(readFileSync(input.path)), input.sha256, input.path);
+  if (!["scripts/test/reference-security-policy.json", "scripts/reference-security-collect.mjs", "docs/versioning.md"].includes(input.path)) assert.equal(sha256(readFileSync(input.path)), input.sha256, input.path);
 }
 for (const tree of evidence.implementationTrees) {
   assert.equal(git(["rev-parse", source + ":" + tree.path]), tree.tree);
   assert.equal(git(["rev-parse", evidence.previousMilestone.revision + ":" + tree.path]), tree.tree);
-  // Current package status guides evolved after publication; executable,
-  // schema and lock drift still invalidates reuse of this source evidence.
+  // Verify immutable trees above and allow only the explicit runtime pin
+  // transition and existing status-guide edits in current package files.
   const changed = git(["diff", "--name-only", source, "--", tree.path]).split("\n").filter(Boolean);
   const statusGuides = new Set(["packages/cli/README.md", "packages/validation/README.md"]);
-  assert.deepEqual(changed.filter(file => !statusGuides.has(file)), [], tree.path);
+  for (const file of changed) {
+    if (!statusGuides.has(file)) verifyCurrentInput(file, execFileSync("git", ["show", source + ":" + file]));
+  }
 }
 // Published 0.7 contains these exact reviewed documents. Later status corrections
 // and dated policy reviews must not be retroactively attributed to that review.

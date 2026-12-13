@@ -1,0 +1,185 @@
+{
+  "task": "NF-127",
+  "previousDevelop": "a37d10a92f24a2a5c57f9c2212fa0f1e7807b8d0",
+  "priorNode": "26.13.1",
+  "currentNode": "26.15.0",
+  "bulletin": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+  "release": "https://nodejs.org/en/blog/release/v26.15.0",
+  "failedRun": "https://github.com/iwizy/NexFlow/actions/runs/48799333361",
+  "finding": "external-node-runtime / newer-security-release-requires-review",
+  "oldMigrationRecordSha256": "4439fbf33f8dadfe79a24df33ccb4e099d5c9a3c94402faeeb67d04d18d8e750",
+  "changedInputs": [
+    {
+      "path": ".github/workflows/interoperability-comparison.yml",
+      "sha256": "addf4b2d229ac25b55499bbe975363a3796d74b817aa3872d0ab9dc2dbcb9d57"
+    },
+    {
+      "path": ".github/workflows/interoperability-release-review.yml",
+      "sha256": "1a7a324a0c68f46c729b5814215c250ff15a203ba9796266f852ac68ee9c47fd"
+    },
+    {
+      "path": ".github/workflows/reference-cli.yml",
+      "sha256": "5893ec865f325272233a5c2a0892da93774bb90ad71e16ae136119c1d40b952f"
+    },
+    {
+      "path": ".github/workflows/reference-lifecycle.yml",
+      "sha256": "1a14cbd7c8b06ded6463771bda0514f44ff631bea7a5f751fc6c3e459e1d43b4"
+    },
+    {
+      "path": ".github/workflows/reference-packages.yml",
+      "sha256": "9792a69b34d17958151c82ede79925d382b141f5a8e1057c6b2c4fbbeafc65f1"
+    },
+    {
+      "path": ".github/workflows/reference-validation.yml",
+      "sha256": "9046ed7e903c34c10b5d01043a8543f06ac0a04bff0cad8fe034ea0ea722fe0b"
+    },
+    {
+      "path": ".github/workflows/stabilization-release-review.yml",
+      "sha256": "55f3a431a7f49f1d426501a52e846227381df62c582455c7cb29c0ef438fb73d"
+    },
+    {
+      "path": ".github/workflows/stable-core-conformance.yml",
+      "sha256": "854e894db710f70e08b415168d78fe9549f74f6a4afb0efd994e6599697a30d9"
+    },
+    {
+      "path": ".github/workflows/stable-core-release-review.yml",
+      "sha256": "83a7dbe05a732126a9ffe5078bc4c56ec025c5fa968e68f27973ba42b9b4863a"
+    },
+    {
+      "path": ".github/workflows/stable-core.yml",
+      "sha256": "8b07bb44c57af4ce2a89128300344808ef1db98ecb69be885ab0859ad76cfee7"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "33de564c0097d4e048f6864126633fe9a9b86af8d5f5f3182ef03b947505a537"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "8fa88e3822c1e2e21951efad0cd2a0ad9407bfc17473bd20a0774bd6656de685"
+    },
+    {
+      "path": "docs/build-npm-toolchain.md",
+      "sha256": "7c72008183fef43b9cd381df2b7771dd957f224cf524cded84371714687cd489"
+    },
+    {
+      "path": "docs/reference-cli-preview.md",
+      "sha256": "1257cf9fdcec604ead3049c748ebbb1c5bc4aa1912bcc5b061de5cb2d671d164"
+    },
+    {
+      "path": "docs/reference-package-candidate.md",
+      "sha256": "0f3f4ceb4f91017ef3a677fe85ac12a1283e1eed78ac68d5116a8019a1768a94"
+    },
+    {
+      "path": "docs/reference-validation-library.md",
+      "sha256": "0610dc1aaf5d1a31a30626b33ed549cea7e22781964cc0449cb10536f6c929ef"
+    },
+    {
+      "path": "packages/cli/README.md",
+      "sha256": "7d2beb7bb4fe9afc27a9d9395d0c35e7be90e83a78abd44d2e74ceb249bdf21f"
+    },
+    {
+      "path": "packages/cli/package.json",
+      "sha256": "6ce44c5215bc017f34757f8c575cd8b8dfcd204e8eb592357919141600407624"
+    },
+    {
+      "path": "packages/cli/src/runtime.ts",
+      "sha256": "a892aef13481d6e39471402456ff90a11fd293d7a6a22beb50144801f76e7eb0"
+    },
+    {
+      "path": "packages/validation/README.md",
+      "sha256": "10efc5a69093414499ab951a0aca4e11d05397f3a1bdf5bb8436846af642ed0a"
+    },
+    {
+      "path": "packages/validation/package-lock.json",
+      "sha256": "3f0ec2e1d6e7b8a14a5710e0f2360828c869e070db33503d9f571a726b8f0e3d"
+    },
+    {
+      "path": "packages/validation/package.json",
+      "sha256": "6dff1b2c6a4ad3e85fbb1fa41e72179f2088b7b22eacff4aa59a34e6fe9a5a13"
+    },
+    {
+      "path": "qualification/reference-lifecycle/contract.json",
+      "sha256": "be245b3a006b224c321daba5541b1e17c814ad53e9edf987addb681a19901071"
+    },
+    {
+      "path": "release/1.0/publication.md",
+      "sha256": "6e6a15ff5c2c64483bef8411f852bf56c7993a461e1604ea988a229731d991a8"
+    },
+    {
+      "path": "release/1.0/review.md",
+      "sha256": "ea640b3efc439602f5713a4363aa47e785d7f0fc50119a9e9532b901d64304c0"
+    },
+    {
+      "path": "scripts/build-npm/node-requalification.mjs",
+      "sha256": "86c5dd8ed409821e89262f48303fc439d73acbed16b75c7d15ac5bc48ec46ad6"
+    },
+    {
+      "path": "scripts/build-npm/pins.json",
+      "sha256": "670b9502621b645e9256dd81c8ba1c57486d67b5972634e1163f20b8b5f0959c"
+    },
+    {
+      "path": "scripts/conformance/collect.mjs",
+      "sha256": "ae9f46285ccdb2408023aa636aff537dfe65836a07f5ee904f9ee1ade46b6fe2"
+    },
+    {
+      "path": "scripts/conformance/verify.mjs",
+      "sha256": "dcf7dcb75251c1b0725b68f7eb0e288c8a0853f46703119d6d8af4fcbf967466"
+    },
+    {
+      "path": "scripts/interoperability-compare.mjs",
+      "sha256": "da858d421eba457053c5c165c8e6f0016656471c4e4ac4709796fa3190b2adf6"
+    },
+    {
+      "path": "scripts/interoperability-comparison-smoke.mjs",
+      "sha256": "29af5654e4c125116b671f7c13665628dbd611d5204ac87218b50a3c2318454f"
+    },
+    {
+      "path": "scripts/reference-cli-smoke.mjs",
+      "sha256": "17d1452dce91b77971efb4184630ad33f386f9318e22853ad8cf8000a5337766"
+    },
+    {
+      "path": "scripts/reference-packages-smoke.mjs",
+      "sha256": "bb75419c7a17709834ec352668331b9b241d3fd3519f5bf627533b17b2a581ec"
+    },
+    {
+      "path": "scripts/reference-packages.mjs",
+      "sha256": "160fb44b085525de058d498e65d9fdf48c62204b6f540db71454849b924be69f"
+    },
+    {
+      "path": "scripts/reference-security-collect.mjs",
+      "sha256": "8586d30762252a8a6567cdfa098f22f41d68ed106232d46be795ddba5dc03924"
+    },
+    {
+      "path": "scripts/reference-validation-smoke.mjs",
+      "sha256": "3302d00e08de9acf26d8616e5d9694de28cee93787f683550494e1418d953232"
+    },
+    {
+      "path": "scripts/release-0-8-readiness-smoke.mjs",
+      "sha256": "77b5acbf4bfc1aaf4ada252271c3197cf7d4a8dc60543e5b7c80d560e88a0552"
+    },
+    {
+      "path": "scripts/release-0-9-readiness-smoke.mjs",
+      "sha256": "e012ddb6e1a9f48aff08f5b139a16255b0a50a1c35ee89aba138ae97e315f401"
+    },
+    {
+      "path": "scripts/release-0-9-source-smoke.mjs",
+      "sha256": "bea8cc37de5dd211e2e57e903d255da1c8e0985ae2ca42daa7bd7849aab84844"
+    },
+    {
+      "path": "scripts/release-1-0-readiness-smoke.mjs",
+      "sha256": "1b73cb0f1af51cb8cac90be58d0321566c0232a2625140045e38df885ca0c825"
+    },
+    {
+      "path": "scripts/release-1-0-source-smoke.mjs",
+      "sha256": "bc58f69b8c16cd5d3dba3ba536e7f578ad7c05143f855e2a053823f977b6a2c1"
+    },
+    {
+      "path": "scripts/specification-smoke.mjs",
+      "sha256": "019a351f716300ab1639b39e5d268544f61aa3323cb54ba11fc31b4dc980e437"
+    },
+    {
+      "path": "scripts/test/reference-security-policy.json",
+      "sha256": "22b73ff501793d2c38d40925ce9d60fa67654148ea363f9d8feb25d2664228d1"
+    }
+  ]
+}

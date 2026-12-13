@@ -156,7 +156,7 @@ TypeScript/layout B is adopted in [RFC-0025](rfcs/RFC-0025-reference-implementat
 for the bounded developer/design scope; a workflow runtime is not implemented.
 
 Changes to the reference library or its workspace adapter also require Node.js
-26.13.1, npm 11.20.0 with the [isolated security overlay](docs/build-npm-toolchain.md)
+26.15.0, npm 11.20.0 with the [isolated security overlay](docs/build-npm-toolchain.md)
 and the pinned TypeScript compiler. Provision and select that private tool before
 current package qualification; never modify a global npm installation. The
 following source build commands also remain available from the repository root:

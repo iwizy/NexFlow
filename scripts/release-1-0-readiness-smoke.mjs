@@ -8,6 +8,7 @@ import path from 'node:path';
 import {tmpdir} from 'node:os';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
+import { blob, priorNode, currentNode, verifyCurrentInput } from './build-npm/node-requalification.mjs';
 const read=p=>readFileSync(p),json=p=>JSON.parse(read(p));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const git=(...args)=>execFileSync('git',args,{maxBuffer:32*1024*1024}).toString().trim();
@@ -17,21 +18,40 @@ assert.equal(e.task,'NF-127');
 assert.equal(e.sourceBaseline.revision,'0f19ae74041f1afaa6afc08f4196169cc1c1205e');
 git('merge-base','--is-ancestor',e.sourceBaseline.revision,'HEAD');
 assert.equal(git('rev-parse',e.sourceBaseline.revision+'^{tree}'),e.sourceBaseline.tree);
+const transition = json('release/1.0/node-security-requalification.json');
+assert.equal(transition.priorNode, priorNode);
+assert.equal(transition.currentNode, currentNode);
+const reviewedRevision = 'a37d10a92f24a2a5c57f9c2212fa0f1e7807b8d0';
+assert.equal(transition.previousDevelop, reviewedRevision);
+git('merge-base','--is-ancestor',reviewedRevision,'HEAD');
+const transitionPins = new Map(transition.changedInputs.map(pin => [pin.path, pin.sha256]));
+assert.equal(transitionPins.size,transition.changedInputs.length);
+for (const [file, digest] of transitionPins) {
+  assert.equal(sha(read(file)), digest, file);
+  assert.equal(sha(blob('HEAD', file)), digest, file);
+}
+const transitionRecord = 'release/1.0/node-security-requalification.json';
+for (const file of git('diff','--name-only',reviewedRevision,'HEAD').split('\n').filter(Boolean)) {
+  assert(transitionPins.has(file) || file === transitionRecord, 'Unreviewed transition file: ' + file);
+}
+
 for(const pin of e.protectedTrees){
   assert.equal(git('rev-parse',e.sourceBaseline.revision+':'+pin.path),pin.tree,pin.path);
-  assert.equal(git('rev-parse','HEAD:'+pin.path),pin.tree,pin.path);
-  assert.equal(git('diff',e.sourceBaseline.revision,'--',pin.path),'',pin.path);
+  for (const file of git('diff','--name-only',e.sourceBaseline.revision,'HEAD','--',pin.path).split('\n').filter(Boolean)) {
+    assert(transitionPins.has(file), 'Unreviewed implementation change: ' + file);
+  }
 }
 for(const pin of e.sourceInputs){
-  assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
-  assert.equal(sha(execFileSync('git',['show',e.sourceBaseline.revision+':'+pin.path])),pin.sha256,pin.path);
+  assert.equal(sha(blob(e.sourceBaseline.revision, pin.path)),pin.sha256,pin.path);
+  if (!transitionPins.has(pin.path)) assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
 }
-for(const pin of [...e.retainedInputs,...e.reviewInputs]){
- assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
- assert.equal(sha(execFileSync('git',['show','HEAD:'+pin.path])),pin.sha256,pin.path);
+for (const pin of e.reviewInputs) {
+ assert.equal(sha(blob(reviewedRevision, pin.path)),pin.sha256,pin.path);
+ if (!transitionPins.has(pin.path)) assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
 }
+for (const pin of e.retainedInputs) assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
 assert(e.reviewInputs.length>=15,'Bind actual reviewed documentation and maintenance tools');
-const forward=new Set(e.reviewInputs.map(p=>p.path));
+const forward=new Set([...e.reviewInputs.map(p=>p.path), ...transitionPins.keys()]);
 for(const file of git('diff','--name-only',e.sourceBaseline.revision,'HEAD').split('\n').filter(Boolean))assert(forward.has(file)||file.startsWith('release/1.0/'),'Unreviewed source change: '+file);
 assert(e.baselineChecks.length===15&&e.baselineChecks.every(c=>c.head_sha===e.sourceBaseline.revision&&c.conclusion==='success'));
 assert.equal(e.previousMilestone.tag,'v0.9.0');git('merge-base','--is-ancestor',e.previousMilestone.commit,e.sourceBaseline.revision);
@@ -61,7 +81,9 @@ for(const key of Object.keys(r.checks)){
 const blocked=structuredClone(r);blocked.blockers=[{id:'missing-mandatory-evidence',summary:'Missing mandatory input'}];assert(!validate(blocked));
 const security=json('release/1.0/inputs/security-report.json'),packages=json('release/1.0/inputs/package-checks.json'),boundaries=json('release/1.0/inputs/installed-boundaries.json');
 assert.equal(security.sourceRevision,e.sourceBaseline.revision);assert.deepEqual(security.unresolved,[]);
-assert.equal(security.scanner.policySha256,sha(read('scripts/test/reference-security-policy.json')));
+const originalPolicy = blob(e.sourceBaseline.revision, 'scripts/test/reference-security-policy.json');
+assert.equal(security.scanner.policySha256,sha(originalPolicy));
+verifyCurrentInput('scripts/test/reference-security-policy.json', originalPolicy);
 assert.deepEqual(security.graphs.map(g=>[g.name,g.matchedAdvisoryInstances]),[['delivered-library',0],['delivered-cli',0],['maintenance',4],['validation-build',0],['npm-tool',14]]);
 assert.equal(packages.sourceRevision,e.sourceBaseline.revision);assert.equal(boundaries.candidateSourceRevision,e.sourceBaseline.revision);
 assert.equal(packages.records.length,54);assert(packages.records.every(c=>c.result==='passed'));
@@ -83,14 +105,14 @@ try{
   assert.equal(sha(Buffer.from(JSON.stringify(canonical(value)))),member.normalizedSha256);
   cpSync(member.snapshotPath,path.join(scratch,member.archiveMember));
  }
- execFileSync(process.execPath,['scripts/conformance/verify.mjs',scratch,'--snapshot'],{stdio:'pipe'});
+ execFileSync(process.execPath,['scripts/conformance/verify.mjs',scratch,'--snapshot','--historical'],{stdio:'pipe'});
 }finally{rmSync(scratch,{recursive:true,force:true});}
 const revision=git('rev-parse','HEAD');const exact=structuredClone(r);
 exact.candidate.commit=revision;exact.candidate.evaluatedAt=new Date().toISOString();
 exact.candidate.label='1.0 Stable Core source/static technical candidate; complete exact-head CI required separately';
 assert(validate(exact),JSON.stringify(validate.errors));
 const result={task:'NF-127',producerRevision:revision,sourceTree:git('rev-parse','HEAD^{tree}'),implementationBaseline:e.sourceBaseline.revision,
- reviewEvidenceSha256:sha(read('release/1.0/evidence.json')),reviewInputs:e.reviewInputs,technicalReadiness:'ready-with-notes',criteria:7,
+ reviewEvidenceSha256:sha(read('release/1.0/evidence.json')),reviewInputs:e.reviewInputs.filter(pin=>!transitionPins.has(pin.path)).concat(transition.changedInputs),nodeRequalificationSha256:sha(read(transitionRecord)),technicalReadiness:'ready-with-notes',criteria:7,
  completeExactHeadCi:'required-separately',publicationAuthorized:false,publicDownloadVerified:false,record:exact};
 if(process.argv[2]){mkdirSync(path.dirname(path.resolve(process.argv[2])),{recursive:true});writeFileSync(process.argv[2],JSON.stringify(result,null,2)+'\n');}
 console.log(JSON.stringify({task:result.task,producerRevision:revision,technicalReadiness:result.technicalReadiness,criteria:7,publicationAuthorized:false,publicDownloadVerified:false}));

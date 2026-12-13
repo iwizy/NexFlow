@@ -47,7 +47,7 @@ node scripts/release-1-0-readiness-smoke.mjs
 ```
 
 Root maintenance supports Node >=20; canonical source qualification uses Node
-26.13.1 and the locked prerequisites. Use the separate semantic library entries
+26.15.0 and the locked prerequisites. Use the separate semantic library entries
 for declared semantic checks; validate/inspect do not enforce approvals. Before
 claiming a migration route, read the [bounded migration contract](../../docs/1.0/schema-reader-migration.md).
 Keep migration records private. There is no `npm install` command for a new 1.0

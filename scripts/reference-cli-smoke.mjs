@@ -13,7 +13,7 @@ import { inspectManifestAssembly } from "./lib/manifest-inspection.mjs";
 import { verifyBuildNpm } from "./build-npm/provision.mjs";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
-assert.equal(process.versions.node,"26.13.1");
+assert.equal(process.versions.node,"26.15.0");
 const npm=process.env.npm_execpath||fileURLToPath(new URL("../lib/node_modules/npm/bin/npm-cli.js",pathToFileURL(process.execPath)));
 verifyBuildNpm(npm);
 const hash=data=>createHash("sha256").update(data).digest("hex");

@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "node": "26.13.1",
+  "node": "26.15.0",
   "npm": "11.20.0",
   "overlayRevision": 2,
   "scope": "Isolated qualified build/install commands only; no global installation or published archive mutation",

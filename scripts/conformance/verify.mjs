@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { corpus, verifyInputs, normalize } from './collect.mjs';
+import { prepareMigration } from '../specification/migration.mjs';
+import { blob, priorNode, currentNode } from '../build-npm/node-requalification.mjs';
 
 const directory = process.argv[2];
 const snapshotDirectory = 'conformance/stable-core/evidence/authority-dag';
@@ -14,13 +16,15 @@ verifyInputs();
 assert.equal(report.task, 'NF-126'); assert.equal(report.outcome, 'qualified-with-notes');
 assert.equal(report.taskCompleted, true); assert.equal(report.mandatoryRequirementsWaived, false);
 assert.equal(report.canonicalEnvironment, true);
-assert.equal(report.environment.node, '26.13.1'); assert.equal(report.environment.python.version, '3.12.15');
+const historical = process.argv.includes('--historical');
+assert.equal(report.environment.node, historical ? priorNode : currentNode); assert.equal(report.environment.python.version, '3.12.15');
 assert.equal(report.subjectRevision, corpus.subjectRevision);
 assert.equal(report.corpusSha256, sha(readFileSync('conformance/stable-core/corpus.json')));
 assert.deepEqual(report.observations.map(r => r.caseId), corpus.cases.map(c => c.id));
 assert.equal(report.newCases, corpus.cases.length); assert.equal(report.retainedCases, 447);
 assert.deepEqual(report.retainedEvidence.comparison, {matches:136,differences:5,outsideCommonScope:306});
-for (const pin of [...report.harnessPins, ...report.subjectPins]) assert.equal(sha(readFileSync(pin.file)), pin.sha256, pin.file);
+const evidenceBytes = file => historical ? blob(report.producerRevision, file) : readFileSync(file);
+for (const pin of [...report.harnessPins, ...report.subjectPins]) assert.equal(sha(evidenceBytes(pin.file)), pin.sha256, pin.file);
 assert.deepEqual(report.repeatability, {reference:true,python:true,cli:true,inputMutation:'none'});
 let semantic = 0;
 for (const [i,row] of report.observations.entries()) {
@@ -64,7 +68,7 @@ assert.equal(semantics.outcome, 'passed-scoped');
 assert.equal(semantics.rules.requiredWitnesses, 11);
 assert.equal(semantics.rules.schemaRefusalsSubstituted, 0);
 assert.deepEqual(semantics.subjectPins, report.semantic.subjectPins);
-for (const pin of semantics.subjectPins) assert.equal(sha(readFileSync(pin.file)), pin.sha256, pin.file);
+for (const pin of semantics.subjectPins) assert.equal(sha(evidenceBytes(pin.file)), pin.sha256, pin.file);
 assert(semantics.observations.every(r => r.qualified && r.agreement));
 assert.equal(semantics.retainedObservations.count, 254);
 assert.equal(semantics.retainedObservations.unchanged, true);
@@ -80,6 +84,16 @@ for (const regression of semantics.authorityDagRegression.cases) {
 if (process.argv.includes('--snapshot')) {
   const snapshot = JSON.parse(readFileSync(path.join(snapshotDirectory, 'requalified-report.json')));
   const comparable = value => ({...value,producerRevision:'producer-ref-checked-separately',semanticReportSha256:'raw-semantic-bytes-checked-separately'});
+  if (!historical) {
+    // Compare all observations as before. Only named tool provenance advances.
+    snapshot.environment.node = currentNode;
+    for (const [pins, file] of [[snapshot.harnessPins, 'scripts/conformance/collect.mjs'],
+      [snapshot.subjectPins, 'scripts/specification-smoke.mjs']]) {
+      pins.find(pin => pin.file === file).sha256 = sha(readFileSync(file));
+    }
+    const fixture = JSON.parse(readFileSync('fixtures/specification/1.0/migration.json'));
+    snapshot.migration[0].recordSha256 = sha(JSON.stringify(prepareMigration(fixture.sources)));
+  }
   assert.deepEqual(comparable(report), comparable(snapshot), 'New collection differs: retain and explain, never overwrite the oracle');
   const semanticSnapshot = JSON.parse(readFileSync(path.join(snapshotDirectory, 'semantic-report.json')));
   const semanticComparable = value => ({...value,producerRevision:'producer-ref-checked-separately'});

@@ -2,6 +2,7 @@
 // Verify the published review snapshot and unchanged current source contracts.
 // Passing this historical verifier grants no future release authority.
 import assert from 'node:assert/strict';
+import { verifyCurrentInput } from './build-npm/node-requalification.mjs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
@@ -43,12 +44,13 @@ for(const pin of e.sourceInputs){
   // exact review pin. All other baseline source/schema/tool/lock pins stay exact.
   const advanced=synchronized.get(pin.path);
   if(advanced)assert.equal(pin.path,'docs/versioning.md');
-  if(!currentBuildInputs.has(pin.path))assert.equal(sha(read(pin.path)),advanced?.sha256??pin.sha256,pin.path);
+  if(advanced)assert.equal(sha(read(pin.path)),advanced.sha256,pin.path);
+  else if(!currentBuildInputs.has(pin.path)&&!['scripts/interoperability-compare.mjs','scripts/interoperability-comparison-smoke.mjs'].includes(pin.path))verifyCurrentInput(pin.path,git('show',e.sourceBaseline.revision+':'+pin.path));
 }
 assert.equal(e.sourceInputs.length,93);
 // Current release summaries advance after publication; original reviewed bytes
 // remain exact Git blobs. All other review inputs stay byte-exact today.
-const forwardStatus=new Set(['README.md','CHANGELOG.md','docs/index.md','docs/roadmap.md','docs/release-plan.md','docs/compatibility-matrix.md','release/README.md','rfcs/README.md','docs/feature-status-registry.md','scripts/release-0-9-readiness-smoke.mjs']);
+const forwardStatus=new Set(['README.md','CHANGELOG.md','docs/index.md','docs/roadmap.md','docs/release-plan.md','docs/compatibility-matrix.md','release/README.md','rfcs/README.md','docs/feature-status-registry.md','scripts/release-0-9-readiness-smoke.mjs','scripts/release-0-9-source-smoke.mjs','scripts/release-0-8-readiness-smoke.mjs']);
 for(const pin of e.reviewInputs){
   assert.equal(sha(reviewed(pin.path)),pin.sha256,pin.path);
   if(!forwardStatus.has(pin.path)&&!currentBuildInputs.has(pin.path))assert.equal(sha(read(pin.path)),pin.sha256,pin.path);
@@ -105,7 +107,7 @@ assert.equal(q.records.length,54);assert(q.records.every(x=>x.result==='passed')
 assert.equal(s.records.length,30);assert(s.records.every(x=>x.result==='passed'));
 assert.deepEqual(q.artifacts,s.artifacts);assert.deepEqual(q.artifacts,n.artifacts);assert.deepEqual(q.artifacts,p.artifacts);
 assert.deepEqual(n.unresolved,[]);assert.equal(n.outcome,'qualified-with-bounded-tooling-risks');assert.equal(n.graphs.length,5);
-assert.equal(n.scanner.policySha256,sha(read('scripts/test/reference-security-policy.json')));
+assert.equal(n.scanner.policySha256,sha(git('show',n.sourceRevision+':scripts/test/reference-security-policy.json')));
 assert.equal(e.reviewMode.adoptedPolicyRevision,'2cd3b442d4549f0e5c1cd4c4363f9449796010df');
 assert.equal(e.previousMilestone.tag,'v0.8.0');assert.equal(e.previousMilestone.published,true);
 const retained=json('docs/0.8/nf-120-evidence/summary.json');

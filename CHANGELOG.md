@@ -6,6 +6,10 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Update the source qualification and package toolchain to Node 26.15.0 for
+  the December security release. Retain the isolated npm overlay and published
+  preview snapshots, and repeat the source, package and security checks.
+
 - Prepared NF-127 source/static 1.0 release review, exact evidence, support/version
   boundaries, notes, publication instructions and three-target source archive
   rehearsal. Preserved historical failures, 0.1 inputs and published preview

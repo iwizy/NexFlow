@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { parse, stringify } from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
+import { currentNode, verifyCurrentInput } from './build-npm/node-requalification.mjs';
 
 export const implementationRevision = 'bd5cd4140801f205746fac17ea9d3a258993011c';
 export const corpusSha256 = 'd080a4cf0cfc82a16d74b9b43f5d24b3f7949970b106b763f7922447f8af5439';
@@ -102,17 +103,18 @@ export function oracleFindings(entry, row) {
 }
 async function main() {
   assert.equal(process.argv.length, 4, 'Use: node scripts/interoperability-compare.mjs PYTHON NEW_OUTPUT_DIRECTORY');
-  assert.equal(process.versions.node,'26.13.1','Use the selected reference runtime');
+  assert.equal(process.versions.node,currentNode,'Use the selected reference runtime');
   const python = path.resolve(process.argv[2]), output = path.resolve(process.argv[3]);
   mkdirSync(output); // Never overwrite an accepted report.
   const corpusBytes = readFileSync(path.join(root, 'fixtures/interoperability/v1/corpus.json'));
   assert.equal(sha(corpusBytes), corpusSha256);
+  const candidateRevision = git('rev-parse', 'HEAD').toString().trim();
   const corpus = JSON.parse(corpusBytes), scratch = realpathSync(mkdtempSync(path.join(tmpdir(), 'nf-120-inputs-')));
   const inputs = path.join(scratch, 'inputs'); mkdirSync(inputs);
   try {
     const implementationPaths = git('ls-tree', '-r', '--name-only', implementationRevision, '--', 'packages/validation', 'packages/cli', 'evaluation/prototypes/python', 'schemas').toString().trim().split('\n');
     const implementationPins = implementationPaths.map(file => {
-      assert.equal(sha(readFileSync(path.join(root, file))), sha(git('show', implementationRevision + ':' + file)), 'Implementation drift: ' + file);
+      verifyCurrentInput(file, git('show', implementationRevision + ':' + file));
       return { file, sha256: sha(readFileSync(path.join(root, file))) };
     });
     const buildPayload = Object.fromEntries(['validation','cli'].map(name => [name,inventory(path.join(root,'packages',name,'dist'))]));
@@ -191,7 +193,7 @@ async function main() {
         raw.forEach(checkProjection);
         const rows = entries.map((entry, i) => normalize(entry, raw[i]));
         const report = { formatVersion: '0.1-draft', corpusId: corpus.corpusId, corpusSha256,
-          subject: { name: subject === 'reference' ? '@nexflow/validation + reference CLI' : 'native Python evaluation candidate', revision: implementationRevision },
+          subject: { name: subject === 'reference' ? '@nexflow/validation + reference CLI' : 'native Python evaluation candidate', revision: candidateRevision },
           runId: 'NF-120/' + subject + '/' + attempt, results: rows };
         assert(observationSchema(report), JSON.stringify(observationSchema.errors));
         assert.deepEqual(inventory(inputs), originalInventory, 'Input bytes changed during run');
@@ -222,7 +224,7 @@ async function main() {
     for(const name of ['validation','cli']) assert.deepEqual(inventory(path.join(root,'packages',name,'dist')),buildPayload[name]);
     const scripts = ['scripts/interoperability-compare.mjs','scripts/interop-reference-driver.mjs','scripts/interop-python-driver.py'];
     const summary = { task: 'NF-120', outcome: 'comparison-recorded-with-gaps', specification: '0.1 Draft comparison baseline; NF-121 decision pending',
-      corpusId: corpus.corpusId, corpusSha256, corpusInputRevision: corpus.inputRevision, implementationRevision,
+      corpusId: corpus.corpusId, corpusSha256, corpusInputRevision: corpus.inputRevision, implementationRevision: candidateRevision, baselineImplementationRevision: implementationRevision,
       caseCount: 447, environment, repeatability, rawHashes, profileSummary,
       adapterSources: scripts.map(file => ({ file, sha256: sha(readFileSync(path.join(root,file))) })),
       implementationPins, buildPayload, inputInventorySha256: sha(canonical(originalInventory)), inputFileCount: originalInventory.length,

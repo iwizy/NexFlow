@@ -96,7 +96,7 @@ try {
     const changed=execFileSync("git",["diff","--name-only","b8373b0784a376891098c6be8149be7a514e340e","--","package.json","package-lock.json","schemas","evaluation/prototypes","evaluation/baseline.json","evaluation/library-cases.json","fixtures/cli","fixtures/README.md","scripts/lib/manifest-discovery.mjs"],{cwd:repository,encoding:"utf8"});assert.equal(changed,"");
     const contract="docs/0.5-cli-contract.md";
     const frozen=execFileSync("git",["show",`b8373b0784a376891098c6be8149be7a514e340e:${contract}`],{cwd:repository,encoding:"utf8"});
-    assert.equal(readFileSync(path.join(repository,contract),"utf8"),frozen.replaceAll("26.13.0",process.versions.node)
+    assert.equal(readFileSync(path.join(repository,contract),"utf8"),frozen.replaceAll("26.13.0","26.13.1")
       .replace("2026-10-28: the selected external runtime","2026-11-11: the selected external runtime"));
     const libraryChanges=execFileSync("git",["diff","--name-only","b8373b0784a376891098c6be8149be7a514e340e","--","packages/validation"],{cwd:repository,encoding:"utf8"}).trim().split("\n").filter(Boolean);
     assert.ok(libraryChanges.every(file=>["packages/validation/src/schema.ts","packages/validation/package-lock.json","packages/validation/package.json","packages/validation/README.md"].includes(file)));

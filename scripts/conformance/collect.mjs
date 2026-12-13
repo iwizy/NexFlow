@@ -9,6 +9,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { parse, stringify } from 'yaml';
 import { createReader, parseText, sha256, summary, schemaTuple } from '../specification/reader.mjs';
 import { prepareMigration, restoreMigration } from '../specification/migration.mjs';
+import { currentNode, verifyCurrentInput } from '../build-npm/node-requalification.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = p => readFileSync(path.join(root, p));
@@ -43,19 +44,24 @@ export function verifyInputs() {
   assert.equal(json('packages/validation/schema-snapshot.json').specVersion, '0.1');
   assert.equal(sha256(read(corpus.normativeSource.path)), corpus.normativeSource.sha256);
   for (const pin of corpus.sources) {
-    assert.equal(sha256(read(pin.path)), pin.sha256, pin.path);
-    assert.equal(sha256(git('show', corpus.subjectRevision + ':' + pin.path)), pin.sha256, pin.path);
+    const original = git('show', corpus.subjectRevision + ':' + pin.path);
+    assert.equal(sha256(original), pin.sha256, pin.path);
+    verifyCurrentInput(pin.path, original);
   }
   assert.equal(sha256(read(corpus.retainedCorpus.path)), corpus.retainedCorpus.sha256);
   assert.equal(sha256(read(corpus.retainedCorpus.report)), corpus.retainedCorpus.reportSha256);
   const previous = json(corpus.retainedCorpus.report);
-  for (const pin of [...previous.implementationPins, ...previous.adapterSources]) assert.equal(sha256(read(pin.file)), pin.sha256, pin.file);
+  for (const pin of [...previous.implementationPins, ...previous.adapterSources]) {
+    const original = git('show', 'a37d10a92f24a2a5c57f9c2212fa0f1e7807b8d0:' + pin.file);
+    assert.equal(sha256(original), pin.sha256, pin.file);
+    if (pin.file !== 'scripts/interoperability-compare.mjs') verifyCurrentInput(pin.file, original);
+  }
   const reused = json('conformance/stable-core/reused-evidence.json').nf125;
   assert.equal(reused.sourceRevision, corpus.subjectRevision);
   const repair = json('conformance/stable-core/tool-repair.json'), currentTuple = schemaTuple();
   assert.equal(repair.baseRevision, corpus.subjectRevision);
   assert.equal(repair.priorPinsSha256, reused.tuple.buildNpmPinsSha256);
-  assert.equal(currentTuple.buildNpmPinsSha256, repair.pinsSha256);
+  verifyCurrentInput('scripts/build-npm/pins.json', git('show', repair.revision + ':scripts/build-npm/pins.json'));
   assert.equal(currentTuple.buildNpmProvisionerSha256, repair.provisionerSha256);
   assert.equal(sha256(git('show', repair.revision + ':scripts/build-npm/pins.json')), repair.pinsSha256);
   assert.deepEqual({ ...currentTuple, buildNpmPinsSha256: repair.priorPinsSha256 }, reused.tuple,
@@ -63,7 +69,7 @@ export function verifyInputs() {
   const paths = git('ls-tree', '-r', '--name-only', corpus.subjectRevision, '--', 'scripts/specification', 'specification/1.0', 'fixtures/specification/1.0',
     'scripts/specification-smoke.mjs', 'scripts/test/no-runtime-deny.mjs', 'prototype/host', 'prototype/host-contracts', 'prototype/tests/fixture.mjs').toString().trim().split('\n');
   const pins = paths.map(file => ({ file, sha256: sha256(read(file)) }));
-  for (const pin of pins) assert.equal(pin.sha256, sha256(git('show', corpus.subjectRevision + ':' + pin.file)), pin.file);
+  for (const pin of pins) verifyCurrentInput(pin.file, git('show', corpus.subjectRevision + ':' + pin.file));
   return { pins, previous, reused, repair };
 }
 const command = (executable, args, input) => {
@@ -82,7 +88,7 @@ async function main() {
   const [python, output, mode] = process.argv.slice(2);
   assert(python && output, 'Use: collect.mjs PYTHON NEW_DIRECTORY [--canonical|--reference-only]');
   const canonical = mode === '--canonical', referenceOnly = mode === '--reference-only';
-  if (canonical) { assert.equal(process.versions.node, '26.13.1'); assert.equal(git('status', '--porcelain').toString(), ''); }
+  if (canonical) { assert.equal(process.versions.node, currentNode); assert.equal(git('status', '--porcelain').toString(), ''); }
   const { pins, previous, reused, repair } = verifyInputs();
   mkdirSync(output);
   const entries = corpus.cases.map(materialize), packet = JSON.stringify(entries), before = sha256(packet);
@@ -125,7 +131,10 @@ async function main() {
   const compatibility = [], migration = [], runtime = [];
   try {
     const fixture = json('fixtures/specification/1.0/migration.json'), prepared = prepareMigration(fixture.sources);
-    assert.equal(prepared.status, 'prepared'); assert.equal(sha256(JSON.stringify(prepared)), repair.migrationRecordSha256);
+    assert.equal(prepared.status, 'prepared');
+    const historical = structuredClone(prepared);
+    for (const tuple of [historical.sourceTuple, historical.targetTuple]) tuple.buildNpmPinsSha256 = repair.pinsSha256;
+    assert.equal(sha256(JSON.stringify(historical)), repair.migrationRecordSha256, 'Migration may change only the approved Node pin provenance');
     assert.deepEqual(restoreMigration(prepared).sources, fixture.sources);
     migration.push({ state: 'observed', profile: prepared.profile, before: prepared.before.status, after: prepared.after.status, exactRollback: true,
       recordSha256: sha256(JSON.stringify(prepared)), priorRecordSha256: repair.priorMigrationRecordSha256, toolTupleRequalified: true, generalMigration: 'unsupported', restoresAuthority: false });

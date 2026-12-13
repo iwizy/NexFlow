@@ -50,7 +50,7 @@ for(const pin of e.sourceInputs){
 assert.equal(e.sourceInputs.length,93);
 // Current release summaries advance after publication; original reviewed bytes
 // remain exact Git blobs. All other review inputs stay byte-exact today.
-const forwardStatus=new Set(['README.md','CHANGELOG.md','docs/index.md','docs/roadmap.md','docs/release-plan.md','docs/compatibility-matrix.md','release/README.md','rfcs/README.md','docs/feature-status-registry.md','scripts/release-0-9-readiness-smoke.mjs','scripts/release-0-9-source-smoke.mjs','scripts/release-0-8-readiness-smoke.mjs']);
+const forwardStatus=new Set(['README.md','CHANGELOG.md','docs/index.md','docs/roadmap.md','docs/release-plan.md','docs/compatibility-matrix.md','release/README.md','rfcs/README.md','docs/feature-status-registry.md','scripts/release-0-9-readiness-smoke.mjs','scripts/release-0-9-source-smoke.mjs','scripts/release-0-8-readiness-smoke.mjs','scripts/release-0-7-readiness-smoke.mjs']);
 for(const pin of e.reviewInputs){
   assert.equal(sha(reviewed(pin.path)),pin.sha256,pin.path);
   if(!forwardStatus.has(pin.path)&&!currentBuildInputs.has(pin.path))assert.equal(sha(read(pin.path)),pin.sha256,pin.path);

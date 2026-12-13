@@ -51,7 +51,7 @@ The first Node 26.15.0 PR run exposed a historical 0.7 check that compared the
 current package trees and security collector to the old release. The verifier
 still checks the old Git sources exactly. Current package deltas now require
 the explicit version-pin transition and the current package/security checks.
-See the [retained 0.7 check failure](https://github.com/iwizy/NexFlow/actions/runs/49154656044).
+See the [retained 0.7 check failure](https://github.com/iwizy/NexFlow/actions/runs/49154656044). The 0.9 archive check also verified the old 0.7 verifier. It now resolves that original hash from the published 0.9 source. See the [retained 0.9 check failure](https://github.com/iwizy/NexFlow/actions/runs/49154921629).
 
 ## Every 1.0 Release-Plan Criterion
 

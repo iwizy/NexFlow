@@ -107,7 +107,7 @@
     },
     {
       "path": "release/1.0/review.md",
-      "sha256": "3b799527d619c0a01b7d7d9dba66d4f467e765db0ff2e09494b51206115644a5"
+      "sha256": "b9e9f7548a5e928970af8b0a7a4e189f29f036b586b826ec8206f2873c74c84c"
     },
     {
       "path": "scripts/build-npm/node-requalification.mjs",
@@ -163,7 +163,7 @@
     },
     {
       "path": "scripts/release-0-9-readiness-smoke.mjs",
-      "sha256": "e012ddb6e1a9f48aff08f5b139a16255b0a50a1c35ee89aba138ae97e315f401"
+      "sha256": "1364511410ae43caf45c4301e6a891515a5e18570d3cd74c6979ce7f13e14f26"
     },
     {
       "path": "scripts/release-0-9-source-smoke.mjs",

@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
+import { blob } from './build-npm/node-requalification.mjs';
 import { normalize, normalizeDiagnostic, compareRows, oracleFindings, corpusSha256, implementationRevision } from './interoperability-compare.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.resolve(process.argv[2] ?? path.join(root,'docs/0.8/nf-120-evidence'));
@@ -16,10 +17,13 @@ const read = file => readFileSync(path.join(output,file));
 const summary = JSON.parse(read('summary.json'));
 const corpus = JSON.parse(readFileSync(path.join(root,'fixtures/interoperability/v1/corpus.json')));
 assert.equal(summary.corpusSha256, corpusSha256); assert.equal(summary.caseCount,447);
-assert.equal(summary.implementationRevision,implementationRevision);
+const historical = !process.argv[2];
+const revision = historical ? implementationRevision : execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+assert.equal(summary.implementationRevision, revision);
+if (!historical) assert.equal(summary.baselineImplementationRevision, implementationRevision);
 assert.equal(summary.corpusInputRevision,corpus.inputRevision);
 assert.equal(summary.outcome,'comparison-recorded-with-gaps');
-for (const pin of [...summary.adapterSources,...summary.implementationPins]) assert.equal(sha(readFileSync(path.join(root,pin.file))),pin.sha256,pin.file);
+for (const pin of [...summary.adapterSources,...summary.implementationPins]) assert.equal(sha(historical ? blob('a37d10a92f24a2a5c57f9c2212fa0f1e7807b8d0', pin.file) : readFileSync(path.join(root,pin.file))),pin.sha256,pin.file);
 const entries = [];
 for (const suite of corpus.suites) {
   const pin = corpus.sources.find(source => source.path === suite.file);
@@ -34,7 +38,7 @@ const validate = new Ajv2020({strict:false}).compile(JSON.parse(readFileSync(pat
 const reports = {};
 for (const subject of ['reference','python']) {
   const report = JSON.parse(read(subject+'.json')); assert(validate(report),JSON.stringify(validate.errors));
-  assert.equal(report.corpusSha256,corpusSha256); assert.equal(report.subject.revision,implementationRevision);
+  assert.equal(report.corpusSha256,corpusSha256); assert.equal(report.subject.revision,revision);
   const runs = summary.rawHashes[subject].map(receipt => {
     const bytes=read(receipt.file);assert.equal(sha(bytes),receipt.sha256);
     return bytes.toString().trim().split('\n').map(line=>JSON.parse(line));

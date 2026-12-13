@@ -30,10 +30,12 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: '26.13.1'
+          node-version: '26.15.0'
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12.15'
+      - name: Provision pinned isolated build npm
+        run: node scripts/build-npm/provision.mjs --out "$RUNNER_TEMP/nexflow-build-npm" --github-env
       - name: Provision unchanged locked tools
         run: |
           npm ci --ignore-scripts --no-audit --no-fund

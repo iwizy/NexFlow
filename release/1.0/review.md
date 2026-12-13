@@ -25,6 +25,34 @@ At a later main cut, compare its full Git tree with the successful reviewed
 candidate and rebind the record to the exact approved main revision. A different
 implementation, lock, input, target or archive requires affected qualification.
 
+## December Node Security Requalification
+
+The 11 December [post-merge package scan](https://github.com/iwizy/NexFlow/actions/runs/48799333361)
+on `a37d10a92f24a2a5c57f9c2212fa0f1e7807b8d0` found a newer external Node security
+release while the toolchain was pinned to 26.13.1. The source candidate now
+requires Node **26.15.0**. The official bulletin covers 26.x and includes
+fixes to networking and bundled dependencies used by maintenance tooling.
+Build provisioning and advisory collection use HTTPS. The validation-only CLI
+has a separate offline scope. See the [Node.js bulletin](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases).
+
+The isolated npm 11.20.0 overlay retains its packages and tree digest. The
+package verifier still checks the current runtime, latest security release and
+bundled undici, plus the same advisory dispositions. The source candidate CI
+reruns packages, offline lifecycle, native authoring/source archives and the
+static corpus. The historical packages and receipts retain their original Node
+and byte digests. The new migration record binds the new toolchain tuple. For
+rollback of an older record, use the exact original toolchain and source tuple.
+The [transition record](node-security-requalification.json) binds the changed
+inputs. The published preview remains a separately versioned snapshot with its
+original Node requirement. Use this review together with the CI for the selected
+source revision before promoting a release candidate.
+
+The first Node 26.15.0 PR run exposed a historical 0.7 check that compared the
+current package trees and security collector to the old release. The verifier
+still checks the old Git sources exactly. Current package deltas now require
+the explicit version-pin transition and the current package/security checks.
+See the [retained 0.7 check failure](https://github.com/iwizy/NexFlow/actions/runs/49154656044). The 0.9 archive check also verified the old 0.7 verifier. It now resolves that original hash from the published 0.9 source. See the [retained 0.9 check failure](https://github.com/iwizy/NexFlow/actions/runs/49154921629).
+
 ## Every 1.0 Release-Plan Criterion
 
 | Criterion | Disposition and exact evidence |

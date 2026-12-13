@@ -9,7 +9,7 @@ import path from 'node:path';
 
 const [target,out]=process.argv.slice(2);
 const targets={'linux-amd64':['linux','x64'],'macos-arm64':['darwin','arm64'],'windows-amd64':['win32','x64']};
-assert.deepEqual([process.platform,process.arch],targets[target]);assert.equal(process.versions.node,'26.13.1');
+assert.deepEqual([process.platform,process.arch],targets[target]);assert.equal(process.versions.node,'26.15.0');
 const runners={'linux-amd64':'ubuntu-24.04','macos-arm64':'macos-15','windows-amd64':'windows-2025'};
 const systemVersion=process.platform==='darwin'?execFileSync('sw_vers',['-productVersion'],{encoding:'utf8'}).trim()
   :process.platform==='win32'?execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command','(Get-CimInstance Win32_OperatingSystem).Caption'],{encoding:'utf8'}).trim()

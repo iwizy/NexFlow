@@ -156,7 +156,7 @@ const targetArg = process.argv.indexOf('--target');
 if (targetArg !== -1) {
   const targets = { 'linux-amd64': ['linux', 'x64'], 'macos-arm64': ['darwin', 'arm64'], 'windows-amd64': ['win32', 'x64'] };
   assert.deepEqual([process.platform, process.arch], targets[process.argv[targetArg + 1]], 'Native target mismatch');
-  assert.equal(process.versions.node, '26.13.1', 'Exact source target toolchain');
+  assert.equal(process.versions.node, '26.15.0', 'Exact source target toolchain');
 }
 try {
   for (const { source, text } of originals) writeFileSync(path.join(scratch, source), text);

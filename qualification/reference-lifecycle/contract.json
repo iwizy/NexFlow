@@ -1,7 +1,7 @@
 {
   "task": "NF-109",
   "scope": "Unsigned external-Node validation-only developer preview; no product publication",
-  "node": "26.13.1",
+  "node": "26.15.0",
   "npm": "11.20.0",
   "targets": [
     {"id":"linux/amd64","platform":"linux","architecture":"x64","runner":"ubuntu-24.04","osMajor":"24.04"},

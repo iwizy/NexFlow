@@ -1,9 +1,10 @@
 # Isolated Reference Build npm
 
-Current reference package builds use Node **26.13.1** and an isolated,
+Current reference package builds use Node **26.15.0** and an isolated,
 checksum-pinned npm **11.20.0 security overlay revision 2**. This is a qualified
 project build tool, not a new upstream npm release or a global installation.
 Published source/preview archives and their provenance remain unchanged.
+See the [December Node security requalification](../release/1.0/review.md#december-node-security-requalification) for the updated source toolchain and the boundary of the published preview.
 
 ## Exact Repair
 

@@ -5,12 +5,13 @@ NF-106 implements the source entry for the bounded
 and version. It uses the separate NF-105 library through its public package
 entry, not a historical CLI or another language backend.
 
-Status: **published developer preview**. Package identity is
-`@nexflow/cli` `0.5.0-alpha.1`, with matching `@nexflow/validation` and exact
-Node 26.13.1. The bin mapping points to `dist/main.js`. NF-107 supplies the
-[actual tarball/dependency closure and offline installation candidate](reference-package-candidate.md);
-[security](reference-package-security.md) and [native lifecycle](reference-native-lifecycle.md)
-now have candidate-bound evidence. The [final review](../release/0.5-preview-review.md)
+The published `v0.5.0-alpha.1` archives contain `@nexflow/cli` and
+`@nexflow/validation` at version `0.5.0-alpha.1` and require exactly
+**Node.js 26.13.1**. The release tag records this pin in both package manifests,
+and the CLI checks it at startup. The bin mapping points to `dist/main.js`.
+NF-107 supplies the [tarballs and offline installation evidence](reference-package-candidate.md).
+The [security](reference-package-security.md) and [native lifecycle](reference-native-lifecycle.md)
+reports identify the candidate they tested. The [final review](../release/0.5-preview-review.md)
 selects the exact documented archives available from the
 [published alpha](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1).
 Use the [portable install/quick start](reference-cli-installation.md) and
@@ -19,9 +20,10 @@ This is not an `NF-CLI` or full semantic claim.
 
 ## Build And Run
 
-Follow the [package build instructions](../packages/cli/README.md). The local
-build makes a development dependency link; the executable itself has no
-source-checkout fallback. Until a qualified CLI artifact exists, invoke it as:
+Build from the current source checkout with **Node.js 26.15.0** and the
+[isolated npm 11.20.0 overlay, revision 2](build-npm-toolchain.md). Follow the
+[package build instructions](../packages/cli/README.md) to create the development
+dependency link and build the local executable. Run the resulting source build with:
 
 ```sh
 node packages/cli/dist/main.js validate --root examples/minimal-team

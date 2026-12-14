@@ -39,7 +39,7 @@ jobs:
           node-version: '26.15.0'
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          python-version: '3.12.15'
+          python-version: '3.14.11'
       - name: Verify the tag and provision isolated build npm
         working-directory: release-input
         shell: bash

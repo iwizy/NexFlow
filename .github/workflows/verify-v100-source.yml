@@ -1,0 +1,65 @@
+name: Verify v1.0.0 Public Source Archives
+on:
+  push:
+    branches: [nf-127-public-source-verification]
+    paths: [.github/workflows/verify-v100-source.yml, scripts/verify-v100-source.py]
+
+permissions:
+  contents: read
+
+jobs:
+  public-source:
+    name: Public source archives (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {target: linux-amd64, runner: ubuntu-24.04}
+          - {target: macos-arm64, runner: macos-15}
+          - {target: windows-amd64, runner: windows-2025}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      SHA256SUMS_SHA256: 91bbe7b4c5b28a0fe429747750c599aeb0eca356f344587f29f78bf211c1bb2c
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: controls
+      - name: Preserve source bytes when provisioning locked dependencies
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: refs/tags/v1.0.0
+          fetch-depth: 0
+          persist-credentials: false
+          path: release-input
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.15.0'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12.15'
+      - name: Verify the tag and provision isolated build npm
+        working-directory: release-input
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = 'de282a366d037c64badb802b2b1d23564cae5477'
+          node scripts/build-npm/provision.mjs --out "$RUNNER_TEMP/nexflow-build-npm" --github-env
+      - name: Install locked prerequisites separately from the public archives
+        working-directory: release-input
+        run: npm ci --ignore-scripts --no-audit --no-fund --update-notifier=false --proxy=false --https-proxy=false --registry=https://registry.npmjs.org/
+      - name: Verify downloaded ZIP and TAR.GZ and run offline checks on both
+        shell: bash
+        run: |
+          python controls/scripts/verify-v100-source.py \
+            --repo release-input --deps release-input/node_modules \
+            --target '${{ matrix.target }}' --out "$RUNNER_TEMP/nf127-public-source" \
+            --checksums-sha256 "$SHA256SUMS_SHA256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v1.0.0-public-source-${{ matrix.target }}
+          path: ${{ runner.temp }}/nf127-public-source/
+          if-no-files-found: warn
+          retention-days: 90

@@ -1,6 +1,6 @@
 # Release Plan
 
-Current source release: [**`v0.9.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.9.0).
+Current source release: [**`v1.0.0`**](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0).
 
 NexFlow is specification-first. Releases describe specification maturity, validation coverage, examples, governance, and future implementation boundaries. They do not imply that a runtime engine exists.
 
@@ -55,11 +55,11 @@ backdate releases, or rewrite published history.
 `2026-10-01`. `v0.4.0` runtime decision readiness was separately published and
 download-verified on `2026-10-28`. `v0.5.0-alpha.1` was published on
 `2026-11-12`, `v0.6.0` on `2026-11-15`, `v0.7.0` on `2026-11-26`,
-`v0.8.0` on `2026-11-29`, and `v0.9.0` on `2026-12-01`. The next line is
-`1.0` Stable Core Specification; publication does not start its tasks or accept
-its remaining contract decisions. The
-[0.9 publication receipt](https://github.com/iwizy/NexFlow/releases/download/v0.9.0/PUBLICATION.json)
-records exact source/archive/native-check results.
+`v0.8.0` on `2026-11-29`, `v0.9.0` on `2026-12-01`, and
+[`v1.0.0`](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0) on `2026-12-14`. The
+[1.0 publication record](https://github.com/iwizy/NexFlow/releases/download/v1.0.0/PUBLICATION.json) and
+[native public-download verification](https://github.com/iwizy/NexFlow/actions/runs/49249575511) record the exact
+commit and validated archives for the stable source milestone.
 The [0.2 review packet](../release/0.2-release-review.md) and
 [0.3 review packet](../release/0.3-release-review.md) map the existing evidence
 to their respective criteria. Their scope, compatibility, and limitations were
@@ -75,7 +75,7 @@ the repository prototype or beta checklist an installable `0.5` CLI.
 
 Repository release tags and manifest `specVersion` are separate identifiers.
 The published snapshots through `v0.9.0` continue to accept only
-`specVersion: "0.1"`; they do not introduce corresponding new manifest dialects.
+`specVersion: "0.1"`. The `v1.0.0` source release adds authored `specVersion: "1.0"` alongside the preserved 0.1 source reader.
 See [Versioning](versioning.md).
 
 ## `0.1` Draft Foundation
@@ -368,15 +368,15 @@ S1-S6/C01-C18 and the future authored 1.0/schema-ID/migration choice on
 preserves the exact source decision and state at adoption. The
 [implemented schema/reader/migration scope](1.0/schema-reader-migration.md) now
 supplies 18 versioned schemas, a source-only 0.1/1.0 dispatcher and a qualified
-minimal identity migration/rollback route. Original 0.1 inputs remain exact;
-full semantic qualification and publication remain separate.
+minimal identity migration/rollback route. Original 0.1 inputs remain exact.
+Static semantic qualification retains the declared support boundaries.
 
 | Existing task / next PR | Required scope | Actual state |
 | --- | --- | --- |
 | NF-125 current PR | Normative contracts, owning-document/catalog/index synchronization and revision-bound adoption. | Adopted and integrated; exact source decision retained. |
 | NF-125 follow-up implementation PR | Real 1.0 schemas with local-ref closure, 0.1/1.0 reader dispatch, before/after/unsupported migration and exact rollback evidence. Preserve original 0.1 inputs and reject unknown authority/target intent. | Implemented, qualified and integrated in main in bounded source-authoring scope. Explicit unsupported migration routes remain. |
 | NF-126 | Qualify actual supported claims on the common normative corpus and real independent implementations, including safety/approval negatives. | NF-126 [qualification evidence](1.0/conformance-review.md): independent schema and static-semantic interfaces, exact inputs and retained limits. Release review remains NF-127; source qualification does not publish 1.0. |
-| NF-127 | Exact-candidate stable readiness, ownership/support/security boundaries and separate publication approval. | [Prepared source/static review](../release/1.0/review.md), record, notes and native archive rehearsal. Exact-head CI and separate main/tag/source-release instructions remain required. |
+| NF-127 | Exact-candidate stable readiness, ownership/support/security boundaries and separate publication approval. | [Source/static review](../release/1.0/review.md) ready-with-notes, [v1.0.0 published](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0) and both source archives [verified natively](https://github.com/iwizy/NexFlow/actions/runs/49249575511). |
 
 No duplicate task cards are introduced. New source-authoring checks qualify
 their actual schema/migration scope; neither those nor existing 0.1/toolchain

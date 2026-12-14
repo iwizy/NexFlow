@@ -109,17 +109,17 @@ triage against current code does not promise backports to every historical tag.
 
 | Surface | Current status |
 | --- | --- |
-| `develop` | Active pre-release specification and implemented-tooling maintenance. |
-| `v0.9.0` | Latest published source milestone; retained authoring migrations and adopted version/support policy remain scoped to 0.1 Draft. Five interoperability differences, 306 outside-common cases, dated dependency risks and scan gaps remain in `release/0.9/review.md`. Source checks are offline and the host remains synthetic. |
+| `develop` | Active specification and implemented-tooling maintenance. |
+| `v1.0.0` | Latest published source milestone; see the [stable-core source release](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0). Security maintenance for the included contract follows P1-P6. The published checks cover offline source validation and dated build-tool evidence. |
+| `v0.9.0` | Historical stabilization source milestone; retained authoring migrations and adopted version/support policy remain scoped to 0.1 Draft. Five interoperability differences, 306 outside-common cases, dated dependency risks and scan gaps remain in `release/0.9/review.md`. Source checks are offline and the host remains synthetic. |
 | Earlier release tags | Historical snapshots; include the exact revision when reporting an issue. |
-| Manifest `specVersion: "0.1"` | The authored format, separate from release and package versions; not a security-support branch identifier. |
+| Authored `specVersion: "1.0"` and legacy `"0.1"` | Version identifiers for the stable included contract and preserved Draft format. Security maintenance is tracked by repository release line. |
 | CLI and validation packages `0.5.0-alpha.1` | Published unsigned developer preview; exact archive and target limits are recorded in the installation and support guides. |
 
-The accepted 1.0 contract is available in current source, not a published 1.0
-package or runtime. At a separately approved stable source publication, the
-already adopted [P1-P6 policy](rfcs/RFC-0026-stable-version-support-and-compatibility.md)
-applies to its explicitly included contract and maintained line. This review
-adds no backport branch, new responder, SLA, signer or support window.
+The adopted [P1-P6 policy](rfcs/RFC-0026-stable-version-support-and-compatibility.md)
+applies to the explicitly included contract and maintained 1.x source line.
+Published CLI and library previews retain their own version and support scope.
+Security intake is best effort under the single-maintainer process.
 
 See [Versioning](docs/versioning.md) for the independent version domains and
 [library qualification scope](docs/reference-validation-library.md) for its

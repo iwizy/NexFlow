@@ -21,12 +21,20 @@ adds a provider-neutral policy profile and offline validation evidence.
 Provider bindings, live issue operations, synchronization, and inbound events
 remain unimplemented; this does not advance a release or CLI readiness gate.
 
-## Current Checkpoint: `v0.9.0`
+## Current Checkpoint: `v1.0.0`
 
-Current source release: [**`v0.9.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.9.0).
+Current source release: [**`v1.0.0`**](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0).
+Stable core S1-S6/C01-C18, the 1.0 source reader and bounded migration are
+published. Both source archives passed [native offline checks](https://github.com/iwizy/NexFlow/actions/runs/49249575511)
+on Linux AMD64, macOS ARM64 and Windows AMD64. The maintenance policy follows
+[adopted RFC-0026 P1-P6](../rfcs/RFC-0026-stable-version-support-and-compatibility.md).
+The source release keeps the validated static scope and the published tooling
+preview has its own support limits.
+
+## Previous Stabilization Checkpoint `v0.9.0`
 The Stabilization Candidate source milestone is published and
 [download-verified](../release/0.9/publication-result.md) on Linux AMD64,
-macOS ARM64 and Windows AMD64. The published sequence is 0.1 foundation,
+macOS ARM64 and Windows AMD64. The preceding sequence is 0.1 foundation,
 0.2 validation/conformance, 0.3 semantic consistency, 0.4 decision readiness,
 0.5.0-alpha.1 tooling, 0.6 fixture host, 0.7 extension hardening,
 0.8 interoperability review and 0.9 stabilization source review.
@@ -39,7 +47,7 @@ retains 24 migration observations and six byte restorations.
 [RFC-0026](../rfcs/RFC-0026-stable-version-support-and-compatibility.md) P1-P6
 is explicitly accepted; current Draft/alpha support remains best effort.
 
-Manifest **0.1 / Draft** remains selected for the unchanged language. The
+The `v0.9.0` snapshot retains manifest **0.1 / Draft**. The
 [0.8 comparison](0.8/interoperability-comparison.md) retains 136 exact matches
 and five differences in 141 shared cases, with 306 outside common support.
 The [published tooling](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1)
@@ -48,7 +56,8 @@ remains a single-operation synthetic offline source fixture. Live integrations,
 executable extension loading, production runtime and full conformance remain
 deferred; public source checks do not expand installer or signing support.
 
-The next release line is **1.0 Stable Core Specification**.
+### Stable Core Adoption And Qualification
+
 [NF-125 / Accepted RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md) now records
 S1-S6/C01-C18 and the authored 1.0 choice, adopted on 2026-12-05.
 The [adoption review](../rfcs/reviews/2026-12-05-stable-core-adoption.md) separates
@@ -57,9 +66,10 @@ the historical adoption from the implemented
 NF-125, subsequent NF-126 qualification and NF-127 release review. Existing 0.1
 support, all retained failures and the published milestones remain unchanged.
 NF-126 is integrated into develop through #178 then #177, with successful
-post-merge CI. [NF-127](../release/1.0/review.md) now prepares the exact-candidate
-source/static release review and native archive rehearsal. Source-main promotion
-and publication remain separate decisions. Dated snapshots below retain their
+post-merge CI. [NF-127](../release/1.0/review.md) records the source/static
+review and native archive rehearsal. [PR #181](https://github.com/iwizy/NexFlow/pull/181)
+promoted the reviewed tree, and the [release](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0) records the separate
+publication and public-download validation. Dated snapshots retain their
 original scope and outcomes.
 
 The dated [0.2 validation/conformance checkpoint](0.2-validation-checkpoint.md)

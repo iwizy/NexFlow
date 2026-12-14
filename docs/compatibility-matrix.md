@@ -1,6 +1,6 @@
 # Compatibility Matrix
 
-Current source release: [**`v0.9.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.9.0).
+Current source release: [**`v1.0.0`**](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0).
 
 This matrix records which NexFlow specification, schema, example, validator,
 CLI, runtime, and extension combinations are supported by the repository today.
@@ -11,7 +11,7 @@ retained migration/restoration evidence and explicitly adopted version/support
 policy without declaring a stable core. The [0.8 source milestone](../release/0.8/publication-result.md)
 retains 141 shared reference/Python cases: 136 exact normalized matches and five
 diagnostic/layer differences; 306 cases remain outside common support. The
-manifest stays 0.1 / Draft with exact-snapshot compatibility. Public source
+legacy manifest stays 0.1 / Draft in those exact snapshots. Public source
 checks do not extend the published 0.5.0-alpha.1 package or runtime support.
 
 The [2026-12-05 core adoption](../rfcs/reviews/2026-12-05-stable-core-adoption.md)
@@ -20,8 +20,10 @@ selects normative S1-S6/C01-C18 and authored 1.0. The
 versioned schemas, an explicit dual-version reader and bounded migration/rollback.
 [NF-126](1.0/conformance-review.md) has qualified independent schema/static
 semantic interfaces in their named scope. [NF-127](../release/1.0/review.md)
-reviews that exact source candidate; public v1.0.0, runtime and general migration
-remain separate. Historical 0.9/0.8 language claims above describe their tags.
+records the reviewed source scope. Published [v1.0.0](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0) includes those
+static interfaces and the qualified migration and rollback route for the minimal
+Project + AgentSet profile. Runtime, general migration and published package
+support have separate evidence requirements.
 
 The [Feature Status Registry](feature-status-registry.md) separately owns the
 cross-surface lifecycle inventory. Accepted, Draft, Experimental, Deprecated
@@ -85,7 +87,8 @@ row, manifest dialect, published release or older validator claim subject.
 | Surface | Current contract | Status | Evidence | Explicit limitation |
 | --- | --- | --- | --- | --- |
 | `0.1` release scope | Frozen 17-kind baseline with explicit RFC treatment, optional surfaces, migration-only forms, and deferred work | Specified | `docs/0.1-scope.md`, `v0.1.0` release evidence | The release decision covers one exact repository snapshot; it does not imply runtime behavior, accepted draft RFCs, or `1.0` stability. |
-| Specification | `specVersion: "0.1"` draft | Specified | Core docs, manifest reference, RFCs | Pre-`1.0`; fields and semantics may change with migration guidance. |
+| Legacy specification | `specVersion: "0.1"` Draft | Preserved | [Manifest reference](manifest-reference.md) | Historical files and the existing 0.1 reader scope are retained. |
+| Stable core specification | `specVersion: "1.0"` and adopted S1-S6/C01-C18 | Published source | [Stable core contracts](1.0/stable-core-contracts.md), [static qualification](1.0/conformance-review.md) | Covers the adopted contract and measured static scope. |
 | Security policy composition | Draft operation scope, independent policy intersection, revalidation, untrusted content, bounded work, and failure review model | Specified | [Security Model](security-model.md), [RFC-0022](../rfcs/RFC-0022-security-policy-composition.md) | Draft proposal and manual scenarios only; no complete policy evaluator, principal authentication, isolation, live approval, revocation, or uncertain-effect enforcement. |
 | JSON Schemas | `0.1` across 17 manifest kinds plus common definitions | Implemented | `schemas/*.schema.json` | Structural validation only; schemas do not prove cross-manifest meaning or safety. |
 | Schema bundle publication | Language-neutral, single-`specVersion` archive, index, digest, deterministic build, and consumer verification contract | Specified | `docs/schema-bundle-publication.md`, `schemas/README.md` | No bundle, index schema, builder, reproducible artifact, independent artifact version, hosted endpoint, signature, provenance, or package is published. |
@@ -94,7 +97,7 @@ row, manifest dialect, published release or older validator claim subject.
 | Interoperability comparison | Frozen 447-case corpus; reference/Python shared intersection of 141 cases, with 136 exact matches and 5 diagnostic/layer differences | Recorded with gaps | [Comparison report](0.8/interoperability-comparison.md), `node scripts/interoperability-comparison-smoke.mjs` | 306 cases remain outside common support; [NF-121 dispositions](0.8/interoperability-resolution.md) retain all five differences. The [0.8 source review](../release/0.8/review.md) is ready-with-notes, with no winner, full semantics, runtime qualification or new public Python support. Its [separate publication](../release/0.8/publication-result.md) is complete. |
 | Migration planning | Reusable change classification, version-domain map, migration record skeleton, fail-closed procedure, evidence, rollback, and current route inventory | Specified | `docs/migration-guide.md`, surface-specific migration guides | Planning guidance only; no general migration command, executable rewrite, new support window, deprecation deadline, or version change is introduced. |
 | Retained authoring migration qualification | 24 before/preferred/conflict/invalid observations covering all ten deprecated fields; six byte restorations and exact current/0.8 schema pairing | Recorded with limits | [NF-123 qualification](0.9/stabilization-qualification.md), `node scripts/stabilization-migrations-smoke.mjs` | Five restored inputs validate; the historical opaque credential input remains rejected. No automatic converter, arbitrary policy equivalence, runtime rollback or stable-core readiness. |
-| Adopted stable support policy | RFC-0026 P1-P6 and explicit 0.9/1.0 decision boundaries | Accepted; current 0.1 Draft unchanged | [RFC](../rfcs/RFC-0026-stable-version-support-and-compatibility.md), [adoption](../rfcs/reviews/2026-12-01-stable-support-policy-adoption.json), [0.9 review](../release/0.9/review.md) | Future correction support is the latest patch of the latest minor in one explicitly maintained stable major; older patch/minor backports are not promised. Current Draft/alpha stays best effort; no SLA, new removal deadline or implemented stable core. |
+| Adopted stable support policy | RFC-0026 P1-P6 and explicit 0.9/1.0 decision boundaries | Accepted for the maintained stable source line | [RFC](../rfcs/RFC-0026-stable-version-support-and-compatibility.md), [adoption](../rfcs/reviews/2026-12-01-stable-support-policy-adoption.json), [0.9 review](../release/0.9/review.md) | Future correction support is the latest patch of the latest minor in one explicitly maintained stable major; older patch/minor backports are not promised. Historical Draft and alpha remain best effort. The included stable source line follows P1-P6. |
 | Accepted stable core | S1-S6 declaration/reference/authority/claim rules and C01-C18 dispositions | Accepted normative boundary; source schema/authoring support | [RFC-0027](../rfcs/RFC-0027-stable-core-contracts.md), [implementation scope](1.0/schema-reader-migration.md) | NF-126 qualifies 290 schema cases and 257 declared semantic operations; NF-127 source review retains all differences/unsupported. Published 0.1 packages and experimental/runtime axes are unchanged. |
 | Repository schema validator | Current repository schema snapshot and reference examples | Implemented | `npm run validate`, [draft validator statement](../conformance/REPOSITORY-VALIDATOR-CLAIM.md) | Statement is pinned to one prior commit and marks `NF-SCHEMA` partial for maintained examples; no published validator, general project-input support, complete semantics, CLI conformance, or runtime preflight. |
 | Negative schema fixtures | Required field, enum value, ID format, and unknown kind rejection | Implemented | `npm run negative-schema-fixtures`, `fixtures/schema/invalid/` | Four focused rejection categories, not a complete invalid-input or diagnostic conformance suite. |

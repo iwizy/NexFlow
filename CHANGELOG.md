@@ -6,7 +6,26 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Update the source qualification and package toolchain to Node 26.15.0 for
+  the December security release. Retain the isolated npm overlay and published
+  preview snapshots, and repeat the source, package and security checks.
+
+- Prepared NF-127 source/static 1.0 release review, exact evidence, support/version
+  boundaries, notes, publication instructions and three-target source archive
+  rehearsal. Preserved historical failures, 0.1 inputs and published preview
+  package versions; no release or expanded runtime/migration support is claimed.
+
+- Cache completed actor authority results per validation in both static interpreters, avoiding exponential shared-DAG expansion while preserving every-branch human checks and cycle refusal.
+
+- Add independent source-level 1.0 static semantic interpreters and qualification for exact references, graph and declared authority rules; preserve prior unsupported and runtime boundaries.
+
+- Repair the isolated build installer: pinned glob 14.0.6, minimatch 11.0.10 and required path-scurry 3.0.3, retaining explicit parent-range provenance and package security gates.
+
 ### Added
+
+- Added NF-126 source-bound normative qualification inputs and independent schema
+  observations and static-semantic qualification, retaining initial failed evidence,
+  legacy divergences and explicit source/CLI/runtime/version limits.
 
 - Recorded explicit 2026-12-05 adoption of RFC-0027 S1-S6/C01-C18 and the
   authored 1.0/immutable-schema-ID/migration option from exact proposal 828813f.
@@ -22,8 +41,9 @@ This project follows a specification-first process. Breaking changes must includ
 - Prepared NF-125 / Draft RFC-0027 with six proposed stable-core slices,
   C01-C18 dispositions, exact required/reference baseline and compatibility/
   safety review. Scope adoption and a separate language/schema/migration
-  decision remain pending; current 0.1 Draft, schemas, implementation and all
-  frozen evidence remain unchanged. This is not a stable format or 1.0 release.
+  decision were pending at proposal time. The later explicit adoption and
+  implementation entries above supersede that preparation state; its frozen
+  evidence remains historical. This entry did not publish 1.0.
 
 ### Fixed
 

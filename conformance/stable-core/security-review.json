@@ -1,0 +1,197 @@
+{
+  "formatVersion": "1",
+  "reviewedAt": "2026-12-06",
+  "sourceRevision": "25f1867641310e3377f348843bcb51197a8fa38f",
+  "securityReportSha256": "526b1f8bdc73f088a88a4fe1687317c7b366ec26441a8ee6c1f3987fcb59f72e",
+  "pins": {
+    "path": "scripts/build-npm/pins.json",
+    "sha256": "2f4407921dc703ec128275ab2684ef846fa71dbc7a39167ed5831a2b94643480"
+  },
+  "locks": [
+    {
+      "path": "package-lock.json",
+      "sha256": "52a0d98e38a0ffccb6e84397965918a8303b1b527e231105faab3dded7038bbd"
+    },
+    {
+      "path": "packages/validation/package-lock.json",
+      "sha256": "e359af03ea9c262d18459caecc713471ca3191cf4a20eb5a4d9f11338a754dd6"
+    }
+  ],
+  "scanner": {
+    "name": "OSV exact-version API",
+    "collectorVersion": 1,
+    "responseHashMethod": "SHA-256 of recursively key-sorted JSON; array order preserved",
+    "collectorSha256": "1ae21e2e3defe25294a51461e3e32568718d12bb730b29ecd33d8b35ad734a49",
+    "policySha256": "8335be995abf50138c4da388303473f505d46c5a166d9d7a5186f78f6bd28cf2",
+    "limitations": "Dated advisory matches, not proof of absence; non-npm native/OS components require separate target qualification"
+  },
+  "sourceStatus": "tracked inputs equal producer commit and current checkout; no dependency, pin, schema or risk-policy changes",
+  "toolOrigin": "npm 11.20.0 archive plus the existing verified security overlay; logical paths are relative to that tool archive",
+  "toolRootManifestSha256": "61a7554a8e9eef42eca2ad2bee87ba3f34b3200368e2a681bdf186fb214cd780",
+  "findings": [
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/glob",
+      "name": "glob",
+      "version": "13.0.6",
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "severity": "MODERATE",
+      "disposition": "requires-review",
+      "basis": null,
+      "limits": null,
+      "reason": "Advisory requires an applicability review",
+      "officialUrl": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+      "officialApiPublishedAt": "2026-12-04T21:47:55Z",
+      "officialApiUpdatedAt": "2026-12-04T21:47:58Z",
+      "affectedRanges": [
+        "<= 14.0.5"
+      ],
+      "firstPatchedVersions": [
+        "14.0.6"
+      ],
+      "parents": [
+        {
+          "parent": "npm",
+          "version": "11.20.0",
+          "range": "^13.0.6",
+          "manifest": "package.json",
+          "manifestSha256": "61a7554a8e9eef42eca2ad2bee87ba3f34b3200368e2a681bdf186fb214cd780"
+        },
+        {
+          "parent": "cacache",
+          "version": "20.0.4",
+          "range": "^13.0.0",
+          "manifest": "node_modules/cacache/package.json",
+          "manifestSha256": "9065ec2ec01da8b31cb872e6c4ccb80cb8791313fc80d292620e9b217b5b2d11"
+        },
+        {
+          "parent": "@npmcli/package-json",
+          "version": "7.0.5",
+          "range": "^13.0.0",
+          "manifest": "node_modules/@npmcli/package-json/package.json",
+          "manifestSha256": "9441c601599b8b032ec8c58c786d443849dbb91c992ab05af9bc6b0ca90e6c55"
+        },
+        {
+          "parent": "@npmcli/map-workspaces",
+          "version": "5.0.3",
+          "range": "^13.0.0",
+          "manifest": "node_modules/@npmcli/map-workspaces/package.json",
+          "manifestSha256": "4e5e0897f2ba236dbb738a523c4d95139cd9cc12acfeeb3aaa546464397bb994"
+        }
+      ],
+      "scope": "isolated build npm only; absent from delivered library/CLI graphs",
+      "upgradeStatus": "not-attempted-no-input-or-policy-change",
+      "compatibilityBoundary": "glob 14.0.6 exceeds npm 11.20.0 and consumer ^13 ranges; needs explicit compatible override/backport qualification",
+      "applicability": "open; version match is not proof of an exploitable NexFlow path; no dynamic exploit or generic dismissal claimed"
+    },
+    {
+      "graph": "npm-tool",
+      "component": "npm-tool:node_modules/minimatch",
+      "name": "minimatch",
+      "version": "11.0.8",
+      "id": "GHSA-3924-r96c-gp9w",
+      "severity": "LOW",
+      "disposition": "requires-review",
+      "basis": null,
+      "limits": null,
+      "reason": "Advisory requires an applicability review",
+      "officialUrl": "https://github.com/advisories/GHSA-3924-r96c-gp9w",
+      "officialApiPublishedAt": "2026-12-04T21:52:16Z",
+      "officialApiUpdatedAt": "2026-12-04T21:52:19Z",
+      "affectedRanges": [
+        ">= 11.0.6, <= 11.0.9"
+      ],
+      "firstPatchedVersions": [
+        "11.0.10"
+      ],
+      "parents": [
+        {
+          "parent": "npm",
+          "version": "11.20.0",
+          "range": "^10.2.5",
+          "manifest": "package.json",
+          "manifestSha256": "61a7554a8e9eef42eca2ad2bee87ba3f34b3200368e2a681bdf186fb214cd780"
+        },
+        {
+          "parent": "libnpmdiff",
+          "version": "8.1.13",
+          "range": "^10.0.3",
+          "manifest": "node_modules/libnpmdiff/package.json",
+          "manifestSha256": "0473d320f852a8037d6cec09e6b9997e47432101c59947087c862421c027ee72"
+        },
+        {
+          "parent": "ignore-walk",
+          "version": "8.0.0",
+          "range": "^10.0.3",
+          "manifest": "node_modules/ignore-walk/package.json",
+          "manifestSha256": "50d9f31359090c64a83515b51e950171426eff75efe9419347392244402c7990"
+        },
+        {
+          "parent": "glob",
+          "version": "13.0.6",
+          "range": "^10.2.2",
+          "manifest": "node_modules/glob/package.json",
+          "manifestSha256": "5a28ef9a1f5252feb47ffe288a6350fe99b18311462e6a9cdacbdd0bb4be6be9"
+        },
+        {
+          "parent": "@npmcli/map-workspaces",
+          "version": "5.0.3",
+          "range": "^10.0.3",
+          "manifest": "node_modules/@npmcli/map-workspaces/package.json",
+          "manifestSha256": "4e5e0897f2ba236dbb738a523c4d95139cd9cc12acfeeb3aaa546464397bb994"
+        },
+        {
+          "parent": "@npmcli/arborist",
+          "version": "9.9.2",
+          "range": "^10.0.3",
+          "manifest": "node_modules/@npmcli/arborist/package.json",
+          "manifestSha256": "7af30df82c1f6c1d62f19c7c5aa290a04f6ade020834ab2d0b92b3fef322a1b6"
+        },
+        {
+          "parent": "@tufjs/models",
+          "version": "4.1.0",
+          "range": "^10.1.1",
+          "manifest": "node_modules/@tufjs/models/package.json",
+          "manifestSha256": "664120e5d3f92ec6472b9e6f7463078eba6e24e4c7cdfc54b90c37e724271984"
+        }
+      ],
+      "scope": "isolated build npm only; absent from delivered library/CLI graphs",
+      "upgradeStatus": "not-attempted-no-input-or-policy-change",
+      "compatibilityBoundary": "11.0.10 is a patch of the selected 11.0.8 overlay; still needs exact integrity/tree pins and qualified ci/pack/offline install checks",
+      "applicability": "open; version match is not proof of an exploitable NexFlow path; no dynamic exploit or generic dismissal claimed"
+    }
+  ],
+  "graphSummary": [
+    {
+      "name": "delivered-library",
+      "components": 8,
+      "matchedAdvisoryInstances": 0
+    },
+    {
+      "name": "delivered-cli",
+      "components": 9,
+      "matchedAdvisoryInstances": 0
+    },
+    {
+      "name": "maintenance",
+      "components": 8,
+      "matchedAdvisoryInstances": 4
+    },
+    {
+      "name": "validation-build",
+      "components": 11,
+      "matchedAdvisoryInstances": 0
+    },
+    {
+      "name": "npm-tool",
+      "components": 145,
+      "matchedAdvisoryInstances": 18
+    }
+  ],
+  "outcome": "requires-review",
+  "riskAccepted": false,
+  "dismissalAuthorized": false,
+  "nativeExploitVerification": "not-tested",
+  "projectCooldownRule": "No cooldown rule located in the scoped build tool/maintainer/security policy; publication-age eligibility of replacement packages not qualified",
+  "remainingAction": "Separate authorized tool repair/applicability decision, then rerun exact updated-candidate evidence; no blanket risk waiver or silent change to the frozen qualification subject"
+}

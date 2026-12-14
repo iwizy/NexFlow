@@ -1,0 +1,12 @@
+{
+  "task": "NF-126",
+  "pr": 178,
+  "revision": "7398ca31bb7589470db0833627407f71aff5c321",
+  "baseRevision": "019f2afc1b327a600acde1f758d8ff3f3801981b",
+  "priorPinsSha256": "2f4407921dc703ec128275ab2684ef846fa71dbc7a39167ed5831a2b94643480",
+  "pinsSha256": "775f3cd11d3d2a9b77531808acb3ecef69d51f4faf1bc395d8c9325a322338bb",
+  "provisionerSha256": "2c47c5572f3dfb280d2f7ef359404b830515874134c3af506274ab86e47eaea1",
+  "migrationRecordSha256": "4439fbf33f8dadfe79a24df33ccb4e099d5c9a3c94402faeeb67d04d18d8e750",
+  "priorMigrationRecordSha256": "57bac915cd3e66c7d221da58f859adeecadfad9f6ef75c261084da003004406d",
+  "scope": "Only isolated build-tool pins changed. Exact schema/reader/migration source inputs and original evidence retained. New migration tuple and native runs required for this tool."
+}

@@ -15,7 +15,7 @@ only a source build. Use the [installation guide](../../docs/reference-cli-insta
 for the qualified published archives. New candidate bytes require their own
 applicable security/native checks and publication decision.
 
-Use the exact Node 26.13.1/npm 11.20.0 toolchain and the existing pinned compiler:
+Use the exact Node 26.15.0/npm 11.20.0 toolchain and the existing pinned compiler:
 
 ```sh
 npm ci --ignore-scripts

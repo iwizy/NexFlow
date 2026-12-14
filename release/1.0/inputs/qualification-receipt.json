@@ -1,0 +1,25 @@
+{
+  "producerRevision": "0f19ae74041f1afaa6afc08f4196169cc1c1205e",
+  "runId": 48148718396,
+  "artifactId": 16209631397,
+  "archiveSha256": "1096b5fe581a9ec65151c8dd02bb6849d26057bea318421f6897e3ec482b2a82",
+  "comparison": "accepted verifier --snapshot passed; all raw observations equal after only producer/report-digest normalization",
+  "members": [
+    {
+      "type": "report",
+      "archiveMember": "report.json",
+      "downloadedSha256": "a00ea399993169f0f72b9e78e6c4b7ca66c17431044d742b254b88762d901e5a",
+      "snapshotPath": "conformance/stable-core/evidence/authority-dag/requalified-report.json",
+      "snapshotSha256": "58fda8d7fe331e04edeb094335bae57df35e9244113bc5de641de7fd45528457",
+      "normalizedSha256": "e1649339c58e198bfd3730d97b48ea60398ac98350ecfde1085dbcff21db3eb3"
+    },
+    {
+      "type": "semantic",
+      "archiveMember": "semantic-report.json",
+      "downloadedSha256": "6d8dfab9ca6e834ee44f48bbaa4fb9f8ab78ec50566350df5545474f548d0928",
+      "snapshotPath": "conformance/stable-core/evidence/authority-dag/semantic-report.json",
+      "snapshotSha256": "14af1e9b2d664da328cca70dd7f9c6cae0cbd9744748269f2307781b4d6c6695",
+      "normalizedSha256": "d0c0aecf0b277e86b4a128ec37415cd4fee0be0ac4680da60dc486c9e5db8f39"
+    }
+  ]
+}

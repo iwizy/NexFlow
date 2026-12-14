@@ -11,7 +11,7 @@ for those exact bytes. A new candidate build is not that published artifact.
 
 ## Build From An Exact Revision
 
-Use external Node **26.13.1**, the [isolated npm 11.20.0 security overlay](build-npm-toolchain.md)
+Use external Node **26.15.0**, the [isolated npm 11.20.0 security overlay](build-npm-toolchain.md)
 with tar **8.0.2**, and TypeScript **6.0.3**. The SDK's unmodified bundled
 npm is not the selected current build tool. Provision a private tool directory
 and the unchanged locks with scripts disabled:

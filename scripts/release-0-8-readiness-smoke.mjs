@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Review source scope and retained evidence. This program cannot publish or grant authority.
 import assert from 'node:assert/strict';
+import { verifyCurrentInput } from './build-npm/node-requalification.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -39,7 +40,7 @@ for(const pin of evidence.sourceInputs){
   // Dated advisory and version/support guidance retain their exact historical
   // Git bytes above. Current policy advances through its own adoption/review,
   // never retroactively attributed to the 0.8 technical assessment.
-  if(!['scripts/test/reference-security-policy.json','docs/versioning.md'].includes(pin.path))assert.equal(digest(readFileSync(pin.path)),pin.sha256,pin.path);
+  if(!['scripts/test/reference-security-policy.json','docs/versioning.md','scripts/interoperability-compare.mjs','scripts/interoperability-comparison-smoke.mjs','scripts/reference-security-collect.mjs'].includes(pin.path))verifyCurrentInput(pin.path,execFileSync('git',['show',source+':'+pin.path]));
 }
 for(const pin of evidence.reviewInputs){
   // Preserve the reviewed text as a Git blob; later current-status documentation

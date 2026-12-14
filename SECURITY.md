@@ -26,6 +26,12 @@ fresh destination. Records contain authored data and must be kept private. The
 bounded identity route grants no execution or authority and is not a general
 policy converter, sandbox, installer rollback or published package replacement.
 
+Separate [1.0 static semantic libraries](docs/1.0/conformance-review.md) qualify
+declared references, graphs and human-authority branches. They do not authenticate
+approvals, invoke providers or enforce effects. [NF-127](release/1.0/review.md)
+reviews the included source/static candidate, dated dependencies and preserved
+unsupported cases; it grants no release or new runtime/support authority.
+
 The public [Threat Model](docs/threat-model.md) separates current repository
 risks from conditional future-runtime attacker stories and documents scope,
 trust boundaries, mitigations, assumptions, and severity calibration. It does
@@ -59,7 +65,7 @@ vulnerability details in a public issue. Non-security conduct reports follow
 
 The maintainer owns triage and coordinated follow-up under the adopted
 [single-maintainer ownership record](rfcs/reviews/2026-10-11-single-maintainer-ownership.md).
-Support is pre-release best-effort, with no response SLA, fixed availability or
+Current maintenance is best effort, with no response SLA, fixed availability or
 backup responder. This does not promise a remediation deadline or independent
 security certification.
 
@@ -108,6 +114,12 @@ triage against current code does not promise backports to every historical tag.
 | Earlier release tags | Historical snapshots; include the exact revision when reporting an issue. |
 | Manifest `specVersion: "0.1"` | The authored format, separate from release and package versions; not a security-support branch identifier. |
 | CLI and validation packages `0.5.0-alpha.1` | Published unsigned developer preview; exact archive and target limits are recorded in the installation and support guides. |
+
+The accepted 1.0 contract is available in current source, not a published 1.0
+package or runtime. At a separately approved stable source publication, the
+already adopted [P1-P6 policy](rfcs/RFC-0026-stable-version-support-and-compatibility.md)
+applies to its explicitly included contract and maintained line. This review
+adds no backport branch, new responder, SLA, signer or support window.
 
 See [Versioning](docs/versioning.md) for the independent version domains and
 [library qualification scope](docs/reference-validation-library.md) for its

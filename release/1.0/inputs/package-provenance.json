@@ -1,0 +1,292 @@
+{
+  "formatVersion": "nexflow-package-build-v1",
+  "sourceRevision": "0f19ae74041f1afaa6afc08f4196169cc1c1205e",
+  "schemaSnapshotRevision": "80e58939be45c097cbda58f20bfeb47739324dcd",
+  "specVersion": "0.1",
+  "node": "26.13.1",
+  "npm": "11.20.0",
+  "typescript": "6.0.3",
+  "tar": "8.0.2",
+  "buildToolchain": {
+    "formatVersion": 1,
+    "upstreamNpm": "11.20.0",
+    "overlayRevision": 2,
+    "pinsSha256": "775f3cd11d3d2a9b77531808acb3ecef69d51f4faf1bc395d8c9325a322338bb",
+    "provisionerSha256": "2c47c5572f3dfb280d2f7ef359404b830515874134c3af506274ab86e47eaea1",
+    "compatibilitySha256": "a058e4007480883e9bff13ce0f46f88ca0796bdd0ddd994bbd6c600b3195df3f",
+    "compatibility": [
+      {
+        "path": "lib/utils/tar.js",
+        "beforeSha256": "6d53ea7bf72553d9b96ab41eb2cbe7f2012ad786798f9f850dde9a1618e74fff",
+        "afterSha256": "dc36b67e4285a627ffe238ae4ed92c46f62b89862b37701abb7b46cdbd3c769c"
+      },
+      {
+        "path": "node_modules/pacote/lib/dir.js",
+        "beforeSha256": "185f5bc3ec548b1a6adfe963e4ed2275159e3654b6ca0d136a45671bf642c0df",
+        "afterSha256": "715b98771b3bbe45d9fd22cd3fc2ae13175a08ab144c298935b992ed0c9fd49f"
+      },
+      {
+        "path": "node_modules/pacote/lib/fetcher.js",
+        "beforeSha256": "97dbf9a402ad3329c517aa35928da4c115a2e3a77b51f513729a8e253ee1144a",
+        "afterSha256": "696233e808f4bb956eb51cd8f6538e158990783252f4b19bedee76f7f612ed5d"
+      }
+    ],
+    "treeSha256": "543c39ea73cd99234310907ed3343248ad68e6a4e5545c0550c034fb3ce2176a",
+    "archives": [
+      {
+        "name": "npm",
+        "version": "11.20.0",
+        "integrity": "sha512-dF3EDFwbYN+N5RUip+ZYDe0NeURK5BgqKOcvT1iNtUYhTMTl0FwWhBuXrS7KtXyduqyTMS5aaQaregnHDAxNgw==",
+        "sha256": "d1a92f40e6c407b84c3a00c3cf978a10b24fd42f153c527e2016cef7bb34a483"
+      },
+      {
+        "name": "tar",
+        "version": "8.0.2",
+        "integrity": "sha512-1keL/dBVXwzliTinVjILeV/qZ2K3NNVFpg4JM1h3REOUJFamSLZmzVbCJXS6mF91//NwSaCbQ0gqmNwzE+ExCA==",
+        "sha256": "eec70368f61a0017a50be754b767432b1d554c3b9a4acc4650c4e1968988b222"
+      },
+      {
+        "name": "minimatch",
+        "version": "11.0.10",
+        "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+        "sha256": "d40cebf4cdc8685dc7d4dad80e9da37e37d40a182d23232a9468062a46304258"
+      },
+      {
+        "name": "brace-expansion",
+        "version": "5.0.12",
+        "integrity": "sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==",
+        "sha256": "ef8448ec78f20b692f04fa6d01f39b5ab34c66404bea3429f5a39c6c9e0be8b4"
+      },
+      {
+        "name": "@isaacs/nonrecursive-glob-match",
+        "version": "1.1.0",
+        "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+        "sha256": "d8eab172188bcaa83b950160fcd7c0b9dc68f44f7c470660e5d7f4c8a437d658"
+      },
+      {
+        "name": "glob",
+        "version": "14.0.6",
+        "integrity": "sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==",
+        "sha256": "25783530017d408140b709492053f419379b272ecd6ec36b09e23b65bc2e7467"
+      },
+      {
+        "name": "path-scurry",
+        "version": "3.0.3",
+        "integrity": "sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==",
+        "sha256": "04c716229f6826ef24c96592d30a2433f0956bb8df9575ea06b3c8a3c5404157"
+      }
+    ],
+    "overrides": [
+      {
+        "consumer": "npm",
+        "consumerVersion": "11.20.0",
+        "name": "glob",
+        "declaredRange": "^13.0.6",
+        "selected": "14.0.6"
+      },
+      {
+        "consumer": "npm",
+        "consumerVersion": "11.20.0",
+        "name": "minimatch",
+        "declaredRange": "^10.2.5",
+        "selected": "11.0.10"
+      },
+      {
+        "consumer": "npm",
+        "consumerVersion": "11.20.0",
+        "name": "tar",
+        "declaredRange": "^7.5.22",
+        "selected": "8.0.2"
+      },
+      {
+        "consumer": "@npmcli/arborist",
+        "consumerVersion": "9.9.2",
+        "name": "minimatch",
+        "declaredRange": "^10.0.3",
+        "selected": "11.0.10"
+      },
+      {
+        "consumer": "@npmcli/map-workspaces",
+        "consumerVersion": "5.0.3",
+        "name": "glob",
+        "declaredRange": "^13.0.0",
+        "selected": "14.0.6"
+      },
+      {
+        "consumer": "@npmcli/map-workspaces",
+        "consumerVersion": "5.0.3",
+        "name": "minimatch",
+        "declaredRange": "^10.0.3",
+        "selected": "11.0.10"
+      },
+      {
+        "consumer": "@npmcli/package-json",
+        "consumerVersion": "7.0.5",
+        "name": "glob",
+        "declaredRange": "^13.0.0",
+        "selected": "14.0.6"
+      },
+      {
+        "consumer": "@tufjs/models",
+        "consumerVersion": "4.1.0",
+        "name": "minimatch",
+        "declaredRange": "^10.1.1",
+        "selected": "11.0.10"
+      },
+      {
+        "consumer": "cacache",
+        "consumerVersion": "20.0.4",
+        "name": "glob",
+        "declaredRange": "^13.0.0",
+        "selected": "14.0.6"
+      },
+      {
+        "consumer": "glob",
+        "consumerVersion": "14.0.6",
+        "name": "minimatch",
+        "declaredRange": "^11.0.5",
+        "selected": "11.0.10"
+      },
+      {
+        "consumer": "glob",
+        "consumerVersion": "14.0.6",
+        "name": "path-scurry",
+        "declaredRange": "^3.0.0",
+        "selected": "3.0.3"
+      },
+      {
+        "consumer": "ignore-walk",
+        "consumerVersion": "8.0.0",
+        "name": "minimatch",
+        "declaredRange": "^10.0.3",
+        "selected": "11.0.10"
+      },
+      {
+        "consumer": "libnpmdiff",
+        "consumerVersion": "8.1.13",
+        "name": "minimatch",
+        "declaredRange": "^10.0.3",
+        "selected": "11.0.10"
+      },
+      {
+        "consumer": "libnpmdiff",
+        "consumerVersion": "8.1.13",
+        "name": "tar",
+        "declaredRange": "^7.5.1",
+        "selected": "8.0.2"
+      },
+      {
+        "consumer": "minimatch",
+        "consumerVersion": "11.0.10",
+        "name": "@isaacs/nonrecursive-glob-match",
+        "declaredRange": "^1.1.0",
+        "selected": "1.1.0"
+      },
+      {
+        "consumer": "minimatch",
+        "consumerVersion": "11.0.10",
+        "name": "brace-expansion",
+        "declaredRange": "^5.0.12",
+        "selected": "5.0.12"
+      },
+      {
+        "consumer": "node-gyp",
+        "consumerVersion": "12.4.0",
+        "name": "tar",
+        "declaredRange": "^7.5.4",
+        "selected": "8.0.2"
+      },
+      {
+        "consumer": "pacote",
+        "consumerVersion": "21.5.1",
+        "name": "tar",
+        "declaredRange": "^7.4.3",
+        "selected": "8.0.2"
+      }
+    ],
+    "boundary": "Qualified ci/pack/local install/uninstall only; explicit major overrides, not an upstream npm release or general npm compatibility claim",
+    "publisherSignatures": "not independently verified; pinned HTTPS bytes and checksums only"
+  },
+  "lockfiles": [
+    {
+      "path": "package-lock.json",
+      "sha256": "52a0d98e38a0ffccb6e84397965918a8303b1b527e231105faab3dded7038bbd"
+    },
+    {
+      "path": "packages/validation/package-lock.json",
+      "sha256": "e359af03ea9c262d18459caecc713471ca3191cf4a20eb5a4d9f11338a754dd6"
+    }
+  ],
+  "buildCommand": "node scripts/reference-packages.mjs --out <new-output-directory>",
+  "installCommand": "npm install --prefix <empty-consumer> --offline --ignore-scripts --no-audit --no-fund --update-notifier=false --cache <empty-cache> <exact-local-tarball>",
+  "dependencies": [
+    {
+      "name": "ajv",
+      "version": "8.20.0",
+      "integrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+      "license": "MIT"
+    },
+    {
+      "name": "ajv-formats",
+      "version": "3.0.1",
+      "integrity": "sha512-8iUql50EUR+uUcdRQ3HDqa6EVyo3docL8g5WJ3FNcWmu62IbkGUue/pEyLBW8VGKKucTPgqeks4fIU1DA4yowQ==",
+      "license": "MIT"
+    },
+    {
+      "name": "fast-deep-equal",
+      "version": "3.1.3",
+      "integrity": "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==",
+      "license": "MIT"
+    },
+    {
+      "name": "fast-uri",
+      "version": "3.1.9",
+      "integrity": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "json-schema-traverse",
+      "version": "1.0.0",
+      "integrity": "sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==",
+      "license": "MIT"
+    },
+    {
+      "name": "require-from-string",
+      "version": "2.0.2",
+      "integrity": "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==",
+      "license": "MIT"
+    },
+    {
+      "name": "yaml",
+      "version": "2.9.0",
+      "integrity": "sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA==",
+      "license": "ISC"
+    }
+  ],
+  "signatures": "not-provided",
+  "releaseStatus": "unreleased-candidate",
+  "artifacts": [
+    {
+      "name": "@nexflow/validation",
+      "version": "0.5.0-alpha.1",
+      "file": "nexflow-validation-0.5.0-alpha.1.tgz",
+      "sha256": "d996769b482742b6dd261a2fa3dc627d92a9f1df4f2496a2130ce82cd600af99",
+      "bytes": 359769,
+      "schemaIndex": "nexflow-validation-0.5.0-alpha.1.schemas.json",
+      "schemaIndexSha256": "4a1e2389025f8ee8e9af225e77a4b7690b09bcfcdaf089cc2e57bec1650622b1",
+      "files": 577,
+      "inventorySha256": "146c53815841033b1a17d063de7f58cba5bf463c743a4a12e8d12cf3c2fa023f"
+    },
+    {
+      "name": "@nexflow/cli",
+      "version": "0.5.0-alpha.1",
+      "file": "nexflow-cli-0.5.0-alpha.1.tgz",
+      "sha256": "708330d19866a84f157b23369e2e8b8da33893b6422d43cb62cae7c827006fb6",
+      "bytes": 402601,
+      "schemaIndex": "nexflow-cli-0.5.0-alpha.1.schemas.json",
+      "schemaIndexSha256": "91f4e0c1dfdefd7145911b322cca49665939ca45fe523172e580c9e9e4d294ff",
+      "files": 619,
+      "inventorySha256": "e2734ea46aeb4480c14355fa3332c32b698b0f1cc40f75cb982e545e6418e4d3"
+    }
+  ]
+}

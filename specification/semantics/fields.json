@@ -1,0 +1,1446 @@
+{
+  "formatVersion": 1,
+  "dialect": "1.0",
+  "owningContract": "rfcs/RFC-0027-stable-core-contracts.md#s2-identity-references-and-resource-eligibility",
+  "scope": "Static declarations only. This table is data shared by independently implemented interpreters, not an executable backend or runtime policy.",
+  "resources": [
+    {
+      "document": "Project",
+      "path": [
+        "project"
+      ],
+      "namespace": "project",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "Project",
+      "path": [
+        "project",
+        "maintainers",
+        "*"
+      ],
+      "namespace": "legacy-human",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "Project",
+      "path": [
+        "project",
+        "approvalGates",
+        "*"
+      ],
+      "namespace": "approval-gate",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "Project",
+      "path": [
+        "project",
+        "policies",
+        "credentialHandling",
+        "rules",
+        "*"
+      ],
+      "namespace": "credential-rule",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "Project",
+      "path": [
+        "project",
+        "policies",
+        "networkAccess",
+        "rules",
+        "*"
+      ],
+      "namespace": "network-rule",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "ActorSet",
+      "path": [
+        "actors",
+        "*"
+      ],
+      "namespace": "actor",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "AgentSet",
+      "path": [
+        "agents",
+        "*"
+      ],
+      "namespace": "agent",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "AgentDefinitionSet",
+      "path": [
+        "agentDefinitions",
+        "*"
+      ],
+      "namespace": "agent-definition",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "CapabilitySet",
+      "path": [
+        "capabilities",
+        "*"
+      ],
+      "namespace": "capability",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "PermissionSet",
+      "path": [
+        "permissions",
+        "*"
+      ],
+      "namespace": "permission",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "TaskSet",
+      "path": [
+        "tasks",
+        "*"
+      ],
+      "namespace": "task",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "TaskSet",
+      "path": [
+        "tasks",
+        "*",
+        "artifacts",
+        "*"
+      ],
+      "namespace": "artifact",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "Workflow",
+      "path": [
+        "workflow"
+      ],
+      "namespace": "workflow",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "Workflow",
+      "path": [
+        "workflow",
+        "stages",
+        "*"
+      ],
+      "namespace": "workflow-stage",
+      "identity": "id",
+      "scope": "workflow"
+    },
+    {
+      "document": "Workflow",
+      "path": [
+        "workflow",
+        "stages",
+        "*",
+        "steps",
+        "*"
+      ],
+      "namespace": "workflow-step",
+      "identity": "id",
+      "scope": "workflow"
+    },
+    {
+      "document": "HandoffSet",
+      "path": [
+        "handoffs",
+        "*"
+      ],
+      "namespace": "handoff",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "ContextSet",
+      "path": [
+        "contextSources",
+        "*"
+      ],
+      "namespace": "context-source",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "MemorySet",
+      "path": [
+        "memoryScopes",
+        "*"
+      ],
+      "namespace": "memory-scope",
+      "identity": "scope",
+      "scope": null
+    },
+    {
+      "document": "ProviderSet",
+      "path": [
+        "providers",
+        "*"
+      ],
+      "namespace": "provider",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "ModelProfileSet",
+      "path": [
+        "modelProfiles",
+        "*"
+      ],
+      "namespace": "model-profile",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "PromptSet",
+      "path": [
+        "promptSets",
+        "*"
+      ],
+      "namespace": "prompt-set",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "PromptSet",
+      "path": [
+        "promptSets",
+        "*",
+        "prompts",
+        "*"
+      ],
+      "namespace": "prompt",
+      "identity": "id",
+      "scope": "prompt-set"
+    },
+    {
+      "document": "RetrievalProfileSet",
+      "path": [
+        "retrievalProfiles",
+        "*"
+      ],
+      "namespace": "retrieval-profile",
+      "identity": "id",
+      "scope": null
+    },
+    {
+      "document": "EventSet",
+      "path": [
+        "events",
+        "*"
+      ],
+      "namespace": "event",
+      "identity": "type",
+      "scope": null
+    },
+    {
+      "document": "ExtensionSet",
+      "path": [
+        "extensions",
+        "*"
+      ],
+      "namespace": "extension",
+      "identity": "id",
+      "scope": null
+    }
+  ],
+  "references": [
+    {
+      "owner": "project",
+      "path": [
+        "maintainers",
+        "*",
+        "id"
+      ],
+      "target": "actor",
+      "shape": "scalar",
+      "inventoryRows": [
+        0
+      ]
+    },
+    {
+      "owner": "project",
+      "path": [
+        "policies",
+        "humanOverride",
+        "authorities",
+        "*"
+      ],
+      "target": "actor",
+      "shape": "typed",
+      "inventoryRows": [
+        7
+      ]
+    },
+    {
+      "owner": "project",
+      "path": [
+        "policies",
+        "humanOverride",
+        "resume",
+        "approvalGate"
+      ],
+      "target": "approval-gate",
+      "shape": "scalar",
+      "inventoryRows": [
+        8
+      ]
+    },
+    {
+      "owner": "project",
+      "path": [
+        "policies",
+        "humanOverride",
+        "audit",
+        "events",
+        "*"
+      ],
+      "target": "event",
+      "shape": "scalar",
+      "inventoryRows": [
+        46
+      ]
+    },
+    {
+      "owner": "project",
+      "path": [
+        "policies",
+        "credentialHandling",
+        "audit",
+        "events",
+        "*"
+      ],
+      "target": "event",
+      "shape": "scalar",
+      "inventoryRows": [
+        38
+      ]
+    },
+    {
+      "owner": "project",
+      "path": [
+        "policies",
+        "networkAccess",
+        "audit",
+        "events",
+        "*"
+      ],
+      "target": "event",
+      "shape": "scalar",
+      "inventoryRows": [
+        45
+      ]
+    },
+    {
+      "owner": "approval-gate",
+      "path": [
+        "requiredApprovers",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        1
+      ]
+    },
+    {
+      "owner": "approval-gate",
+      "path": [
+        "targets",
+        "*"
+      ],
+      "target": "target",
+      "shape": "target",
+      "inventoryRows": [
+        24
+      ]
+    },
+    {
+      "owner": "actor",
+      "path": [
+        "agentRef"
+      ],
+      "target": "agent",
+      "shape": "typed",
+      "inventoryRows": [
+        2
+      ]
+    },
+    {
+      "owner": "actor",
+      "path": [
+        "operatedBy",
+        "*"
+      ],
+      "target": "actor",
+      "shape": "typed",
+      "inventoryRows": [
+        3
+      ]
+    },
+    {
+      "owner": "actor",
+      "path": [
+        "representedBy",
+        "*"
+      ],
+      "target": "actor",
+      "shape": "typed",
+      "inventoryRows": [
+        4
+      ]
+    },
+    {
+      "owner": "actor",
+      "path": [
+        "integrationRef"
+      ],
+      "target": "extension",
+      "shape": "typed",
+      "inventoryRows": [
+        5
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "agentRef"
+      ],
+      "target": "agent",
+      "shape": "scalar",
+      "inventoryRows": [
+        6
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "compatibility",
+        "affectedAgents",
+        "*"
+      ],
+      "target": "agent",
+      "shape": "scalar",
+      "inventoryRows": [
+        67
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "owner"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        9
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "review",
+        "approvers",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        18
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "components",
+        "modelProfileRef"
+      ],
+      "target": "model-profile",
+      "shape": "scalar",
+      "inventoryRows": [
+        10
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "components",
+        "promptSetRef"
+      ],
+      "target": "prompt-set",
+      "shape": "scalar",
+      "inventoryRows": [
+        11
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "components",
+        "retrievalProfileRef"
+      ],
+      "target": "retrieval-profile",
+      "shape": "scalar",
+      "inventoryRows": [
+        12
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "components",
+        "permissionRefs",
+        "*"
+      ],
+      "target": "permission",
+      "shape": "scalar",
+      "inventoryRows": [
+        13
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "components",
+        "capabilityRefs",
+        "*"
+      ],
+      "target": "capability",
+      "shape": "scalar",
+      "inventoryRows": [
+        14
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "components",
+        "contextSourceRefs",
+        "*"
+      ],
+      "target": "context-source",
+      "shape": "scalar",
+      "inventoryRows": [
+        15
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "components",
+        "memoryScopes",
+        "*"
+      ],
+      "target": "memory-scope",
+      "shape": "scalar",
+      "inventoryRows": [
+        16
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "components",
+        "extensionRefs",
+        "*"
+      ],
+      "target": "extension",
+      "shape": "scalar",
+      "inventoryRows": [
+        17
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "review",
+        "approvalGate"
+      ],
+      "target": "approval-gate",
+      "shape": "scalar",
+      "inventoryRows": [
+        19
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "compatibility",
+        "affectedWorkflows",
+        "*"
+      ],
+      "target": "workflow",
+      "shape": "scalar",
+      "inventoryRows": [
+        68
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "audit",
+        "events",
+        "*"
+      ],
+      "target": "event",
+      "shape": "scalar",
+      "inventoryRows": [
+        20
+      ]
+    },
+    {
+      "owner": "agent-definition",
+      "path": [
+        "replaces"
+      ],
+      "target": "agent-definition",
+      "shape": "scalar",
+      "inventoryRows": [
+        66
+      ]
+    },
+    {
+      "owner": "credential-rule",
+      "path": [
+        "actors",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        32
+      ]
+    },
+    {
+      "owner": "credential-rule",
+      "path": [
+        "capabilities",
+        "*"
+      ],
+      "target": "capability",
+      "shape": "scalar",
+      "inventoryRows": [
+        33
+      ]
+    },
+    {
+      "owner": "credential-rule",
+      "path": [
+        "approvalGate"
+      ],
+      "target": "approval-gate",
+      "shape": "scalar",
+      "inventoryRows": [
+        37
+      ]
+    },
+    {
+      "owner": "credential-rule",
+      "path": [
+        "targets",
+        "contextSources",
+        "*"
+      ],
+      "target": "context-source",
+      "shape": "scalar",
+      "inventoryRows": [
+        34
+      ]
+    },
+    {
+      "owner": "credential-rule",
+      "path": [
+        "targets",
+        "providers",
+        "*"
+      ],
+      "target": "provider",
+      "shape": "scalar",
+      "inventoryRows": [
+        35
+      ]
+    },
+    {
+      "owner": "credential-rule",
+      "path": [
+        "targets",
+        "extensions",
+        "*"
+      ],
+      "target": "extension",
+      "shape": "scalar",
+      "inventoryRows": [
+        36
+      ]
+    },
+    {
+      "owner": "network-rule",
+      "path": [
+        "actors",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        39
+      ]
+    },
+    {
+      "owner": "network-rule",
+      "path": [
+        "capabilities",
+        "*"
+      ],
+      "target": "capability",
+      "shape": "scalar",
+      "inventoryRows": [
+        40
+      ]
+    },
+    {
+      "owner": "network-rule",
+      "path": [
+        "approvalGate"
+      ],
+      "target": "approval-gate",
+      "shape": "scalar",
+      "inventoryRows": [
+        44
+      ]
+    },
+    {
+      "owner": "network-rule",
+      "path": [
+        "destinations",
+        "contextSources",
+        "*"
+      ],
+      "target": "context-source",
+      "shape": "scalar",
+      "inventoryRows": [
+        41
+      ]
+    },
+    {
+      "owner": "network-rule",
+      "path": [
+        "destinations",
+        "providers",
+        "*"
+      ],
+      "target": "provider",
+      "shape": "scalar",
+      "inventoryRows": [
+        42
+      ]
+    },
+    {
+      "owner": "network-rule",
+      "path": [
+        "destinations",
+        "extensions",
+        "*"
+      ],
+      "target": "extension",
+      "shape": "scalar",
+      "inventoryRows": [
+        43
+      ]
+    },
+    {
+      "owner": "task",
+      "path": [
+        "owner"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        53
+      ]
+    },
+    {
+      "owner": "task",
+      "path": [
+        "participants",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        54
+      ]
+    },
+    {
+      "owner": "task",
+      "path": [
+        "dependsOn",
+        "*"
+      ],
+      "target": "task",
+      "shape": "scalar",
+      "inventoryRows": [
+        55
+      ]
+    },
+    {
+      "owner": "task",
+      "path": [
+        "capabilitiesRequired",
+        "*"
+      ],
+      "target": "capability",
+      "shape": "scalar",
+      "inventoryRows": [
+        56
+      ]
+    },
+    {
+      "owner": "task",
+      "path": [
+        "approvalGates",
+        "*"
+      ],
+      "target": "approval-gate",
+      "shape": "scalar",
+      "inventoryRows": [
+        57
+      ]
+    },
+    {
+      "owner": "artifact",
+      "path": [
+        "producedBy"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        58
+      ]
+    },
+    {
+      "owner": "workflow",
+      "path": [
+        "dependencies",
+        "*",
+        "from"
+      ],
+      "target": "workflow-step",
+      "shape": "scalar",
+      "inventoryRows": [
+        61
+      ]
+    },
+    {
+      "owner": "workflow",
+      "path": [
+        "dependencies",
+        "*",
+        "to"
+      ],
+      "target": "workflow-step",
+      "shape": "scalar",
+      "inventoryRows": [
+        61
+      ]
+    },
+    {
+      "owner": "workflow-step",
+      "path": [
+        "task"
+      ],
+      "target": "task",
+      "shape": "scalar",
+      "inventoryRows": [
+        59
+      ]
+    },
+    {
+      "owner": "workflow-step",
+      "path": [
+        "dependsOn",
+        "*"
+      ],
+      "target": "workflow-step",
+      "shape": "scalar",
+      "inventoryRows": [
+        60
+      ]
+    },
+    {
+      "owner": "workflow-step",
+      "path": [
+        "approvalGates",
+        "*"
+      ],
+      "target": "approval-gate",
+      "shape": "scalar",
+      "inventoryRows": [
+        62
+      ]
+    },
+    {
+      "owner": "workflow-step",
+      "path": [
+        "emits",
+        "*"
+      ],
+      "target": "event",
+      "shape": "scalar",
+      "inventoryRows": [
+        63
+      ]
+    },
+    {
+      "owner": "handoff",
+      "path": [
+        "from",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        64
+      ]
+    },
+    {
+      "owner": "handoff",
+      "path": [
+        "to",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        64
+      ]
+    },
+    {
+      "owner": "handoff",
+      "path": [
+        "artifacts",
+        "*"
+      ],
+      "target": "artifact",
+      "shape": "scalar",
+      "inventoryRows": [
+        65
+      ]
+    },
+    {
+      "owner": "permission",
+      "path": [
+        "subjects",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        21
+      ]
+    },
+    {
+      "owner": "permission",
+      "path": [
+        "capabilities",
+        "*"
+      ],
+      "target": "capability",
+      "shape": "scalar",
+      "inventoryRows": [
+        22
+      ]
+    },
+    {
+      "owner": "permission",
+      "path": [
+        "approvalGate"
+      ],
+      "target": "approval-gate",
+      "shape": "scalar",
+      "inventoryRows": [
+        23
+      ]
+    },
+    {
+      "owner": "context-source",
+      "path": [
+        "access",
+        "allowedActors",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        25
+      ]
+    },
+    {
+      "owner": "context-source",
+      "path": [
+        "access",
+        "deniedActors",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        26
+      ]
+    },
+    {
+      "owner": "context-source",
+      "path": [
+        "approvalGates",
+        "*"
+      ],
+      "target": "approval-gate",
+      "shape": "scalar",
+      "inventoryRows": [
+        27
+      ]
+    },
+    {
+      "owner": "memory-scope",
+      "path": [
+        "allowedConsumers",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        28
+      ]
+    },
+    {
+      "owner": "memory-scope",
+      "path": [
+        "allowedWriters",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        29
+      ]
+    },
+    {
+      "owner": "memory-scope",
+      "path": [
+        "allowedSourceScopes",
+        "*"
+      ],
+      "target": "memory-scope",
+      "shape": "scalar"
+    },
+    {
+      "owner": "memory-scope",
+      "path": [
+        "approvalGate"
+      ],
+      "target": "approval-gate",
+      "shape": "scalar",
+      "inventoryRows": [
+        30
+      ]
+    },
+    {
+      "owner": "model-profile",
+      "path": [
+        "selection",
+        "providerRefs",
+        "*"
+      ],
+      "target": "provider",
+      "shape": "scalar",
+      "inventoryRows": [
+        48
+      ]
+    },
+    {
+      "owner": "model-profile",
+      "path": [
+        "selection",
+        "pinnedModel",
+        "providerRef"
+      ],
+      "target": "provider",
+      "shape": "scalar",
+      "inventoryRows": [
+        49
+      ]
+    },
+    {
+      "owner": "model-profile",
+      "path": [
+        "fallback",
+        "candidateProviderRefs",
+        "*"
+      ],
+      "target": "provider",
+      "shape": "scalar",
+      "inventoryRows": [
+        50
+      ]
+    },
+    {
+      "owner": "model-profile",
+      "path": [
+        "review",
+        "approvers",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        69
+      ]
+    },
+    {
+      "owner": "model-profile",
+      "path": [
+        "recommendedFor",
+        "*"
+      ],
+      "target": "agent",
+      "shape": "scalar",
+      "inventoryRows": [
+        70
+      ]
+    },
+    {
+      "owner": "model-profile",
+      "path": [
+        "audit",
+        "events",
+        "*"
+      ],
+      "target": "event",
+      "shape": "scalar",
+      "inventoryRows": [
+        51
+      ]
+    },
+    {
+      "owner": "prompt-set",
+      "path": [
+        "owner"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        71
+      ]
+    },
+    {
+      "owner": "prompt-set",
+      "path": [
+        "review",
+        "approvers",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        72
+      ]
+    },
+    {
+      "owner": "prompt-set",
+      "path": [
+        "compatibility",
+        "affectedAgents",
+        "*"
+      ],
+      "target": "agent",
+      "shape": "scalar",
+      "inventoryRows": [
+        74
+      ]
+    },
+    {
+      "owner": "prompt-set",
+      "path": [
+        "recommendedFor",
+        "*"
+      ],
+      "target": "agent",
+      "shape": "scalar",
+      "inventoryRows": [
+        77
+      ]
+    },
+    {
+      "owner": "prompt-set",
+      "path": [
+        "compatibility",
+        "affectedWorkflows",
+        "*"
+      ],
+      "target": "workflow",
+      "shape": "scalar",
+      "inventoryRows": [
+        75
+      ]
+    },
+    {
+      "owner": "prompt-set",
+      "path": [
+        "audit",
+        "events",
+        "*"
+      ],
+      "target": "event",
+      "shape": "scalar",
+      "inventoryRows": [
+        76
+      ]
+    },
+    {
+      "owner": "prompt-set",
+      "path": [
+        "compatibility",
+        "replaces"
+      ],
+      "target": "prompt-set",
+      "shape": "scalar",
+      "inventoryRows": [
+        73
+      ]
+    },
+    {
+      "owner": "retrieval-profile",
+      "path": [
+        "owner"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        78
+      ]
+    },
+    {
+      "owner": "retrieval-profile",
+      "path": [
+        "review",
+        "approvers",
+        "*"
+      ],
+      "target": "participant",
+      "shape": "scalar",
+      "inventoryRows": [
+        80
+      ]
+    },
+    {
+      "owner": "retrieval-profile",
+      "path": [
+        "compatibility",
+        "affectedAgents",
+        "*"
+      ],
+      "target": "agent",
+      "shape": "scalar",
+      "inventoryRows": [
+        82
+      ]
+    },
+    {
+      "owner": "retrieval-profile",
+      "path": [
+        "recommendedFor",
+        "*"
+      ],
+      "target": "agent",
+      "shape": "scalar",
+      "inventoryRows": [
+        85
+      ]
+    },
+    {
+      "owner": "retrieval-profile",
+      "path": [
+        "compatibility",
+        "affectedWorkflows",
+        "*"
+      ],
+      "target": "workflow",
+      "shape": "scalar",
+      "inventoryRows": [
+        83
+      ]
+    },
+    {
+      "owner": "retrieval-profile",
+      "path": [
+        "audit",
+        "events",
+        "*"
+      ],
+      "target": "event",
+      "shape": "scalar",
+      "inventoryRows": [
+        84
+      ]
+    },
+    {
+      "owner": "retrieval-profile",
+      "path": [
+        "compatibility",
+        "replaces"
+      ],
+      "target": "retrieval-profile",
+      "shape": "scalar",
+      "inventoryRows": [
+        81
+      ]
+    },
+    {
+      "owner": "retrieval-profile",
+      "path": [
+        "sources",
+        "*",
+        "contextSourceRef"
+      ],
+      "target": "context-source",
+      "shape": "scalar",
+      "inventoryRows": [
+        79
+      ]
+    },
+    {
+      "owner": "retrieval-profile",
+      "path": [
+        "excludedSources",
+        "*"
+      ],
+      "target": "context-source",
+      "shape": "scalar"
+    },
+    {
+      "owner": "retrieval-profile",
+      "path": [
+        "index",
+        "embeddingModelProfileRef"
+      ],
+      "target": "model-profile",
+      "shape": "scalar"
+    },
+    {
+      "owner": "extension",
+      "path": [
+        "requiredCapabilities",
+        "*"
+      ],
+      "target": "capability",
+      "shape": "scalar",
+      "inventoryRows": [
+        52
+      ]
+    },
+    {
+      "owner": "agent",
+      "path": [
+        "permissions",
+        "*"
+      ],
+      "target": "permission",
+      "shape": "scalar"
+    },
+    {
+      "owner": "agent",
+      "path": [
+        "capabilities",
+        "*"
+      ],
+      "target": "capability",
+      "shape": "scalar"
+    },
+    {
+      "owner": "agent",
+      "path": [
+        "contextAccess",
+        "*"
+      ],
+      "target": "context-source",
+      "shape": "scalar"
+    },
+    {
+      "owner": "agent",
+      "path": [
+        "memoryAccess",
+        "*"
+      ],
+      "target": "memory-scope",
+      "shape": "scalar"
+    },
+    {
+      "owner": "agent",
+      "path": [
+        "providerPreferences",
+        "*",
+        "provider"
+      ],
+      "target": "provider",
+      "shape": "scalar"
+    },
+    {
+      "owner": "approval-gate",
+      "path": [
+        "events",
+        "*"
+      ],
+      "target": "event",
+      "shape": "scalar",
+      "inventoryRows": [
+        47
+      ]
+    },
+    {
+      "owner": "memory-scope",
+      "path": [
+        "auditEvents",
+        "*"
+      ],
+      "target": "event",
+      "shape": "scalar",
+      "inventoryRows": [
+        31
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "owner": "prompt",
+      "path": [
+        "appliesTo"
+      ],
+      "reason": "no-adopted-target-grammar"
+    }
+  ],
+  "inventoryBaseline": "docs/1.0/core-shape-baseline.json"
+}

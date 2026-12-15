@@ -7,7 +7,8 @@ import path from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import {buildPackages,archiveEntries,extract,inventory,npm,repository,sha256} from "./reference-packages.mjs";
-import {verifyPackage} from "../packages/cli/distribution/verify-package.mjs";
+import {libraryProbe, readExample, verifyCommand, verifyProbe} from "./test/reference-dialects.mjs";
+import {verifyPackage} from "../packages/tooling/verify-package.mjs";
 
 const option=name=>{const i=process.argv.indexOf(name);assert.ok(i!==-1 && process.argv[i+1]);return path.resolve(process.argv[i+1]);};
 const output=option("--out"),reportFile=option("--report");
@@ -52,7 +53,7 @@ try {
     check("offline clean npm install from empty cache: "+name,()=>{assert.equal(child.status,0,child.stderr);assert.equal(child.signal,null);assert.doesNotMatch(child.stderr,/NEXFLOW-PACKAGE-NETWORK-DENIED/u);});
     const directory=path.join(consumer,"node_modules/@nexflow",name);installed[name]={consumer,directory};
     const verified=await verifyPackage(directory);
-    check("installed inventory and offline schema closure: "+name,()=>{assert.equal(verified.schemas,18);assert.equal(verified.manifestKinds,17);assert.equal(verified.sourceRevision,built.sourceRevision);});
+    check("installed inventory and offline schema closure: "+name,()=>{assert.equal(verified.schemas,36);assert.equal(verified.manifestKinds,17);assert.equal(verified.sourceRevision,built.sourceRevision);});
     const guardRun=spawnSync(process.execPath,["--import",effects,path.join(directory,"verify-package.mjs")],{cwd:consumer,env,encoding:"utf8",timeout:20000});
     check("shipped verifier runs without network or write effects: "+name,()=>{assert.equal(guardRun.status,0,guardRun.stderr);assert.equal(guardRun.stderr,"");assert.equal(JSON.parse(guardRun.stdout).signatureVerified,false);});
   }
@@ -78,18 +79,64 @@ try {
     assert.equal(value.exitCode,deferred?2:item.expected.exitCode);
     assert.deepEqual(value.diagnostics.map(d=>d.code).sort(),(deferred?["NEXFLOW-CLI-USAGE"]:item.expected.diagnosticCodes.filter(c=>!(item.expected.exitCode===3&&c==="NF-DISCOVERY-NO-PROJECT"))).sort());
   });
-  const pure=spawnSync(process.execPath,["--import",effects,"--input-type=module","-e",'import {createValidator} from "@nexflow/validation"; console.log(createValidator().validateDocuments([]).valid);'],{cwd:installed.validation.consumer,env,encoding:"utf8"});
-  check("separately installed pure public package import",()=>{assert.equal(pure.status,0,pure.stderr);assert.equal(pure.stderr,"");});
+  const stable=path.join(repository,"specification/1.0/examples/minimal");
+  const examples=[path.join(repository,"examples/minimal-team"),stable].map(readExample);
+  const pure=spawnSync(process.execPath,["--import",effects,"--input-type=module","-e",libraryProbe(installed.validation.directory,examples)],{cwd:installed.validation.consumer,env,encoding:"utf8"});
+  check("both dialects through separately installed pure package",()=>{
+    assert.equal(pure.status,0,pure.stderr);assert.equal(pure.stderr,"");verifyProbe(JSON.parse(pure.stdout),true);
+  });
+  const api=await import(pathToFileURL(path.join(installed.validation.directory,"dist/index.js")));
+  const validator=api.createValidator();
+  const stableDocs=examples[1].map(({file,text})=>api.parseSource(file,text).document);
+  const project=stableDocs.find(d=>d.kind==="Project"),agents=stableDocs.find(d=>d.kind==="AgentSet");
+  check("1.0 selection, safety and mixed-assembly refusal",()=>{
+    const initial=JSON.stringify(stableDocs);
+    for(const method of ["validateDocuments","inspectDocuments"]){
+      assert.equal(validator[method]([project]).valid,false);
+      const mixed=validator[method]([project,{...agents,value:{...agents.value,specVersion:"0.1"}}]);
+      assert.equal(mixed.status,"invalid");assert.equal(mixed.diagnostics[0].code,"NF-DISCOVERY-MIXED-VERSIONS");
+      assert.equal(validator[method]([project,{...agents,file:"other.yaml"}]).valid,false);
+      assert.equal(validator[method]([project,agents,agents]).valid,false);
+    }
+    assert.equal(JSON.stringify(stableDocs),initial);
+    assert.equal(validator.validateManifest({...project.value,specVersion:1}).status,"unsupported");
+    assert.equal(validator.validateManifest({...agents.value,agents:[]}).status,"invalid");
+    for(const text of ['specVersion: "1.0"\nkind: Project\nkind: Project', 'specVersion: "1.0"\nkind: Project\nx: &a 1\ny: *a']){
+      assert.equal(api.parseSource("project.yaml",text).diagnostics[0].code,"NF-DISCOVERY-UNSAFE-SOURCE");
+    }
+  });
+  check("all 109 maintained examples dispatch by version and kind without migration",()=>{
+    let count=0;const kinds=new Set();
+    for(const p of projects)for(const {file,text} of readExample(path.join(repository,"examples",p.name))){
+      const {document}=api.parseSource(file,text);assert.ok(document,file);
+      for(const specVersion of ["0.1","1.0"])assert.equal(validator.validateManifest({...document.value,specVersion},file).valid,true,file);
+      count++;kinds.add(document.kind);
+    }
+    assert.equal(count,109);assert.equal(kinds.size,17);
+  });
+  const mixed=path.join(scratch,"mixed");cpSync(stable,mixed,{recursive:true});
+  writeFileSync(path.join(mixed,"agents.yaml"),JSON.stringify({...agents.value,specVersion:"0.1"}));
+  for(const command of ["validate","inspect","graph"])check("1.0 CLI modes and mixed refusal: "+command,()=>{
+    for(const args of [[],["--project=project.yaml"],["--file=project.yaml","--file=agents.yaml"]]){
+      const invoke=root=>cli([command,"--root",root,...args,"--format=json"],root);
+      verifyCommand(invoke(stable),command,true);
+      const rejected=invoke(mixed);assert.equal(rejected.exitCode,1);
+      assert.equal(rejected.diagnostics[0].code,"NF-DISCOVERY-MIXED-VERSIONS");
+    }
+  });
   const mutated=path.join(scratch,"mutated");cpSync(directory,mutated,{recursive:true,verbatimSymlinks:true});await verifyPackage(mutated);
   const target=path.join(mutated,"schemas/0.1/project.schema.json"),original=readFileSync(target);
   writeFileSync(target,"{}\n");await assert.rejects(verifyPackage(mutated));writeFileSync(target,original);
   writeFileSync(path.join(mutated,"extra.txt"),"unlisted");await assert.rejects(verifyPackage(mutated));rmSync(path.join(mutated,"extra.txt"));
   rmSync(target);await assert.rejects(verifyPackage(mutated));writeFileSync(target,original);
   records.push({name:"consumer rejects modified, unlisted and missing schema files",result:"passed"});
+  const stableSchema=path.join(mutated,"schemas/1.0/project.schema.json");
+  writeFileSync(stableSchema,original);await assert.rejects(verifyPackage(mutated));
+  records.push({name:"consumer rejects a legacy schema substituted for 1.0",result:"passed"});
   const indexSchema=JSON.parse(readFileSync(path.join(directory,"contracts/schema-bundle.schema.json"))),index=JSON.parse(readFileSync(path.join(directory,"schema-bundle.json")));
   const checkIndex=new Ajv2020({strict:false}).compile(indexSchema);
   check("closed index rejects unknown fields, unsafe paths, wrong version and incomplete catalog",()=>{
-    assert.ok(checkIndex(index));for(const alter of [v=>v.extra=true,v=>v.specVersion="9.9",v=>v.schemas[0].path="../escape.json",v=>v.schemas.pop(),v=>delete v.schemas.find(e=>e.role==="manifest").manifestKind]){const value=structuredClone(index);alter(value);assert.equal(checkIndex(value),false);}
+    assert.ok(checkIndex(index));for(const alter of [v=>v.extra=true,v=>v.bundles[0].specVersion="9.9",v=>v.bundles[0].schemas[0].path="../escape.json",v=>v.bundles.pop(),v=>v.bundles[1].schemas.pop(),v=>delete v.bundles[0].schemas.find(e=>e.role==="manifest").manifestKind]){const value=structuredClone(index);alter(value);assert.equal(checkIndex(value),false);}
   });
   check("input examples and frozen contracts/sources remain unchanged",()=>{
     assert.deepEqual(inventory(path.join(repository,"examples")),inputs);
@@ -101,7 +148,7 @@ try {
     const libraryChanges=execFileSync("git",["diff","--name-only","b8373b0784a376891098c6be8149be7a514e340e","--","packages/validation"],{cwd:repository,encoding:"utf8"}).trim().split("\n").filter(Boolean);
     assert.ok(libraryChanges.every(file=>["packages/validation/src/schema.ts","packages/validation/package-lock.json","packages/validation/package.json","packages/validation/README.md"].includes(file)));
   });
-  const report={task:"NF-107",sourceRevision:built.sourceRevision,node:process.versions.node,npm:built.npm,environment:{platform:platform(),architecture:arch()},artifacts:built.artifacts,
+  const report={task:"NF-128",sourceRevision:built.sourceRevision,node:process.versions.node,npm:built.npm,environment:{platform:platform(),architecture:arch()},artifacts:built.artifacts,
     verifierSha256:sha256(readFileSync(fileURLToPath(import.meta.url))),provenanceSha256:sha256(readFileSync(path.join(output,"PROVENANCE.json"))),records,
     offlineInstall:{initialCache:"empty for each package",scripts:"disabled",network:"offline npm flag plus application-level network denial",sourceCheckoutDependency:false},
     notTested:["artifact vulnerability acceptance","native three-target lifecycle","genuine predecessor upgrade/rollback","publisher signature","release publication","OS sandbox enforcement"]};

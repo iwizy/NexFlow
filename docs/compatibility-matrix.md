@@ -1,6 +1,6 @@
 # Compatibility Matrix
 
-[Tooling candidate 0.5.0-alpha.2](../packages/tooling/README.md) supports
+[Tooling candidate 0.5.0-alpha.2](../tooling/reference/README.md) supports
 single-dialect assemblies of 0.1 or 1.0. Validate checks structure, inspect
 and graph project declarations. No semantic or runtime claim is added.
 Published package support below stays at 0.1.

@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'packages/**'
+      - 'tooling/reference/**'
       - 'scripts/reference-lifecycle.mjs'
       - 'scripts/test/reference-dialects.mjs'
       - 'specification/1.0/**'

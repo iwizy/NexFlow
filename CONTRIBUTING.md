@@ -179,7 +179,7 @@ the real relocated entry. These checks do not establish final CLI
 installation, target lifecycle, current advisory acceptance or release readiness.
 
 The direct builds above exercise the pinned 0.1 preview. The dual-format
-candidate uses [separate entry points](packages/tooling/README.md) and shared
+candidate uses [separate entry points](tooling/reference/README.md) and shared
 modules. The [candidate verifier](docs/reference-package-candidate.md) additionally
 requires a clean committed tree and new output/report paths outside it:
 

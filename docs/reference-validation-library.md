@@ -1,6 +1,6 @@
 # Reference Validation Library Preview
 
-The [dual-format candidate](../packages/tooling/README.md) adds
+The [dual-format candidate](../tooling/reference/README.md) adds
 `schemaSnapshots` for 0.1 and 1.0. The historical API and results below
 describe the original preview.
 

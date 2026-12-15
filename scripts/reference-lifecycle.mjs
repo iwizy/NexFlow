@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {createRequire} from "node:module";
-import {verifyPackage} from "../packages/tooling/verify-package.mjs";
+import {verifyPackage} from "../tooling/reference/verify-package.mjs";
 import {libraryProbe, readExample, verifyCommand, verifyProbe} from "./test/reference-dialects.mjs";
 import {sha,fileSha,json,run,checked,sourceBinding,writeRecord,windowsSession} from "./qualification/common.mjs";
 import {provisionBuildNpm} from "./build-npm/provision.mjs";
@@ -17,7 +17,7 @@ const contract=json("qualification/reference-lifecycle/contract.json");
 const plan=contract.targets.find(t=>t.id===target);assert.ok(plan);
 const output=path.resolve(outputDirectory);mkdirSync(output,{recursive:true});
 const producer=sourceBinding(["scripts/reference-lifecycle.mjs","scripts/build-npm/provision.mjs","scripts/build-npm/pins.json","scripts/build-npm/tar8-compatibility.json","qualification/reference-lifecycle/contract.json",".github/workflows/reference-lifecycle.yml",
-  "packages/cli/distribution/verify-package.mjs","packages/tooling/verify-package.mjs","scripts/test/reference-dialects.mjs","scripts/qualification/common.mjs","scripts/qualification/windows-session.ps1","scripts/qualification/windows-session.cs",
+  "packages/cli/distribution/verify-package.mjs","tooling/reference/verify-package.mjs","scripts/test/reference-dialects.mjs","scripts/qualification/common.mjs","scripts/qualification/windows-session.ps1","scripts/qualification/windows-session.cs",
   "scripts/test/no-runtime-deny.mjs","scripts/test/reference-cli-read-guard.mjs","scripts/test/package-network-deny.mjs"]);
 const scope=realpathSync(mkdtempSync(path.join(process.env.RUNNER_TEMP??os.tmpdir(),"nexflow-native-")));
 const records=[],record={task:"NF-128",target,producer,recordedAt:new Date().toISOString(),runId:process.env.GITHUB_RUN_ID??null,
@@ -161,7 +161,7 @@ try{
     // Each transition gets a fresh module cache and the matching verifier.
     const upgraded=candidate===current;
     const version=upgraded?contract.current:contract.predecessor.tag.slice(1);
-    const verifier=path.join(repository,upgraded?"packages/tooling/verify-package.mjs":"packages/cli/distribution/verify-package.mjs");
+    const verifier=path.join(repository,upgraded?"tooling/reference/verify-package.mjs":"packages/cli/distribution/verify-package.mjs");
     for(const dir of [cliRoot,libraryRoot]){
       const verified=JSON.parse(checked(node,["--input-type=module","-e",'import { verifyPackage } from '+JSON.stringify(pathToFileURL(verifier).href)+';console.log(JSON.stringify(await verifyPackage(process.argv[1])))',dir],{cwd:scope,env}));
       assert.equal(verified.version,version);

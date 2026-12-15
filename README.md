@@ -33,7 +33,7 @@ schema/semantic boundary and independent source-level static interpreters for
 exact references, graphs and declared authority. The [NF-127 release review](release/1.0/review.md)
 records the ready-with-notes source/static scope shipped in [v1.0.0](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0).
 Published preview packages still support 0.1.
-The [next CLI and library candidate](packages/tooling/README.md) reads 0.1
+The [next CLI and library candidate](tooling/reference/README.md) reads 0.1
 and 1.0 with structural checks and declared inspection. It is available for
 [local builds](docs/reference-package-candidate.md) only. The stable contract applies to
 included declarations and source validation.

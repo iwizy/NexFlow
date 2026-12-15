@@ -8,7 +8,7 @@ import {fileURLToPath,pathToFileURL} from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import {buildPackages,archiveEntries,extract,inventory,npm,repository,sha256} from "./reference-packages.mjs";
 import {libraryProbe, readExample, verifyCommand, verifyProbe} from "./test/reference-dialects.mjs";
-import {verifyPackage} from "../packages/tooling/verify-package.mjs";
+import {verifyPackage} from "../tooling/reference/verify-package.mjs";
 
 const option=name=>{const i=process.argv.indexOf(name);assert.ok(i!==-1 && process.argv[i+1]);return path.resolve(process.argv[i+1]);};
 const output=option("--out"),reportFile=option("--report");

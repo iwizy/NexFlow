@@ -1,6 +1,6 @@
 # Security Policy
 
-The [0.5.0-alpha.2 candidate](packages/tooling/README.md) extends static
+The [0.5.0-alpha.2 candidate](tooling/reference/README.md) extends static
 validation to 1.0 with separate fixed schemas and rejects mixed assemblies.
 Use only checksum-verified candidate archives for evaluation. Existing
 release support and reporting channels remain unchanged.

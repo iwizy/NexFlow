@@ -1,6 +1,6 @@
 # Reference Package Candidate
 
-**NF-128** builds the [0.5.0-alpha.2 candidate](../packages/tooling/README.md)
+**NF-128** builds the [0.5.0-alpha.2 candidate](../tooling/reference/README.md)
 for 0.1 and 1.0. Use its installer, API and JSON contract together. The
 published alpha.1 package remains 0.1-only. The original implementation
 under `packages/cli` and `packages/validation` remains the reproducible
@@ -108,7 +108,7 @@ any observed application-level network attempt, including that lookup.
 
 ## Embedded Schema Contract
 
-The closed [index schema](../packages/tooling/schema-bundle.schema.json)
+The closed [index schema](../tooling/reference/schema-bundle.schema.json)
 requires two ordered catalogs under `bundles`. Each dialect ships 17 manifest
 kinds plus common definitions under `schemas/<version>/`. The library also
 embeds both immutable schema sets for pure validation. The verifier checks

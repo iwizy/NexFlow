@@ -6,8 +6,8 @@ import {tmpdir} from "node:os";
 import path from "node:path";
 import {createRequire} from "node:module";
 import {fileURLToPath,pathToFileURL} from "node:url";
-import {verifyPackage} from "../packages/tooling/verify-package.mjs";
-import {compile, outputContract, version, versions} from "../packages/tooling/build.mjs";
+import {verifyPackage} from "../tooling/reference/verify-package.mjs";
+import {compile, outputContract, version, versions} from "../tooling/reference/build.mjs";
 import {verifyBuildNpm} from "./build-npm/provision.mjs";
 
 export const repository=fileURLToPath(new URL("../",import.meta.url));
@@ -89,7 +89,7 @@ export async function buildPackages(output) {
   try {
     const compiled=path.join(scratch,"compiled");
     const snapshots=compile(compiled);
-    const tooling=path.join(repository,"packages/tooling");
+    const tooling=path.join(repository,"tooling/reference");
     mkdirSync(output,{recursive:true});
     const info={formatVersion:"nexflow-package-build-v1",sourceRevision:revision,
       schemaSnapshotRevision:snapshot.sourceRevision,supportedSpecVersions:versions,stableIndexSha256:sha256(readFileSync(path.join(repository,"specification/1.0/index.json"))),node:"26.15.0",npm:"11.20.0",typescript:"6.0.3",tar:"8.0.2",buildToolchain,

@@ -6,7 +6,8 @@ import os from "node:os";
 import path from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {createRequire} from "node:module";
-import {verifyPackage} from "../packages/cli/distribution/verify-package.mjs";
+import {verifyPackage} from "../tooling/reference/verify-package.mjs";
+import {libraryProbe, readExample, verifyCommand, verifyProbe} from "./test/reference-dialects.mjs";
 import {sha,fileSha,json,run,checked,sourceBinding,writeRecord,windowsSession} from "./qualification/common.mjs";
 import {provisionBuildNpm} from "./build-npm/provision.mjs";
 
@@ -16,10 +17,10 @@ const contract=json("qualification/reference-lifecycle/contract.json");
 const plan=contract.targets.find(t=>t.id===target);assert.ok(plan);
 const output=path.resolve(outputDirectory);mkdirSync(output,{recursive:true});
 const producer=sourceBinding(["scripts/reference-lifecycle.mjs","scripts/build-npm/provision.mjs","scripts/build-npm/pins.json","scripts/build-npm/tar8-compatibility.json","qualification/reference-lifecycle/contract.json",".github/workflows/reference-lifecycle.yml",
-  "packages/cli/distribution/verify-package.mjs","scripts/qualification/common.mjs","scripts/qualification/windows-session.ps1","scripts/qualification/windows-session.cs",
+  "packages/cli/distribution/verify-package.mjs","tooling/reference/verify-package.mjs","scripts/test/reference-dialects.mjs","scripts/qualification/common.mjs","scripts/qualification/windows-session.ps1","scripts/qualification/windows-session.cs",
   "scripts/test/no-runtime-deny.mjs","scripts/test/reference-cli-read-guard.mjs","scripts/test/package-network-deny.mjs"]);
 const scope=realpathSync(mkdtempSync(path.join(process.env.RUNNER_TEMP??os.tmpdir(),"nexflow-native-")));
-const records=[],record={task:"NF-109",target,producer,recordedAt:new Date().toISOString(),runId:process.env.GITHUB_RUN_ID??null,
+const records=[],record={task:"NF-128",target,producer,recordedAt:new Date().toISOString(),runId:process.env.GITHUB_RUN_ID??null,
   attempt:process.env.GITHUB_RUN_ATTEMPT??null,job:process.env.GITHUB_JOB??null,records,outcome:"failed",notTested:contract.notClaimed};
 let session,server;
 function observe(name,details={}){records.push({name,result:"passed",...details});}
@@ -41,7 +42,14 @@ function findCandidate(directory){if(existsSync(path.join(directory,"PROVENANCE.
 function selected(directory,expected,runtime){
   directory=findCandidate(path.resolve(directory));const provenance=json(path.join(directory,"PROVENANCE.json"));
   assert.equal(provenance.sourceRevision,expected);assert.equal(provenance.node,runtime.node);assert.equal(provenance.npm,runtime.npm);
-  for(const line of readFileSync(path.join(directory,"SHA256SUMS"),"utf8").trim().split("\n")){
+  const predecessor=runtime===contract.predecessor;
+  const sums=path.join(directory,predecessor?"CANDIDATE-SHA256SUMS":"SHA256SUMS");
+  if(predecessor){
+    assert.equal(fileSha(sums),runtime.candidateSumsSha256);
+    assert.equal(fileSha(path.join(directory,"PROVENANCE.json")),runtime.provenanceSha256);
+  } else assert.deepEqual(provenance.supportedSpecVersions,["0.1","1.0"]);
+  assert.deepEqual(provenance.artifacts.map(a=>a.name).sort(),["@nexflow/cli","@nexflow/validation"]);
+  for(const line of readFileSync(sums,"utf8").trim().split("\n")){
     const [digest,file]=line.split("  ");assert.ok(file&&!file.includes("/")&&!file.includes("\\"));assert.equal(fileSha(path.join(directory,file)),digest);
   }
   for(const artifact of provenance.artifacts)assert.equal(fileSha(path.join(directory,artifact.file)),artifact.sha256);
@@ -105,6 +113,10 @@ try{
   cpSync(project,unicode,{recursive:true});cpSync(path.join(unicode,"actors.yaml"),path.join(unicode,"участники.yaml"));rmSync(path.join(unicode,"actors.yaml"));
   const projectText=readFileSync(path.join(unicode,"project.yaml"),"utf8");writeFileSync(path.join(unicode,"project.yaml"),projectText.replaceAll("actors.yaml","участники.yaml"));
   writeFileSync(path.join(invalid,"project.yaml"),"kind: Project\nkind: NF109_PRIVATE_CANARY\n");
+  const minimal=path.join(fixtures,"minimal-team"),stable=path.join(fixtures,"stable");
+  cpSync(path.join(repository,"examples/minimal-team"),minimal,{recursive:true});
+  cpSync(path.join(repository,"specification/1.0/examples/minimal"),stable,{recursive:true});
+  const examples=[minimal,stable].map(readExample);
   const inputHash=()=>sha(JSON.stringify(tree(fixtures))),inputsBefore=inputHash();
   const canary=path.join(scope,"outside-canary.txt");writeFileSync(canary,"synthetic-preserved");
   const npmOptions=["--offline","--ignore-scripts","--no-audit","--no-fund","--update-notifier=false","--userconfig",userconfig];
@@ -146,24 +158,40 @@ try{
     const runtime=candidate===previous?previousRuntime:currentRuntime;
     ({node,npm}=runtime);env.PATH=path.dirname(node)+path.delimiter+system;
     const cliArtifact=install(candidate,"@nexflow/cli",cliConsumer),libraryArtifact=install(candidate,"@nexflow/validation",libraryConsumer);
-    // The current consumer verifier also checks the genuine predecessor without
-    // relabeling its historical Unix-only verifier as Windows compatible.
-    for(const dir of [cliRoot,libraryRoot]){await verifyPackage(dir);assert.equal(json(path.join(dir,"build-info.json")).sourceRevision,candidate.provenance.sourceRevision);}
+    // Each transition gets a fresh module cache and the matching verifier.
+    const upgraded=candidate===current;
+    const version=upgraded?contract.current:contract.predecessor.tag.slice(1);
+    const verifier=path.join(repository,upgraded?"tooling/reference/verify-package.mjs":"packages/cli/distribution/verify-package.mjs");
+    for(const dir of [cliRoot,libraryRoot]){
+      const verified=JSON.parse(checked(node,["--input-type=module","-e",'import { verifyPackage } from '+JSON.stringify(pathToFileURL(verifier).href)+';console.log(JSON.stringify(await verifyPackage(process.argv[1])))',dir],{cwd:scope,env}));
+      assert.equal(verified.version,version);
+      assert.equal(verified.sourceRevision,candidate.provenance.sourceRevision);
+      assert.equal(verified.schemas,upgraded?36:18);
+    }
     const require=createRequire(pathToFileURL(path.join(libraryRoot,"package.json"))),Ajv=require("ajv/dist/2020.js");
     validateOutput=new Ajv({strict:false,allErrors:true}).compile(json(path.join(cliRoot,"contracts/output.schema.json")));
     const results=[];
     for(const flag of ["--help","--version"])results.push(await cli([flag,"--format=json"],0));
     for(const command of ["validate","inspect","graph"]){
+      for(const root of [minimal,stable]){
+        const test=await cli([command,"--root",root,"--format=json"],root===stable&&!upgraded?3:0,root);
+        verifyCommand(test.output,command,upgraded);
+        results.push(test);
+      }
       const args=[command,"--root",project,"--format=json"],a=await cli(args,0,project),b=await cli(args,0,project);assert.equal(a.stdoutSha256,b.stdoutSha256);results.push(a);
       results.push(await cli([command,"--root",unicode,"--project=project.yaml","--format=json"],0,unicode));
       results.push(await cli([command,"--root",project,"--file=agents.yaml","--file=project.yaml","--file=actors.yaml","--format=json"],0,project));
       results.push(await cli([command,"--root",invalid,"--format=json"],1,invalid));
     }
+    results.push(await cli(["init","--format=json"],2));
     results.push(await cli(["run","--format=json"],2));
     const unsupported=path.join(fixtures,"unsupported");mkdirSync(unsupported,{recursive:true});writeFileSync(path.join(unsupported,"project.yaml"),'specVersion: "9.9"\nkind: Project\n');
     results.push(await cli(["validate","--root",unsupported,"--format=json"],3,unsupported));rmSync(unsupported,{recursive:true});
-    const libraryCode='const api=await import('+JSON.stringify(pathToFileURL(path.join(libraryRoot,"dist/index.js")).href)+');const r=api.createValidator().validateDocuments([]);console.log(JSON.stringify({version:api.apiVersion,authorized:r.executionAuthorized}));';
-    const imported=await invoke(["--import",effects,"--input-type=module","-e",libraryCode]);assert.equal(imported.exitCode,0,imported.stderr);assert.equal(imported.stderr,"");assert.deepEqual(JSON.parse(imported.stdout),{version:"validation-api-v1-preview",authorized:false});
+    const imported=await invoke(["--import",effects,"--input-type=module","-e",libraryProbe(libraryRoot,examples)]);
+    assert.equal(imported.exitCode,0,imported.stderr);
+    assert.equal(imported.stderr,"");
+    const apiResults=JSON.parse(imported.stdout);
+    verifyProbe(apiResults,upgraded);
     // Exercise the real npm-generated user entry in addition to direct entry
     // execution inside the OS network-denied profile.
     const bin=path.join(cliConsumer,"node_modules/.bin/nexflow"+(windows?".cmd":""));assert.ok(existsSync(bin));
@@ -177,12 +205,12 @@ try{
         :"& $env:NEXFLOW_NATIVE_BIN $env:NEXFLOW_NATIVE_COMMAND --root $env:NEXFLOW_NATIVE_ROOT --format=json; exit $LASTEXITCODE"],
         {cwd:scope,env:{...wrapperEnv,NEXFLOW_NATIVE_BIN:bin,NEXFLOW_NATIVE_COMMAND:command,NEXFLOW_NATIVE_ROOT:unicode},timeout:30000});}
       else wrapper=run(bin,command==="--version"?[command,"--format=json"]:[command,"--root",unicode,"--format=json"],{cwd:scope,env:wrapperEnv,timeout:30000});
-      assert.equal(wrapper.exitCode,0,JSON.stringify({error:wrapper.error,signal:wrapper.signal,stderr:wrapper.stderr}));assert.equal(wrapper.stderr,"");const value=JSON.parse(wrapper.stdout);assert.ok(validateOutput(value));assert.equal(value.tool.version,"0.5.0-alpha.1");
+      assert.equal(wrapper.exitCode,0,JSON.stringify({error:wrapper.error,signal:wrapper.signal,stderr:wrapper.stderr}));assert.equal(wrapper.stderr,"");const value=JSON.parse(wrapper.stdout);assert.ok(validateOutput(value));assert.equal(value.tool.version,version);
       wrappers.push({command,exitCode:wrapper.exitCode,stdoutSha256:sha(wrapper.stdout)});
     }
     assert.equal(inputHash(),inputsBefore);
     observe(name,{sourceRevision:candidate.provenance.sourceRevision,node:candidate.provenance.node,artifacts:[cliArtifact,libraryArtifact],actualInstalledPairVerified:true,results,
-      pureImport:{exitCode:imported.exitCode,stdoutSha256:sha(imported.stdout)},realNpmWrapper:{runs:wrappers,mode:windows?"cmd shim":"Unix bin link"},inputBytesUnchanged:true});
+      pureImport:{apiResults,exitCode:imported.exitCode,stdoutSha256:sha(imported.stdout)},realNpmWrapper:{runs:wrappers,mode:windows?"cmd shim":"Unix bin link"},inputBytesUnchanged:true});
   }
   await checkStage("install-previous",previous);
   await checkStage("upgrade-current",current);

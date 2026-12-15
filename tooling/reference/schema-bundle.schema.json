@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Embedded NexFlow schema inventory, not an independent schema release",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bundleFormatVersion",
+    "kind",
+    "artifactVersion",
+    "jsonSchemaDialect",
+    "source",
+    "bundles"
+  ],
+  "properties": {
+    "bundleFormatVersion": {
+      "const": "0.2"
+    },
+    "kind": {
+      "const": "NexFlowSchemaBundle"
+    },
+    "artifactVersion": {
+      "const": "0.5.0-alpha.2"
+    },
+    "jsonSchemaDialect": {
+      "const": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision"
+      ],
+      "properties": {
+        "repository": {
+          "const": "https://github.com/iwizy/NexFlow"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        }
+      }
+    },
+    "bundles": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "object",
+          "properties": {
+            "specVersion": {
+              "const": "0.1"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "specVersion": {
+              "const": "1.0"
+            }
+          }
+        }
+      ],
+      "items": false,
+      "allOf": [
+        {
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "specVersion",
+              "schemas"
+            ],
+            "properties": {
+              "specVersion": {
+                "type": "string"
+              },
+              "schemas": {
+                "type": "array",
+                "minItems": 18,
+                "maxItems": 18,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "path",
+                    "id",
+                    "role",
+                    "sha256"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^schemas/(0[.]1|1[.]0)/[a-z-]+[.]schema[.]json$"
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^https://nexflow[.]dev/schemas/(spec/1[.]0/)?[a-z-]+[.]schema[.]json$"
+                    },
+                    "role": {
+                      "enum": [
+                        "definitions",
+                        "manifest"
+                      ]
+                    },
+                    "manifestKind": {
+                      "type": "string",
+                      "pattern": "^[A-Z][A-Za-z]+$"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "role": {
+                            "const": "manifest"
+                          }
+                        }
+                      },
+                      "then": {
+                        "required": [
+                          "manifestKind"
+                        ]
+                      },
+                      "else": {
+                        "not": {
+                          "required": [
+                            "manifestKind"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

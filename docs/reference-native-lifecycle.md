@@ -1,5 +1,13 @@
 # Reference Native Lifecycle
 
+NF-128 uses the [current contract](../qualification/reference-lifecycle/contract.json).
+Each target downloads the published alpha.1 archives and pinned provenance,
+then tests the alpha.2 candidate on Node 26.15.0. Both package prefixes are
+reused across installation, upgrade, rollback and reinstallation. Each stage
+checks both interfaces on Minimal Team 0.1 and the minimal 1.0 project.
+The predecessor must reject 1.0 again after rollback. Only the exact
+per-target records establish actual results.
+
 The published [0.5.0-alpha.1 pairing](reference-cli-compatibility.md) uses
 Node **26.13.1** / npm **11.20.0**, requalified after the November security update.
 The original NF-109 record below retains its exact 26.13.0 cohort and is not
@@ -23,7 +31,7 @@ These are new target cohorts; historical evaluation images are not relabeled.
 
 ## Genuine Inputs And Installation
 
-The [contract](../qualification/reference-lifecycle/contract.json) pins the real
+The [historical contract](https://github.com/iwizy/NexFlow/blob/v1.0.0/qualification/reference-lifecycle/contract.json) pins the real
 NF-107 source `54facf50320168e099f2909f0e9ae65ae46fb6b3`, retained run/artifact
 IDs and both original archive hashes. The workflow downloads that original
 artifact; it never fabricates a prior preview version. Its initial archive ZIP

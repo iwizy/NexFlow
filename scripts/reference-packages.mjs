@@ -6,7 +6,8 @@ import {tmpdir} from "node:os";
 import path from "node:path";
 import {createRequire} from "node:module";
 import {fileURLToPath,pathToFileURL} from "node:url";
-import {verifyPackage} from "../packages/cli/distribution/verify-package.mjs";
+import {verifyPackage} from "../tooling/reference/verify-package.mjs";
+import {compile, outputContract, version, versions} from "../tooling/reference/build.mjs";
 import {verifyBuildNpm} from "./build-npm/provision.mjs";
 
 export const repository=fileURLToPath(new URL("../",import.meta.url));
@@ -86,10 +87,12 @@ export async function buildPackages(output) {
   assert.deepEqual(graph.map(([name])=>name.replace("node_modules/","")).sort(),Object.keys(runtimeFiles).sort());
   const deps=graph.map(([name,entry])=>({name:name.replace("node_modules/",""),version:entry.version,integrity:entry.integrity,license:entry.license}));
   try {
-    run(["scripts/build.mjs"],library);run(["scripts/build.mjs"],cli);
+    const compiled=path.join(scratch,"compiled");
+    const snapshots=compile(compiled);
+    const tooling=path.join(repository,"tooling/reference");
     mkdirSync(output,{recursive:true});
     const info={formatVersion:"nexflow-package-build-v1",sourceRevision:revision,
-      schemaSnapshotRevision:snapshot.sourceRevision,specVersion:"0.1",node:"26.15.0",npm:"11.20.0",typescript:"6.0.3",tar:"8.0.2",buildToolchain,
+      schemaSnapshotRevision:snapshot.sourceRevision,supportedSpecVersions:versions,stableIndexSha256:sha256(readFileSync(path.join(repository,"specification/1.0/index.json"))),node:"26.15.0",npm:"11.20.0",typescript:"6.0.3",tar:"8.0.2",buildToolchain,
       lockfiles:["package-lock.json","packages/validation/package-lock.json"].map(file=>({path:file,sha256:sha256(readFileSync(path.join(repository,file)))})),
       buildCommand:"node scripts/reference-packages.mjs --out <new-output-directory>",
       installCommand:"npm install --prefix <empty-consumer> --offline --ignore-scripts --no-audit --no-fund --update-notifier=false --cache <empty-cache> <exact-local-tarball>",
@@ -98,12 +101,15 @@ export async function buildPackages(output) {
     for(const [name,source] of [["validation",library],["cli",cli]]) {
       const stage=path.join(scratch,name);mkdirSync(stage);
       const metadata=read(path.join(source,"package.json"));delete metadata.scripts;delete metadata.devDependencies;
+      metadata.version=version;
+      metadata.description="NexFlow 0.1 and 1.0 static tooling candidate";
+      if(name==="cli")metadata.dependencies["@nexflow/validation"]=version;
       metadata.files=["dist","contracts","schemas","schema-bundle.json","build-info.json","package-inventory.json","verify-package.mjs","LICENSE","NOTICE"];
       write(path.join(stage,"package.json"),metadata);
-      copy(path.join(source,"dist"),path.join(stage,"dist"));
-      copy(path.join(cli,"distribution/README.md"),path.join(stage,"README.md"));
-      copy(path.join(cli,"contracts/schema-bundle.schema.json"),path.join(stage,"contracts/schema-bundle.schema.json"));
-      copy(path.join(cli,"distribution/verify-package.mjs"),path.join(stage,"verify-package.mjs"));
+      copy(path.join(compiled,name,"dist"),path.join(stage,"dist"));
+      copy(path.join(tooling,"README.md"),path.join(stage,"README.md"));
+      copy(path.join(tooling,"schema-bundle.schema.json"),path.join(stage,"contracts/schema-bundle.schema.json"));
+      copy(path.join(tooling,"verify-package.mjs"),path.join(stage,"verify-package.mjs"));
       copy(path.join(repository,"LICENSE"),path.join(stage,"LICENSE"));
       if(name==="validation") {
         for(const dep of deps) {
@@ -115,16 +121,21 @@ export async function buildPackages(output) {
           for(const file of ["package.json",...legal,...runtimeFiles[dep.name]])copy(path.join(from,file),path.join(to,file));
         }
       } else {
-        copy(path.join(cli,"contracts/output.schema.json"),path.join(stage,"contracts/output.schema.json"));
+        write(path.join(stage,"contracts/output.schema.json"),outputContract());
         extract(path.join(output,artifacts[0].file),path.join(stage,"node_modules/@nexflow/validation"));
-        for(const item of snapshot.schemas)copy(path.join(library,"dist/schemas",item.file),path.join(stage,"schemas/0.1",item.file));
       }
-      const index={bundleFormatVersion:"0.1",kind:"NexFlowSchemaBundle",artifactVersion:metadata.version,specVersion:"0.1",
+      const index={bundleFormatVersion:"0.2",kind:"NexFlowSchemaBundle",artifactVersion:version,
         jsonSchemaDialect:"https://json-schema.org/draft/2020-12/schema",source:{repository:"https://github.com/iwizy/NexFlow",revision},
-        schemas:snapshot.schemas.map(item=>{
-          const schema=read(path.join(library,"dist/schemas",item.file)),kind=schema.properties?.kind?.const;
-          return {path:(name==="cli"?"schemas/0.1/":"dist/schemas/")+item.file,id:schema.$id,role:kind?"manifest":"definitions",...(kind?{manifestKind:kind}:{}),sha256:item.sha256};
-        }).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0)};
+        bundles:snapshots.map(({specVersion,schemas})=>({
+          specVersion,
+          schemas:schemas.map(item=>{
+            const file=path.join(repository,specVersion==="0.1"?"schemas":"specification/1.0",item.file);
+            const schema=read(file),kind=schema.properties?.kind?.const;
+            const relative="schemas/"+specVersion+"/"+item.file;
+            copy(file,path.join(stage,relative));
+            return {path:relative,id:schema.$id,role:kind?"manifest":"definitions",...(kind?{manifestKind:kind}:{}),sha256:item.sha256};
+          }).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0)
+        }))};
       write(path.join(stage,"schema-bundle.json"),index);write(path.join(stage,"build-info.json"),info);
       writeFileSync(path.join(stage,"NOTICE"),"NexFlow unreleased validation-only preview. MIT license: see LICENSE.\n"
         +"Bundled production dependencies retain their original package metadata and license texts.\n"

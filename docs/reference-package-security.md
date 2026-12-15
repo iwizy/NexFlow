@@ -1,5 +1,10 @@
 # Reference Package Security Qualification
 
+For the [dual-format candidate](reference-package-candidate.md), require fresh
+installed boundary checks and dependency reports for the exact archive pair.
+The second schema set is pinned and local. The offline checks, runtime
+restrictions and advisory review policy apply to both dialects.
+
 The selected [published preview](reference-cli-installation.md) has its own
 exact release/security evidence. The NF-108 assessment below is dated
 candidate history; it must not be read as a fresh advisory scan of every build.

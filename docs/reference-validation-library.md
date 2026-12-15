@@ -1,5 +1,9 @@
 # Reference Validation Library Preview
 
+The [dual-format candidate](../tooling/reference/README.md) adds
+`schemaSnapshots` for 0.1 and 1.0. The historical API and results below
+describe the original preview.
+
 NF-105 implements the separate TypeScript validation package and read-only
 workspace adapter required by the [0.5 CLI contract](0.5-cli-contract.md).
 The [library API/build instructions](../packages/validation/README.md) and

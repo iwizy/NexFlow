@@ -1,5 +1,8 @@
 # Reference CLI Source Preview
 
+This page describes the alpha.1 interface. For the separate dual-format
+build and JSON version change, see the [candidate contract](../tooling/reference/README.md).
+
 NF-106 implements the source entry for the bounded
 [0.5 profile](0.5-cli-contract.md): `validate`, `inspect`, static `graph`, help
 and version. It uses the separate NF-105 library through its public package

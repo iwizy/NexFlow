@@ -6,6 +6,11 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Prepare CLI and validation library 0.5.0-alpha.2 with local 0.1 and 1.0
+  schema catalogs. JSON consumers must accept `0.5-preview.2` and the
+  expanded supported-version list. Keep the published preview unchanged.
+  Exercise both dialects across upgrade and rollback from published archives.
+
 ## [1.0.0] - 2026-12-14
 
 Published [Stable Core Specification](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0) as a source release from

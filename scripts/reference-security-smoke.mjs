@@ -81,6 +81,17 @@ try {
     const value=structuredClone(base);delete value.manifests;value.$schema="https://invalid.example/NF108_PRIVATE_CANARY";value.$ref="file:///NF108_PRIVATE_CANARY";
     writeFileSync(projectFile,JSON.stringify(value));assert.equal(run(selected(command)).exitCode,0);
   });
+  const stable=path.join(repository,"specification/1.0/examples/minimal");
+  const stableProject=api.parseSource("project.yaml",readFileSync(path.join(stable,"project.yaml"),"utf8")).document.value;
+  const stableAgents=readFileSync(path.join(stable,"agents.yaml"),"utf8");
+  writeFileSync(path.join(root,"agents.yaml"),stableAgents);
+  for(const command of ["validate","inspect","graph"])checked("1.0 fixed local schemas and alias refusal: "+command,()=>{
+    writeFileSync(projectFile,JSON.stringify({...stableProject,$schema:"https://invalid.example/NF108_PRIVATE_CANARY"}));
+    assert.equal(run([command,"--root",root,"--format=json"]).exitCode,0);
+    writeFileSync(projectFile,'specVersion: "1.0"\nkind: Project\nprivate: &a NF108_PRIVATE_CANARY\ncopy: *a\n');
+    const invalid=run([command,"--root",root,"--format=json"]);
+    assert.equal(invalid.exitCode,1);assert.equal(invalid.result,null);
+  });
   for(const command of ["run","init","discover"])checked("unsupported effectful command: "+command,()=>assert.equal(run([command,"--format=json"],null).exitCode,2));
   checked("installed current closure contains fixed URI parser",()=>assert.equal(JSON.parse(readFileSync(path.join(library,"node_modules/fast-uri/package.json"))).version,"3.1.9"));
   const report={task:"NF-108",candidateSourceRevision:provenance.sourceRevision,artifacts:provenance.artifacts,

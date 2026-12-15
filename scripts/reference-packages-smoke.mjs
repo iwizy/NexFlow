@@ -87,6 +87,12 @@ try {
   });
   const api=await import(pathToFileURL(path.join(installed.validation.directory,"dist/index.js")));
   const validator=api.createValidator();
+  writeFileSync(path.join(installed.validation.consumer,"consumer.mts"),
+    'import {createValidator,schemaSnapshots,type ValidationResult} from "@nexflow/validation"; const r: ValidationResult=createValidator().validateManifest({specVersion:schemaSnapshots["1.0"].specVersion}); if(r.executionAuthorized!==false)throw Error();\n');
+  check("standalone public TypeScript declarations",()=>execFileSync(process.execPath,[
+    path.join(repository,"packages/validation/node_modules/typescript/bin/tsc"),
+    "--noEmit","--module","NodeNext","--moduleResolution","NodeNext","--target","ES2022","consumer.mts"
+  ],{cwd:installed.validation.consumer,env}));
   const stableDocs=examples[1].map(({file,text})=>api.parseSource(file,text).document);
   const project=stableDocs.find(d=>d.kind==="Project"),agents=stableDocs.find(d=>d.kind==="AgentSet");
   check("1.0 selection, safety and mixed-assembly refusal",()=>{

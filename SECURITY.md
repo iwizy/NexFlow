@@ -1,5 +1,10 @@
 # Security Policy
 
+The [0.5.0-alpha.2 candidate](packages/tooling/README.md) extends static
+validation to 1.0 with separate fixed schemas and rejects mixed assemblies.
+Use only checksum-verified candidate archives for evaluation. Existing
+release support and reporting channels remain unchanged.
+
 NexFlow is a specification-first project with executable repository checks,
 experimental validation candidates, published reference validation/CLI packages,
 and a source-only host for one synthetic offline operation. Production workflow,

@@ -3,8 +3,9 @@
 NF-125 implements the schema/authoring prerequisites of
 [accepted RFC-0027](../../rfcs/RFC-0027-stable-core-contracts.md). Its S1-S6
 contract is normative. [NF-126](conformance-review.md) has qualified the separate
-static interfaces; [NF-127](../../release/1.0/review.md) prepares exact-candidate
-source readiness. There is no 1.0 release yet.
+static interfaces; [NF-127](../../release/1.0/review.md) records readiness for the
+[published 1.0 source release](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0).
+The [dual-format tooling candidate](../../packages/tooling/README.md) is separate.
 
 ## Versioned Schemas
 

@@ -121,7 +121,8 @@ function association(documents: Manifest[]): Diagnostic[] {
   if (!documents.some(d => d.kind === "ActorSet" || d.kind === "AgentSet")) {
     errors.push(diagnostic("NF-DISCOVERY-MISSING-PARTICIPANTS"));
   }
-  const plan = hints(documents.find(d => d.kind === "Project")!);
+  const project = documents.find(d => d.kind === "Project")!;
+  const plan = hints(project);
   errors.push(...plan.diagnostics);
   for (const hint of plan.sources) {
     const file = documents.find(d => d.file === hint.file);
@@ -171,7 +172,9 @@ export function createValidator(): {
     const errors = association(copy);
     if (errors.length) return result(errors, { discovery: "failed" });
     try {
-      const registry = schemas[copy[0].value.specVersion as keyof typeof schemas];
+      const version = copy[0].value.specVersion;
+      if (!supported(version)) return result([diagnostic("NF-DISCOVERY-UNSUPPORTED-VERSION")]);
+      const registry = schemas[version];
       const issues = copy.flatMap(document => registry.validate(document));
       return result(issues, { discovery: "passed", schema: issues.length ? "failed" : "passed" }, {
         documentCount: copy.length, documents: copy.map(({ file, kind }) => ({ file, kind })),

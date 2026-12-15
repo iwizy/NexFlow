@@ -1,5 +1,14 @@
 # Reference Package Candidate
 
+**NF-128** builds the [0.5.0-alpha.2 candidate](../packages/tooling/README.md)
+for 0.1 and 1.0. Use its installer, API and JSON contract together. The
+published alpha.1 package remains 0.1-only. The original implementation
+under `packages/cli` and `packages/validation` remains the reproducible
+preview subject for historical comparisons. The candidate compiles its own
+entry points with the shared discovery, diagnostics, schema engine,
+inspection, argument, filesystem and graph modules. It uses the same
+locked dependencies. No application patching or runtime schema fetch is needed.
+
 NF-107 supplies a reproducible **installable candidate build** for the bounded
 [0.5 CLI contract](0.5-cli-contract.md). It packages the NF-105 library and NF-106
 commands without changing manifest meaning, diagnostics, versions or runtime
@@ -36,15 +45,15 @@ and its production lock, then requalifies the newly built bytes.
 Each candidate set contains:
 
 ```text
-nexflow-cli-0.5.0-alpha.1.tgz
-nexflow-validation-0.5.0-alpha.1.tgz
-nexflow-cli-0.5.0-alpha.1.schemas.json
-nexflow-validation-0.5.0-alpha.1.schemas.json
+nexflow-cli-0.5.0-alpha.2.tgz
+nexflow-validation-0.5.0-alpha.2.tgz
+nexflow-cli-0.5.0-alpha.2.schemas.json
+nexflow-validation-0.5.0-alpha.2.schemas.json
 PROVENANCE.json
 SHA256SUMS
 ```
 
-CLI and validation packages remain private `0.5.0-alpha.1`. The CLI declares and
+CLI and validation packages are private `0.5.0-alpha.2`. The CLI declares and
 bundles its exact matching library; the library bundles all seven locked
 production dependencies. A separate CLI lock is not resolved from a registry:
 its only dependency is the actual bundled library, and that closure comes from
@@ -66,7 +75,7 @@ Select one exact source revision and trusted candidate set. Verify its
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-npm install --prefix ./consumer --offline --ignore-scripts --no-audit --no-fund --update-notifier=false --cache ./empty-cache ./nexflow-cli-0.5.0-alpha.1.tgz
+npm install --prefix ./consumer --offline --ignore-scripts --no-audit --no-fund --update-notifier=false --cache ./empty-cache ./nexflow-cli-0.5.0-alpha.2.tgz
 node ./consumer/node_modules/@nexflow/cli/verify-package.mjs
 ./consumer/node_modules/.bin/nexflow --help
 ./consumer/node_modules/.bin/nexflow --version
@@ -99,19 +108,14 @@ any observed application-level network attempt, including that lookup.
 
 ## Embedded Schema Contract
 
-The closed [index schema](../packages/cli/contracts/schema-bundle.schema.json)
-implements the inventory/digest/local-ref parts of
-[schema publication](schema-bundle-publication.md). Each package has 18 exact
-files: 17 manifest kinds plus `common.schema.json`. IDs and the manifest dialect
-remain unchanged. Index entries are sorted, with unique IDs, paths and kinds;
-every `$ref` stays within the locally registered closure.
-
-The CLI embeds a versioned `schemas/0.1/` copy; the library retains its existing
-`dist/schemas/` payload. Its embedded schema data and byte inventory remain
-pinned to NF-105's schema snapshot. The package build revision and historical
-schema snapshot revision are recorded separately, rather than silently updating
-the library's source pin. Embedded indexes bind their package's build revision.
-Each detached `.schemas.json` is byte-identical to its own embedded index.
+The closed [index schema](../packages/tooling/schema-bundle.schema.json)
+requires two ordered catalogs under `bundles`. Each dialect ships 17 manifest
+kinds plus common definitions under `schemas/<version>/`. The library also
+embeds both immutable schema sets for pure validation. The verifier checks
+the catalog digests, IDs, kind uniqueness, local reference closure and
+agreement with the library snapshots. Detached indexes match the embedded
+indexes byte for byte. `PROVENANCE.json` records the build revision, legacy
+snapshot revision, 1.0 index digest, dependency graph and artifact digests.
 
 For this preview, index `artifactVersion` follows the containing package version
 explicitly; `specVersion` and `bundleFormatVersion` retain independent meanings.
@@ -140,17 +144,8 @@ checksums and qualification record in one revision-named artifact for 90 days.
 Archive digests are reproducible across builds of the same revision; a different
 source revision changes provenance and therefore candidate identity.
 
-Keep the first successful candidate's **original** bytes and source/run/artifact
-identities as the real predecessor for NF-109. Download and checksum-verify it
-before CI retention expires; retain a separate local copy under
-`dist/reference-candidates/<source-revision>/` in the primary checkout. Preserve
-its checksum/provenance set together. CI artifacts are temporary evaluation
-delivery, not product release assets or a permanent publication promise.
-Upgrade/rollback remains not-tested until a substantively corrected successor
-exists and both real candidates are run on the target. Repacking identical
-code under an invented preview version is not a lifecycle test.
-
-NF-108 assesses these actual artifact dependencies/bytes; NF-109 qualifies
-the selected native targets and upstream runtime route; NF-110 reviews the final
-candidate and publication authority. No publisher signatures, Developer ID,
-notarization, Authenticode, embedded interpreter or installer are provided here.
+[Native lifecycle CI](reference-native-lifecycle.md) installs the original
+published preview on its own Node version, upgrades both packages, tests
+rollback and reinstalls the exact candidate. Compare both tarball digests
+across the package, security and native reports before accepting a candidate.
+No publisher signatures, notarization or public delivery are included.

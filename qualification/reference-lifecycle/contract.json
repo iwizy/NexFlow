@@ -1,5 +1,5 @@
 {
-  "task": "NF-109",
+  "task": "NF-128",
   "scope": "Unsigned external-Node validation-only developer preview; no product publication",
   "node": "26.15.0",
   "npm": "11.20.0",
@@ -9,19 +9,19 @@
     {"id":"windows/amd64","platform":"win32","architecture":"x64","runner":"windows-2025","osMajor":"2025"}
   ],
   "predecessor": {
-    "node": "26.13.0",
+    "node": "26.13.1",
     "npm": "11.20.0",
-    "sourceRevision": "54facf50320168e099f2909f0e9ae65ae46fb6b3",
-    "runId": 41430738122,
-    "artifactId": 13134506057,
-    "previouslyVerifiedZipSha256": "e672059fbff647465a021d02ff9cf2b29dfc87dd7151f007d7b707dbf935acc4",
+    "tag": "v0.5.0-alpha.1",
+    "sourceRevision": "89292102783454140671d706c234f8e6d17a337c",
+    "provenanceSha256": "413d4ca02ee5babbd0d9ba5e542358f931df9de79d1676e5bcbe36672589bb9c",
+    "candidateSumsSha256": "ae42cd3928994246131e4ae58ab64b373a59d4f1406bc134a5464231f30a11b7",
     "artifacts": [
-      {"name":"@nexflow/validation","file":"nexflow-validation-0.5.0-alpha.1.tgz","sha256":"e1d164c8300773f36b174420b846b4431766d6ca17cfd315b8fb66c0383f167b"},
-      {"name":"@nexflow/cli","file":"nexflow-cli-0.5.0-alpha.1.tgz","sha256":"d0047d2a7085c911fbffd0ad4213bc32da2ebd31910276913409dd153bcbd5fc"}
+      {"name":"@nexflow/validation","file":"nexflow-validation-0.5.0-alpha.1.tgz","sha256":"07e3966c54bf3c15345811396b84f47677cdfeed99fef4e357676eb306d9f1e1"},
+      {"name":"@nexflow/cli","file":"nexflow-cli-0.5.0-alpha.1.tgz","sha256":"82644c14ac1f7f7d28e7bee8938f11899299dbabf75694c7ba9f0c6e405deb09"}
     ]
   },
-  "current": "Build from the exact committed producer revision; bind actual digests, do not invent another preview version",
-  "meaningfulSuccessor": "NF-108 linear Project source-hint validation and fast-uri repair, plus exact Windows install-wrapper verification",
+  "current": "0.5.0-alpha.2",
+  "meaningfulSuccessor": "Paired 0.1 and 1.0 schema validation and declared projections",
   "mandatorySteps": ["install-previous","upgrade-current","reject-corrupt-update","reject-incompatible-update","rollback-previous","install-current","uninstall"],
   "notClaimed": ["publisher signatures","Developer ID/notarization","Authenticode","general filesystem/process sandbox","full semantic/Core/extension conformance","release acceptance"]
 }

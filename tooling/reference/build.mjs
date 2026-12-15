@@ -19,6 +19,31 @@ const shared = {
   cli: ["arguments", "files", "graph", "output", "workspace"],
 };
 
+// Keep the source interpreter and its historical qualification byte-exact.
+// Package only its declaration pass. Reader, schema validation and filesystem
+// access belong to the caller. A changed upstream module requires review.
+function declarationModule() {
+  const subject = path.join(root, "specification/semantics");
+  const source = readFileSync(path.join(subject, "javascript.mjs"), "utf8");
+  const fields = read(path.join(subject, "fields.json"));
+  const pins = read(path.join(root, "conformance/stable-core/evidence/authority-dag/semantic-report.json")).subjectPins;
+  for (const name of ["javascript.mjs", "fields.json"]) {
+    const pin = pins.find(row => row.file === "specification/semantics/" + name);
+    assert.equal(sha(readFileSync(path.join(subject, name))), pin.sha256, name);
+  }
+  const helpers = source.indexOf("const compare =");
+  const entry = source.indexOf("export function validateSources(");
+  const body = source.indexOf("  const diagnostics =");
+  assert(helpers > 0 && entry > helpers && body > entry);
+  return [
+    "const fields = " + JSON.stringify(fields) + ";",
+    source.slice(helpers, entry),
+    "export function evaluateDeclarations(input) {",
+    "  const parsed = { documents: input }, effective = false;",
+    source.slice(body),
+  ].join("\n");
+}
+
 export function compile(directory) {
   const library = path.join(root, "packages/validation");
   const legacy = read(path.join(library, "schema-snapshot.json"));
@@ -47,6 +72,7 @@ export function compile(directory) {
     const config = read(path.join(base, "tsconfig.json"));
     config.compilerOptions.typeRoots = [path.join(modules, "@types")];
     if (name === "validation") {
+      copyFileSync(path.join(here, "semantic-engine.d.ts"), path.join(src, "semantic-engine.d.ts"));
       config.compilerOptions.paths = {"ajv/*": [path.join(modules,"ajv/*")], "ajv-formats": [path.join(modules,"ajv-formats")], yaml: [path.join(modules,"yaml")]};
       writeFileSync(path.join(src,"schema-data.ts"), [
         'import type { Json } from "./model.js";',
@@ -65,6 +91,7 @@ export function compile(directory) {
     const project = path.join(directory, name, "tsconfig.json");
     writeFileSync(project, JSON.stringify(config));
     execFileSync(process.execPath, [path.join(modules,"typescript/bin/tsc"), "-p", project], {stdio:"inherit"});
+    if (name === "validation") writeFileSync(path.join(directory, name, "dist/semantic-engine.js"), declarationModule());
   }
   return snapshots;
 }
@@ -74,5 +101,29 @@ export function outputContract() {
   schema.$id = "https://nexflow.dev/contracts/cli/" + outputVersion + "/output.schema.json";
   schema.properties.formatVersion.const = outputVersion;
   schema.properties.supportedSpecVersions.const = versions;
+  // Only an explicit semantic request can produce this additional result.
+  const properties = schema.properties;
+  properties.checks.properties.semantic = {enum: ["not-run", "passed-scoped", "failed", "unsupported"]};
+  properties.semanticContract = {const: "semantic-preview.1"};
+  properties.unsupported = structuredClone(properties.diagnostics);
+  const exit3 = schema.allOf.find(rule => rule.if.properties.exitCode.const === 3);
+  const code = exit3.then.properties.diagnostics.items.properties.code;
+  code.enum.push("NF-UNSUPPORTED-SEMANTIC-DIALECT", "NF-UNSUPPORTED-PROMPT-TARGET",
+    "NF-UNSUPPORTED-LEGACY-GATE-BINDING", "NF-UNSUPPORTED-COMPONENT-REVIEW", "NF-UNSUPPORTED-SCOPED-ACTIVATION");
+  schema.allOf.push({
+    if: {required: ["semanticContract"]},
+    then: {required: ["unsupported"], properties: {
+      command: {const:"validate"},
+      checks: {properties: {discovery:{const:"passed"}, schema:{const:"passed"}, projection:{const:"not-run"},
+        semantic: {enum:["passed-scoped","failed","unsupported"]}}},
+    }},
+    else: {not:{required:["unsupported"]}, properties:{checks:{properties:{semantic:{const:"not-run"}}}}},
+  });
+  for (const [state, exit] of [["passed-scoped",0], ["failed",1], ["unsupported",3]]) {
+    schema.allOf.push({
+      if: {properties: {checks: {properties: {semantic:{const:state}}}}},
+      then: {properties: {exitCode: {const:exit}, unsupported: state === "passed-scoped" ? {maxItems:0} : state === "unsupported" ? {minItems:1} : {}}},
+    });
+  }
   return schema;
 }

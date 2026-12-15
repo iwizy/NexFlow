@@ -1,3 +1,4 @@
+import {testSemantics} from "./test/reference-semantics.mjs";
 import assert from "node:assert/strict";
 import {spawnSync,execFileSync} from "node:child_process";
 import {cpSync,existsSync,mkdirSync,mkdtempSync,readFileSync,readdirSync,realpathSync,rmSync,symlinkSync,writeFileSync} from "node:fs";
@@ -88,11 +89,12 @@ try {
   const api=await import(pathToFileURL(path.join(installed.validation.directory,"dist/index.js")));
   const validator=api.createValidator();
   writeFileSync(path.join(installed.validation.consumer,"consumer.mts"),
-    'import {createValidator,schemaSnapshots,type ValidationResult} from "@nexflow/validation"; const r: ValidationResult=createValidator().validateManifest({specVersion:schemaSnapshots["1.0"].specVersion}); if(r.executionAuthorized!==false)throw Error();\n');
+    'import {createValidator,schemaSnapshots,type ValidationResult} from "@nexflow/validation"; const r: ValidationResult=createValidator().validateManifest({specVersion:schemaSnapshots["1.0"].specVersion}); const s=createValidator().validateSemantics([]); if(r.executionAuthorized!==false||s.semanticContract!=="semantic-preview.1")throw Error();\n');
   check("standalone public TypeScript declarations",()=>execFileSync(process.execPath,[
     path.join(repository,"packages/validation/node_modules/typescript/bin/tsc"),
     "--noEmit","--module","NodeNext","--moduleResolution","NodeNext","--target","ES2022","consumer.mts"
   ],{cwd:installed.validation.consumer,env}));
+  testSemantics({check, cli, scratch, validator, examples, api});
   const stableDocs=examples[1].map(({file,text})=>api.parseSource(file,text).document);
   const project=stableDocs.find(d=>d.kind==="Project"),agents=stableDocs.find(d=>d.kind==="AgentSet");
   check("1.0 selection, safety and mixed-assembly refusal",()=>{
@@ -154,7 +156,7 @@ try {
     const libraryChanges=execFileSync("git",["diff","--name-only","b8373b0784a376891098c6be8149be7a514e340e","--","packages/validation"],{cwd:repository,encoding:"utf8"}).trim().split("\n").filter(Boolean);
     assert.ok(libraryChanges.every(file=>["packages/validation/src/schema.ts","packages/validation/package-lock.json","packages/validation/package.json","packages/validation/README.md"].includes(file)));
   });
-  const report={task:"NF-128",sourceRevision:built.sourceRevision,node:process.versions.node,npm:built.npm,environment:{platform:platform(),architecture:arch()},artifacts:built.artifacts,
+  const report={task:"NF-129",sourceRevision:built.sourceRevision,node:process.versions.node,npm:built.npm,environment:{platform:platform(),architecture:arch()},artifacts:built.artifacts,
     verifierSha256:sha256(readFileSync(fileURLToPath(import.meta.url))),provenanceSha256:sha256(readFileSync(path.join(output,"PROVENANCE.json"))),records,
     offlineInstall:{initialCache:"empty for each package",scripts:"disabled",network:"offline npm flag plus application-level network denial",sourceCheckoutDependency:false},
     notTested:["artifact vulnerability acceptance","native three-target lifecycle","genuine predecessor upgrade/rollback","publisher signature","release publication","OS sandbox enforcement"]};

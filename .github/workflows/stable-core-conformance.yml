@@ -46,6 +46,11 @@ jobs:
           else
             node scripts/conformance/verify.mjs "$RUNNER_TEMP/nf126-evidence"
           fi
+      - name: Compare semantic and diagnostic boundaries on the replayed inputs
+        shell: bash
+        run: >-
+          node scripts/conformance/semantic-review.mjs "$RUNNER_TEMP/nf126-python/bin/python"
+          "$RUNNER_TEMP/nf126-evidence" "$RUNNER_TEMP/nf126-evidence/semantic-review.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

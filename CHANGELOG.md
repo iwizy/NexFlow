@@ -6,6 +6,10 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Add optional 1.0 declaration checks via `validate --semantic` and
+  `validateSemantics` to the unreleased tooling pair. Keep structural
+  validation as the default. [Scope and diagnostics](tooling/reference/semantics.md).
+
 - Prepare CLI and validation library 0.5.0-alpha.2 with local 0.1 and 1.0
   schema catalogs. JSON consumers must accept `0.5-preview.2` and the
   expanded supported-version list. Keep the published preview unchanged.

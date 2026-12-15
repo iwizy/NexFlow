@@ -1,7 +1,8 @@
 # Reference Validation Library Preview
 
 The [dual-format candidate](../tooling/reference/README.md) adds
-`schemaSnapshots` for 0.1 and 1.0. The historical API and results below
+`schemaSnapshots` for 0.1 and 1.0 and optional
+[validateSemantics](../tooling/reference/semantics.md) for 1.0. The historical API and results below
 describe the original preview.
 
 NF-105 implements the separate TypeScript validation package and read-only

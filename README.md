@@ -34,7 +34,9 @@ exact references, graphs and declared authority. The [NF-127 release review](rel
 records the ready-with-notes source/static scope shipped in [v1.0.0](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0).
 Published preview packages still support 0.1.
 The [next CLI and library candidate](tooling/reference/README.md) reads 0.1
-and 1.0 with structural checks and declared inspection. It is available for
+and 1.0 with structural checks and declared inspection. For 1.0 projects,
+[validate --semantic](tooling/reference/semantics.md) also checks references,
+graphs and declared authority. It is available for
 [local builds](docs/reference-package-candidate.md) only. The stable contract applies to
 included declarations and source validation.
 

@@ -2,7 +2,9 @@
 
 Validation is the process of checking NexFlow manifests before any tool or runtime relies on them.
 
-NexFlow currently provides draft JSON Schemas and examples. It does not yet provide an official validation CLI or semantic validator.
+The published preview supports 0.1. The separate [tooling candidate](../tooling/reference/README.md)
+reads both 0.1 and 1.0. Use [validate --semantic](../tooling/reference/semantics.md)
+for static 1.0 reference, graph and authority checks. Plain validation remains structural.
 
 Related RFCs:
 

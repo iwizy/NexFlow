@@ -27,6 +27,7 @@ an explicit relative `--project`, or repeated `--file` arguments.
 | Operation | Scope |
 | --- | --- |
 | validate | Local discovery, assembly structure and fixed schemas |
+| validate --semantic | 1.0 only, [static rules and diagnostics](semantics.md) |
 | inspect | Same checks plus declared resources and selected references |
 | graph | Same checks plus a static projection with unresolved or ambiguous edges |
 | --help, --version | Metadata only |
@@ -36,7 +37,8 @@ Exit codes are 0 for success, 1 for invalid input (including mixed versions),
 failure. JSON format `0.5-preview.2` lists both supported versions and per-layer
 checks. No operation evaluates complete semantics or authorizes execution.
 An unresolved reference can appear in a successful projection. Commands
-`init`, `discover`, `run` and semantic validation are deferred.
+`init`, `discover` and `run` are deferred.
+Use `validate --semantic` to check references on 1.0 assemblies.
 
 ## Library
 
@@ -56,7 +58,8 @@ const result = createValidator().validateDocuments(documents);
 ```
 
 `validateManifest` checks one value. `validateDocuments` and `inspectDocuments`
-also check association. Each assembly has one dialect. For 1.0, include a
+also check association. Use `createValidator().validateSemantics(documents)`
+for the optional declaration pass. Each assembly has one dialect. For 1.0, include a
 participant set and all hinted sources with their expected kinds. YAML aliases
 are rejected for 1.0. The legacy `schemaSnapshot` points to 0.1 and
 `schemaSnapshots` indexes both dialects. Bundle format 0.2 carries two

@@ -6,6 +6,16 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-14
+
+Published [Stable Core Specification](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0) as a source release from
+`de282a366d037c64badb802b2b1d23564cae5477`. Both public archives match all 1,309
+Git blobs and passed [native offline checks](https://github.com/iwizy/NexFlow/actions/runs/49249575511) on Linux AMD64,
+macOS ARM64 and Windows AMD64. The release qualifies the included static scope
+and bounded Project + AgentSet migration and rollback. Readiness is
+ready-with-notes. Authored 1.0, legacy 0.1 Draft and the published 0.5.0-alpha.1
+preview retain their separate support scopes.
+
 - Update the source qualification and package toolchain to Node 26.15.0 for
   the December security release. Retain the isolated npm overlay and published
   preview snapshots, and repeat the source, package and security checks.
@@ -13,7 +23,7 @@ This project follows a specification-first process. Breaking changes must includ
 - Prepared NF-127 source/static 1.0 release review, exact evidence, support/version
   boundaries, notes, publication instructions and three-target source archive
   rehearsal. Preserved historical failures, 0.1 inputs and published preview
-  package versions; no release or expanded runtime/migration support is claimed.
+  package versions. The preparation record keeps its original review scope.
 
 - Cache completed actor authority results per validation in both static interpreters, avoiding exponential shared-DAG expansion while preserving every-branch human checks and cycle refusal.
 

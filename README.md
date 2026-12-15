@@ -22,7 +22,7 @@ retained authoring migrations and adopted version/support policy.
 ## Status
 
 [NF-125 / Accepted RFC-0027](rfcs/RFC-0027-stable-core-contracts.md) records
-the 2026-12-05 adoption of S1-S6/C01-C18 and the future authored **1.0**
+the 2026-12-05 adoption of S1-S6/C01-C18 and the authored **1.0**
 format/schema/migration choice. [1.0 contract index](docs/1.0/stable-core-contracts.md).
 [Adoption and remaining work](rfcs/reviews/2026-12-05-stable-core-adoption.md).
 Versioned **1.0 schemas and source authoring tools** now accompany the preserved
@@ -30,10 +30,10 @@ Versioned **1.0 schemas and source authoring tools** now accompany the preserved
 covers all 17 kinds at schema level and a bounded minimal identity migration
 with exact rollback. [NF-126 qualification evidence](docs/1.0/conformance-review.md) records the current
 schema/semantic boundary and independent source-level static interpreters for
-exact references, graphs and declared authority. The [NF-127 release review](release/1.0/review.md) prepares a ready-with-notes
-source/static 1.0 candidate, pending exact-head CI and separate publication.
-Published preview packages still support 0.1 only;
-no 1.0 release, stable tool ABI or production runtime is claimed.
+exact references, graphs and declared authority. The [NF-127 release review](release/1.0/review.md)
+records the ready-with-notes source/static scope shipped in [v1.0.0](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0).
+Published preview packages still support 0.1. The stable contract applies to
+included declarations and source validation.
 
 The [0.9 source review](release/0.9/review.md) records the explicit adoption of
 [RFC-0026](rfcs/RFC-0026-stable-version-support-and-compatibility.md) and technical
@@ -42,17 +42,17 @@ readiness with retained limitations. The separately authorized
 public archives and native offline checks; manifest 0.1 stays Draft.
 
 Latest published release: [GitHub release history](https://github.com/iwizy/NexFlow/releases/latest).
-Current source release: [**`v0.9.0`**](https://github.com/iwizy/NexFlow/releases/tag/v0.9.0).
-The Stabilization Candidate source milestone was published on 2026-12-01;
-its [public-source verification receipt](https://github.com/iwizy/NexFlow/releases/download/v0.9.0/PUBLICATION.json)
-records both source archives and offline checks on all three native targets.
+Current source release: [**`v1.0.0`**](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0).
+The Stable Core Specification source release was published on 2026-12-14.
+Both public archives passed [native offline checks](https://github.com/iwizy/NexFlow/actions/runs/49249575511) on Linux AMD64,
+macOS ARM64 and Windows AMD64. [Checksums](https://github.com/iwizy/NexFlow/releases/download/v1.0.0/SHA256SUMS).
 The reference CLI and pure validator are distributed as
 [`v0.5.0-alpha.1`](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1).
-That published source snapshot retains manifest `specVersion: "0.1"`. The completed
+Those published packages retain manifest `specVersion: "0.1"`. The completed
 [0.9 version decision](docs/0.9/version-decision.md) retains **0.1 / Draft** for
 the unchanged language. Five interoperability differences and 306 cases outside
 common support remain; the source-milestone readiness stays ready-with-notes.
-The [publication result](release/0.9/publication-result.md) binds both public
+The [0.9 publication result](release/0.9/publication-result.md) binds both public
 archive formats and native checks to the exact released source.
 
 The [`v0.1.0` release scope](docs/0.1-scope.md) remains frozen as the evaluated
@@ -74,7 +74,7 @@ adds a later exact-source assessment and reproducible checks. It preserves the
 published release history, partial semantics and draft conformance boundaries;
 it is not another release or a new support claim.
 
-The published release sequence is **`v0.1.0` → `v0.2.0` → `v0.3.0` → `v0.4.0` → `v0.5.0-alpha.1` → `v0.6.0` → `v0.7.0` → `v0.8.0` → `v0.9.0`**, with separate
+The published release sequence is **`v0.1.0` → `v0.2.0` → `v0.3.0` → `v0.4.0` → `v0.5.0-alpha.1` → `v0.6.0` → `v0.7.0` → `v0.8.0` → `v0.9.0` → `v1.0.0`**, with separate
 [validation/conformance](release/0.2-release-review.md) and
 [semantic-consistency](release/0.3-release-review.md) reviews and commit-bound
 evidence. Scope approval does not replace final candidate checks. The
@@ -108,7 +108,7 @@ states, not synonyms for the implementation evidence summarized below.
 
 | Surface | Current State | Evidence |
 | --- | --- | --- |
-| Specification | Accepted 1.0 S1-S6/C01-C18 in current source; legacy 0.1 Draft remains preserved; v1.0.0 not published | [1.0 contract](docs/1.0/stable-core-contracts.md), [release review](release/1.0/review.md), [legacy reference](docs/manifest-reference.md) |
+| Specification | Accepted 1.0 S1-S6/C01-C18 in the v1.0.0 source release; legacy 0.1 Draft remains readable in its existing scope | [1.0 contract](docs/1.0/stable-core-contracts.md), [release review](release/1.0/review.md), [legacy reference](docs/manifest-reference.md) |
 | JSON Schemas | Implemented for 17 manifest kinds plus common definitions; language-neutral bundle publication is specified but no artifact is released | [Schemas](schemas/), [Schema Guide](schemas/README.md), [Schema Bundle Publication](docs/schema-bundle-publication.md) |
 | Reference examples | Implemented as two compact learning examples and 6 complete project sets containing 109 schema-backed manifests | [Examples](examples/), [Examples Guide](examples/README.md) |
 | Structural validation | Unified Node-based repository validation is implemented for schema and YAML syntax, manifest discovery and kind coverage, schema compilation, and all maintained examples; focused negative and model-boundary checks remain separate | `npm run validate`, `npm run negative-schema-fixtures`, [Validation](docs/validation.md) |
@@ -126,7 +126,7 @@ states, not synonyms for the implementation evidence summarized below.
 | Event interoperability | Specified as CloudEvents and OpenTelemetry EventRecord mappings; no exporter or transport | [Event Interoperability](docs/event-interoperability.md), [Event Model](docs/events.md) |
 | Conformance claim format | Implemented as a standalone schema, profile-qualified YAML and Markdown templates, and 37 cataloged claim-format cases; a revision-pinned repository-validator statement remains draft and partial, not an `NF-CLI` claim | `npm run conformance-claim-smoke`, [Conformance Fixtures](fixtures/conformance/), [Draft Validator Statement](conformance/REPOSITORY-VALIDATOR-CLAIM.md), [Conformance Claims](docs/conformance-claims.md) |
 | Candidate readiness record | Standalone `0.1` schema/template with milestone-specific source and evidence bindings | `npm run candidate-readiness-smoke`, [0.1 Readiness Checklist](docs/readiness-checklist.md), [Release Evidence](release/README.md) |
-| Current milestone | Published `v0.9.0` stabilization source review: pre-1.0 inventory, retained migration/restoration and adopted version/support policy; Draft, interoperability and bounded tooling limits remain | [Publication Verification](https://github.com/iwizy/NexFlow/releases/download/v0.9.0/PUBLICATION.json), [Changelog](CHANGELOG.md), [Release Reviews](release/README.md), [Roadmap](docs/roadmap.md) |
+| Current milestone | Published `v1.0.0` stable core source, static validation and bounded Project + AgentSet migration with exact rollback | [Publication Verification](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0), [Changelog](CHANGELOG.md), [Release Reviews](release/README.md), [Roadmap](docs/roadmap.md) |
 | Interoperability comparison | Reference/Python comparison recorded on all 447 case IDs: 141 shared cases, 136 exact matches, 5 retained differences; 306 outside common support | [Comparison report](docs/0.8/interoperability-comparison.md), [dispositions](docs/0.8/interoperability-resolution.md), [version decision](docs/0.8/version-decision.md) |
 | Semantic reference checks | Partial repository smoke coverage | `npm run semantic-smoke`, [Validation](docs/validation.md) |
 | Governance and RFC process | Implemented in documentation | [Governance](docs/governance.md), [RFCs](rfcs/README.md) |

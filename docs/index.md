@@ -5,6 +5,10 @@ developer teams. The documentation is the canonical source for the
 specification. Schemas, examples, profiles, and repository tools provide
 evidence for the written model; they do not replace it.
 
+The [v1.0.0 source release](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0) includes the
+[stable-core contracts](1.0/stable-core-contracts.md) and
+[source reader and migration guide](1.0/schema-reader-migration.md).
+
 ## Choose A Path
 
 Start with one route and use the catalog below when you need a deeper contract.

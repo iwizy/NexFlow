@@ -1,0 +1,10 @@
+specVersion: "1.0"
+kind: Project
+metadata: { project: team }
+project:
+  id: team
+  displayName: Team
+  description: Example for static reference validation
+  maintainers:
+    - { id: reviewer, name: Reviewer }
+manifests: { actors: actors.yaml }

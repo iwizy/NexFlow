@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
-import type { Diagnostic, Kind, ValidationResult } from "@nexflow/validation";
+import type { Diagnostic, Kind, ValidationResult, SemanticResult } from "@nexflow/validation";
 import { graphInspection } from "./graph.js";
 import { parseArguments, type Arguments } from "./arguments.js";
 import { identity, versions, formatVersion } from "./candidate.js";
@@ -25,8 +25,24 @@ function inputFailure(value: Envelope, issues: Diagnostic[], truncated = false):
 function libraryChecks(value: Envelope, result: ValidationResult): Envelope {
   return { ...value, checks: { ...result.checks } };
 }
-async function evaluate(argv: readonly string[]): Promise<{ format: Arguments["format"]; value: Envelope }> {
-  const args = parseArguments(argv);
+type Output = Envelope | (Omit<Envelope, "checks"> & Pick<SemanticResult, "checks" | "semanticContract" | "unsupported">);
+
+// Respect consumed option values, including files literally named --semantic.
+function options(argv: readonly string[]) {
+  const tokens: string[] = [];
+  let flags = 0;
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--semantic") { flags++; continue; }
+    tokens.push(argv[i]);
+    if (["--root", "--file", "--project", "--format"].includes(argv[i]) && i + 1 < argv.length) tokens.push(argv[++i]);
+  }
+  const args = parseArguments(tokens);
+  if (flags && (flags !== 1 || argv[0] !== "validate" || args.command !== "validate")) args.valid = false;
+  return { args, semantic: flags === 1 };
+}
+
+async function evaluate(argv: readonly string[]): Promise<{ format: Arguments["format"]; value: Output }> {
+  const { args, semantic } = options(argv);
   let value = envelope(args.command, identity);
   if (!args.valid) return { format: args.format, value: fail(value,"NEXFLOW-CLI-USAGE",2) };
   try {
@@ -37,7 +53,7 @@ async function evaluate(argv: readonly string[]): Promise<{ format: Arguments["f
     if (metadata.version !== identity.version || process.versions.node !== "26.15.0") throw new Error();
     if (args.command === "help" || args.command === "version") {
       return { format: args.format, value: { ...value, success: true, exitCode: 0, result: args.command === "help"
-        ? { topic: "help", subject: args.subject, usage: [...usage], commands: ["validate","inspect","graph"], unsupportedCommands: ["init","discover","run"], notice }
+        ? { topic: "help", subject: args.subject, usage: usage.map(line => line.replace("validate --root", "validate [--semantic] --root")), commands: ["validate","inspect","graph"], unsupportedCommands: ["init","discover","run"], notice }
         : { topic: "version", version: metadata.version, requiredLibraryApiVersion: "validation-api-v1-preview", notice } } };
     }
     const libraryEntry = import.meta.resolve("@nexflow/validation");
@@ -58,6 +74,20 @@ async function evaluate(argv: readonly string[]): Promise<{ format: Arguments["f
       return { format: args.format, value: inputFailure({ ...value, checks: { ...value.checks, discovery: "failed" } },issues) };
     }
     const validator = library.createValidator();
+    if (semantic) {
+      const checked = validator.validateSemantics(selection.documents);
+      if (checked.checks.semantic === "not-run") {
+        return { format: args.format, value: inputFailure({ ...value, checks: { ...checked.checks, semantic: "not-run" } },
+          checked.diagnostics, checked.truncated) };
+      }
+      return { format: args.format, value: {
+        ...value, checks: checked.checks, semanticContract: checked.semanticContract, unsupported: checked.unsupported,
+        diagnostics: checked.diagnostics, truncated: checked.truncated, success: checked.valid,
+        exitCode: checked.valid ? 0 : checked.status === "unsupported" ? 3 : 1,
+        result: checked.result && { documentCount: checked.result.documentCount,
+          documents: checked.result.documents.map(d => ({file:d.file,kind:d.kind as Kind})) },
+      } };
+    }
     const checked = args.command === "validate" ? validator.validateDocuments(selection.documents) : validator.inspectDocuments(selection.documents);
     value = libraryChecks(value,checked);
     if (!checked.valid) {
@@ -85,7 +115,17 @@ async function evaluate(argv: readonly string[]): Promise<{ format: Arguments["f
   } catch { return { format: args.format, value: fail(value,"NEXFLOW-CLI-INTERNAL",4) }; }
 }
 
+function render(value: Output): string {
+  if (!("semanticContract" in value)) return textOutput(value);
+  return [
+    "NexFlow validate --semantic: " + value.checks.semantic + " (exit " + value.exitCode + ").",
+    ...value.diagnostics.map(d => [d.code, d.message, asciiJson(d.file), asciiJson(d.path)].join(" ")),
+    ...(value.truncated ? ["Additional issues omitted."] : []),
+    "Static declarations only. No execution is authorized.",
+  ].join("\n") + "\n";
+}
+
 const { value, format } = await evaluate(process.argv.slice(2));
 const output = { ...value, formatVersion, supportedSpecVersions: versions };
-process.stdout.write(format === "json" ? asciiJson(output) + "\n" : textOutput(value));
+process.stdout.write(format === "json" ? asciiJson(output) + "\n" : render(value));
 process.exitCode = value.exitCode;

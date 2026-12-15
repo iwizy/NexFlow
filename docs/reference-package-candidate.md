@@ -1,7 +1,8 @@
 # Reference Package Candidate
 
 **NF-128** builds the [0.5.0-alpha.2 candidate](../tooling/reference/README.md)
-for 0.1 and 1.0. Use its installer, API and JSON contract together. The
+for 0.1 and 1.0. NF-129 adds an [optional semantic pass](../tooling/reference/semantics.md)
+for 1.0. Use its installer, API and JSON contract together. The
 published alpha.1 package remains 0.1-only. The original implementation
 under `packages/cli` and `packages/validation` remains the reproducible
 preview subject for historical comparisons. The candidate compiles its own

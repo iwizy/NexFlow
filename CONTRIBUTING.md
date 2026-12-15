@@ -93,6 +93,11 @@ and the published [reference validation library](packages/validation/README.md).
 The CLI/library developer preview is available as [v0.5.0-alpha.1](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1);
 [release qualification](release/0.5-preview-review.md) records its bounded scope.
 New source builds are separate candidates, identified by their own source and digests.
+
+For the [semantic preview](tooling/reference/semantics.md), run package
+checks and the independent source qualification. Preserve the frozen
+observations and compare the additional semantic-review.json report.
+
 Install the pinned root
 maintenance tooling and run the repository validator before opening a pull request:
 

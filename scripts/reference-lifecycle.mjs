@@ -16,7 +16,7 @@ const [target,previousDirectory,currentDirectory,outputDirectory]=process.argv.s
 const contract=json("qualification/reference-lifecycle/contract.json");
 const plan=contract.targets.find(t=>t.id===target);assert.ok(plan);
 const output=path.resolve(outputDirectory);mkdirSync(output,{recursive:true});
-const producer=sourceBinding(["scripts/reference-lifecycle.mjs","scripts/build-npm/provision.mjs","scripts/build-npm/pins.json","scripts/build-npm/tar8-compatibility.json","qualification/reference-lifecycle/contract.json",".github/workflows/reference-lifecycle.yml",
+const producer=sourceBinding(["fixtures/semantics/maintainer/project.yaml","fixtures/semantics/maintainer/actors.yaml","scripts/reference-lifecycle.mjs","scripts/build-npm/provision.mjs","scripts/build-npm/pins.json","scripts/build-npm/tar8-compatibility.json","qualification/reference-lifecycle/contract.json",".github/workflows/reference-lifecycle.yml",
   "packages/cli/distribution/verify-package.mjs","tooling/reference/verify-package.mjs","scripts/test/reference-dialects.mjs","scripts/qualification/common.mjs","scripts/qualification/windows-session.ps1","scripts/qualification/windows-session.cs",
   "scripts/test/no-runtime-deny.mjs","scripts/test/reference-cli-read-guard.mjs","scripts/test/package-network-deny.mjs"]);
 const scope=realpathSync(mkdtempSync(path.join(process.env.RUNNER_TEMP??os.tmpdir(),"nexflow-native-")));
@@ -116,6 +116,11 @@ try{
   const minimal=path.join(fixtures,"minimal-team"),stable=path.join(fixtures,"stable");
   cpSync(path.join(repository,"examples/minimal-team"),minimal,{recursive:true});
   cpSync(path.join(repository,"specification/1.0/examples/minimal"),stable,{recursive:true});
+  const maintainer = path.join(fixtures,"maintainer"), missing = path.join(fixtures,"missing");
+  cpSync(path.join(repository,"fixtures/semantics/maintainer"),maintainer,{recursive:true});
+  cpSync(maintainer,missing,{recursive:true});
+  const projectFile = path.join(missing,"project.yaml");
+  writeFileSync(projectFile,readFileSync(projectFile,"utf8").replace("id: reviewer","id: missing-private-canary"));
   const examples=[minimal,stable].map(readExample);
   const inputHash=()=>sha(JSON.stringify(tree(fixtures))),inputsBefore=inputHash();
   const canary=path.join(scope,"outside-canary.txt");writeFileSync(canary,"synthetic-preserved");
@@ -182,6 +187,18 @@ try{
       results.push(await cli([command,"--root",unicode,"--project=project.yaml","--format=json"],0,unicode));
       results.push(await cli([command,"--root",project,"--file=agents.yaml","--file=project.yaml","--file=actors.yaml","--format=json"],0,project));
       results.push(await cli([command,"--root",invalid,"--format=json"],1,invalid));
+    }
+    if (upgraded) {
+      for (const root of [missing,maintainer]) {
+        const plain = await cli(["validate","--root",root,"--format=json"],0,root);
+        assert.equal(plain.output.checks.semantic,"not-run");
+        const checked = await cli(["validate","--semantic","--root",root,"--format=json"],root===missing?1:0,root);
+        assert.equal(checked.output.checks.semantic,root===missing?"failed":"passed-scoped");
+        assert.deepEqual(checked.output.diagnostics.map(d=>[d.code,d.path]),root===missing
+          ? [["NF-REFERENCE-MISSING","/project/maintainers/0/id"]] : []);
+        assert(!JSON.stringify(checked.output).includes("missing-private-canary"));
+        results.push(plain,checked);
+      }
     }
     results.push(await cli(["init","--format=json"],2));
     results.push(await cli(["run","--format=json"],2));

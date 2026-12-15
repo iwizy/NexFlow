@@ -1,3 +1,4 @@
+import { evaluateDeclarations } from "./semantic-engine.js";
 import { checkAssociation as associate, projectSources as hints } from "./assembly.js";
 import { diagnostic, orderedDiagnostics, safeLocator } from "./diagnostics.js";
 import { inspect, InspectionLimit } from "./inspection.js";
@@ -39,6 +40,28 @@ export interface ValidationResult {
   };
   result: null | { documentCount: number; documents: { file: string; kind: string }[]; inspection?: Inspection };
 }
+
+export interface SemanticResult extends Omit<ValidationResult, "checks"> {
+  semanticContract: "semantic-preview.1";
+  checks: Omit<ValidationResult["checks"], "semantic"> & {
+    semantic: "not-run" | "passed-scoped" | "failed" | "unsupported";
+  };
+  unsupported: Diagnostic[];
+}
+
+const reasons: Record<string, string> = {
+  "NF-REFERENCE-MISSING": "No declaration matches this reference in its required namespace and scope.",
+  "NF-REFERENCE-AMBIGUOUS": "Multiple declarations match this reference.",
+  "NF-REFERENCE-SCOPE": "The declared reference scope is invalid.",
+  "NF-REFERENCE-KIND-OR-SCOPE": "The target kind or scope is invalid for this field.",
+  "NF-DUPLICATE-IDENTITY": "An identity is repeated in the same namespace and scope.",
+  "NF-GRAPH-CYCLE": "The declared graph contains a cycle.",
+  "NF-UNSUPPORTED-SEMANTIC-DIALECT": "Static semantic validation requires a 1.0 assembly.",
+  "NF-UNSUPPORTED-PROMPT-TARGET": "Prompt target resolution is unspecified.",
+  "NF-UNSUPPORTED-LEGACY-GATE-BINDING": "Scalar gate hints do not establish a binding.",
+  "NF-UNSUPPORTED-SCOPED-ACTIVATION": "Scoped active selection is unspecified.",
+  "NF-UNSUPPORTED-COMPONENT-REVIEW": "The required component review has no adopted status grammar.",
+};
 
 // Reject accessors, cycles, unusual prototypes and unbounded data before cloning
 // or passing a JavaScript caller's values to schema or projection code.
@@ -146,6 +169,7 @@ export function createValidator(): {
   validateManifest(value: unknown, file?: string): ValidationResult;
   validateDocuments(documents: readonly Manifest[]): ValidationResult;
   inspectDocuments(documents: readonly Manifest[]): ValidationResult;
+  validateSemantics(documents: readonly Manifest[]): SemanticResult;
 } {
   // Schema data is embedded during the reproducible build, never loaded from a
   // caller path or fetched using an identifier. Nothing compiles at module import.
@@ -191,5 +215,26 @@ export function createValidator(): {
       return result([diagnostic(error instanceof InspectionLimit ? "NEXFLOW-VALIDATION-INSPECTION-LIMIT" : "NEXFLOW-VALIDATION-INTERNAL", null)], { discovery: "passed", schema: "passed", projection: "failed" });
     }
   }
-  return Object.freeze({ validateManifest, validateDocuments, inspectDocuments });
+  function validateSemantics(documents: readonly Manifest[]): SemanticResult {
+    const validation = validateDocuments(documents);
+    const base: SemanticResult = { ...validation, semanticContract: "semantic-preview.1", unsupported: [] };
+    if (!validation.valid) return base;
+    try {
+      const input = structuredClone(documents).map(({ file, value }) => ({ source: file, value }));
+      const observed = evaluateDeclarations(input);
+      const diagnostics = observed.diagnostics.map(({ code, source, path }) => ({
+        ...diagnostic(code, source, documents.find(d => d.file === source)?.kind ?? null, path),
+        message: reasons[code] ?? "The static declaration rule is not satisfied.",
+      }));
+      const valid = observed.semantic === "passed-scoped";
+      return { ...base, valid, status: valid ? "valid" : observed.semantic === "unsupported" ? "unsupported" : "invalid",
+        checks: { ...base.checks, semantic: observed.semantic },
+        diagnostics, unsupported: diagnostics.filter(d => d.code.startsWith("NF-UNSUPPORTED-")),
+        truncated: observed.truncated ?? false, result: valid ? base.result : null };
+    } catch {
+      return { ...base, valid: false, status: "error", result: null,
+        diagnostics: [diagnostic("NEXFLOW-VALIDATION-INTERNAL", null)] };
+    }
+  }
+  return Object.freeze({ validateManifest, validateDocuments, inspectDocuments, validateSemantics });
 }

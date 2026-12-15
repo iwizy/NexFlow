@@ -4,6 +4,8 @@ on:
     paths:
       - 'packages/**'
       - 'tooling/reference/**'
+      - 'specification/semantics/**'
+      - 'fixtures/semantics/**'
       - 'scripts/reference-lifecycle.mjs'
       - 'scripts/test/reference-dialects.mjs'
       - 'specification/1.0/**'

@@ -2,7 +2,8 @@
 
 [Tooling candidate 0.5.0-alpha.2](../tooling/reference/README.md) supports
 single-dialect assemblies of 0.1 or 1.0. Validate checks structure, inspect
-and graph project declarations. No semantic or runtime claim is added.
+and graph project declarations. The [optional 1.0 declaration pass](../tooling/reference/semantics.md)
+checks references and graphs. Runtime remains out of scope.
 Published package support below stays at 0.1.
 
 Current source release: [**`v1.0.0`**](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0).

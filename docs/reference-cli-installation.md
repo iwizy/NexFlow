@@ -6,6 +6,9 @@ archives and technical readiness. Obtain the exact bytes from the
 [prerelease page](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1)
 and verify their checksum set before installation.
 
+These archives accept **0.1 only**. For 1.0 use the [released source reader](adopter-guide.md#released-source)
+or the [local candidate exercise](../tooling/quick-start/README.md).
+
 ## Select The Exact Package And Runtime
 
 Use external **Node 26.13.1 / npm 11.20.0** on Ubuntu 24.04 AMD64, macOS 15 ARM64

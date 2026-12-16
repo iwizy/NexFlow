@@ -1,15 +1,65 @@
 # Adopter Guide
 
-Use this guide to introduce NexFlow into a project as a reviewed description of
-participants, responsibilities, work, and policy. The first useful result is a
-small manifest set that your team understands and can validate reproducibly.
+Use NexFlow to describe a team, review the declarations together and record
+exactly which checks passed. Choose your input and tool separately. A release
+number alone cannot tell you which manifest dialect a command reads.
 
-Current adoption uses the draft specification, maintained examples, JSON
-Schemas, and experimental repository tools. Task execution, model calls,
-policy enforcement, live integrations, and extension loading remain outside
-the implemented repository scope. See the
-[Compatibility Matrix](compatibility-matrix.md) before choosing an integration
-or making a support claim.
+## First project with a human and an agent
+
+Follow the [five-minute exercise](../README.md#five-minute-quick-start)
+in a fresh directory. It builds and installs the **unreleased** 0.5.0-alpha.2
+candidate locally. In `nexflow-demo/team`, read the three files together.
+
+- [project.yaml](../tooling/quick-start/team/project.yaml) lists a maintainer
+  and selects two local manifests.
+- [actors.yaml](../tooling/quick-start/team/actors.yaml) declares the human
+  `reviewer` and connects the agent to its identity through `agentRef`.
+- [agents.yaml](../tooling/quick-start/team/agents.yaml) describes `docs-agent`.
+  This declaration grants no permission to act.
+
+From `nexflow-demo`, try both checks while the maintainer ID is misspelled.
+
+```sh
+./node_modules/.bin/nexflow validate --root team
+./node_modules/.bin/nexflow validate --semantic --root team
+```
+
+The first accepts three documents (exit 0). The second reports
+`NF-REFERENCE-MISSING` at `/project/maintainers/0/id` (exit 1).
+Restore the declared human ID and repeat the second check (exit 0).
+For your own pilot, copy the repaired directory, keep the three project IDs
+aligned and pass the copy to `--root`. Record the checkout SHA, dialect and
+[semantic scope](../tooling/reference/semantics.md). Review actual human
+responsibilities separately. See [setup and troubleshooting](../tooling/quick-start/README.md).
+
+## Released source
+
+For a reproducible **v1.0.0 source** check, use a separate empty directory,
+Git, Node 26.15.0, system tar and access to the locked dependencies.
+This route checks the minimal Project + AgentSet example.
+
+```sh
+git clone --branch v1.0.0 --single-branch https://github.com/iwizy/NexFlow.git
+cd NexFlow
+git rev-parse HEAD
+node scripts/build-npm/provision.mjs --out ../tools
+node ../tools/npm/bin/npm-cli.js ci --ignore-scripts --no-audit --no-fund --update-notifier=false
+node scripts/specification/cli.mjs validate --root specification/1.0/examples/minimal --project project.yaml
+```
+
+Expect `de282a366d037c64badb802b2b1d23564cae5477`, then JSON with
+`status: schema-valid`, `semantic: not-evaluated` and `runtime: not-run`.
+The [source reader and migration guide](1.0/schema-reader-migration.md)
+defines the supported migration and rollback profile. Adding ActorSet to
+the quick start does not expand that profile.
+
+## Published packages and legacy examples
+
+The [published CLI and library](reference-cli-installation.md) require Node
+26.13.1 and accept **0.1 only**. They lack the candidate's semantic flag.
+The rest of this guide describes an optional **0.1 repository prototype**
+pilot, including its own experimental initializer. Stay on one dialect and
+check the [compatibility matrix](compatibility-matrix.md) before extending it.
 
 ## Choose A Starting Point
 
@@ -42,31 +92,9 @@ pilot can be useful before adding tasks, policy, models, or integrations.
 
 ## 2. Prepare A Reproducible Tool Checkout
 
-Use Git and Node.js 20 or newer. The commands below obtain the current `main`
-development snapshot in a new tooling checkout and retain it at one commit:
-
-```sh
-git clone --branch main https://github.com/iwizy/NexFlow.git
-cd NexFlow
-git checkout --detach
-git rev-parse HEAD
-npm ci --ignore-scripts
-npm run validate
-```
-
-Record the full commit reported by `git rev-parse HEAD`. The schemas and
-prototype scripts come from that same checkout; the lock file pins their
-maintenance dependencies. Dependency installation may need network access.
-The subsequent prototype commands operate on local input.
-
-The published foundation release is `v0.1.0`; current `main` also contains
-unreleased development. A development commit must be identified as such. If
-your pilot requires a reviewed release, select that tag and confirm which
-commands it contains before following this guide. Manifest
-`specVersion: "0.1"` does not identify a schema or tool snapshot by itself.
-
-There is no distributed `nexflow` executable or independent schema bundle to
-install today. Keep using the scripts and schemas from your pinned checkout.
+Use the [released source checkout](#released-source) and its installed
+dependencies above. Record the full commit. The following prototype commands
+use the legacy schemas from that same checkout.
 
 ## 3. Learn The Three-Manifest Baseline
 

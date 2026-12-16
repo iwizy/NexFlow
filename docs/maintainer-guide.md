@@ -75,7 +75,7 @@ access or executing work.
    and current Unreleased changelog.
 3. Define what changes, what stays compatible, and what remains unsupported.
 4. Identify every synchronized surface before editing. For every change, review
-   README status/release sequence, SECURITY, CONTRIBUTING, roadmap, compatibility
+   README status, [release sequence](../release/README.md#published-versions), SECURITY, CONTRIBUTING, roadmap, compatibility
    and affected package/usage guides. Update changed claims and identify reviewed
    unchanged surfaces in the PR. Documentation freshness is part of task completion.
 5. Prefer the smallest change that proves the intended contract.

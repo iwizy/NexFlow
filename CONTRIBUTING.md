@@ -54,7 +54,7 @@ Use an RFC for:
 
 ## Pull Request Checklist
 
-- Review README status/release sequence, SECURITY, CONTRIBUTING, the roadmap,
+- Review README status, [release sequence](release/README.md#published-versions), SECURITY, CONTRIBUTING, the roadmap,
   compatibility and affected guides for every change. Update affected claims;
   record reviewed-but-unchanged surfaces in the PR rather than editing them
   only to change a date. Run the documentation navigation/status check.

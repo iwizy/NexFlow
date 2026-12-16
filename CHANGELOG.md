@@ -6,6 +6,10 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Add a [1.0 team exercise](tooling/quick-start/README.md) that builds the
+  local candidate, catches a broken maintainer reference and verifies the repair.
+  Separate published source and preview installation instructions.
+
 - Add optional 1.0 declaration checks via `validate --semantic` and
   `validateSemantics` to the unreleased tooling pair. Keep structural
   validation as the default. [Scope and diagnostics](tooling/reference/semantics.md).

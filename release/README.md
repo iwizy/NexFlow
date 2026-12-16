@@ -209,3 +209,15 @@ prepares the selected actual bytes, checksums and original evidence in CI.
 Its output is review material, not a publication. The
 [publication runbook](0.5-preview-publication.md) requires separate authority,
 the approved release cut and actual public-download/install receipts.
+
+## Published versions
+
+The published release sequence is **`v0.1.0` → `v0.2.0` → `v0.3.0` → `v0.4.0` → `v0.5.0-alpha.1` → `v0.6.0` → `v0.7.0` → `v0.8.0` → `v0.9.0` → `v1.0.0`**.
+
+## Repository History Note
+
+This repository was recreated on June 23, 2026 after personal files were accidentally committed during early bootstrapping.
+
+The repository history was sanitized and republished with original commit author dates preserved where possible. Old pull request links from the previous repository instance should be considered obsolete.
+
+No project specification content was intentionally removed as part of this cleanup.

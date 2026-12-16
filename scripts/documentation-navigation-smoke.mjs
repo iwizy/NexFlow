@@ -156,6 +156,12 @@ for (const hub of requiredRepositoryHubs) {
   }
 }
 
+for (const guide of ["README.md", "docs/adopter-guide.md", "docs/1.0/README.md"]) {
+  if (!resolvedTargetsByFile.get(guide)?.has("tooling/quick-start/README.md")) {
+    errors.push(`${guide}: missing first-run instructions for the local candidate`);
+  }
+}
+
 // Dated changelog entries describe published snapshots; Unreleased is not a release.
 // Keep the current summaries consistent without rewriting historical evidence.
 const published = [...(contentsByFile.get("CHANGELOG.md") ?? "").matchAll(
@@ -183,10 +189,10 @@ if (!publishedTooling || !published.includes(publishedTooling)) {
   errors.push("The installation guide must identify tooling with a dated publication entry in CHANGELOG.md.");
 }
 const expectedSequence = published.filter((version) => !version.includes("-") || version === publishedTooling).reverse();
-const sequenceText = contentsByFile.get("README.md")?.match(/The published release sequence is \*\*([^*]+)\*\*/u)?.[1] ?? "";
+const sequenceText = contentsByFile.get("release/README.md")?.match(/The published release sequence is \*\*([^*]+)\*\*/u)?.[1] ?? "";
 const sequence = [...sequenceText.matchAll(/`v([^`]+)`/gu)].map((match) => match[1]);
 if (JSON.stringify(sequence) !== JSON.stringify(expectedSequence)) {
-  errors.push(`README.md: published release sequence must match dated changelog entries: ${expectedSequence.join(" -> ")}`);
+  errors.push(`release/README.md: published release sequence must match dated changelog entries: ${expectedSequence.join(" -> ")}`);
 }
 for (const [file, metadata] of [["packages/cli/README.md", cli], ["packages/validation/README.md", validation]]) {
   // A future source candidate may have a version that has not been published.

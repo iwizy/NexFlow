@@ -45,6 +45,17 @@ try {
     assert.deepEqual(glob.globSync("*",{cwd,ignore:["*.log"]}),["keep.txt"]);
     assert.deepEqual(glob.globSync("*",{cwd}).sort(),["keep.txt","skip.log"]);
   }
+  // Check original consumer ranges as well as the exact replacement version.
+  const semver=require("semver");
+  const parents=receipt.overrides.filter(row=>row.name==="semver");
+  assert.equal(parents.length,15);
+  for(const {consumer,declaredRange,selected} of parents) {
+    assert.equal(selected,"7.8.6");
+    assert.ok(semver.satisfies(selected,declaredRange),consumer);
+  }
+  assert.equal(require("semver/package.json").version,"7.8.6");
+  assert.equal(semver.satisfies("7.8.6",">= 7.8.5 < 8"),true);
+  assert.equal(semver.satisfies("8.0.0",">= 7.8.5 < 8"),false);
   const globParents=receipt.overrides.filter(row=>row.name==="glob");
   assert.deepEqual(globParents.map(row=>row.consumer).sort(),["@npmcli/map-workspaces","@npmcli/package-json","cacache","npm"]);
   assert.ok(globParents.every(row=>row.declaredRange.startsWith("^13.")&&row.selected==="14.0.6"));
@@ -97,6 +108,6 @@ try {
       assert.equal(readFileSync(path.join(scratch,"stream-out-valid/control.txt"),"utf8"),"synthetic-control");
     } else await assert.rejects(extraction,error=>error.code===(mode==="integrity"?"EINTEGRITY":"LATE_SOURCE_ERROR"));
   }
-  console.log(JSON.stringify({scope:"Build npm regression and integrity controls",before:"literal negation defect reproduced",after:"literal !/# controls passed",tamperedTool:"refused before executable load",completeInput:"late integrity/transport refused; valid full stream passed with and without cache",globIgnore:"sync/async literal roots and relative exclusions passed; previous bundled glob reproduced exclusion failure",matcherCache:"own proto keys refused without poisoning; explicit nocase retained",overrides:receipt.overrides.length,
+  console.log(JSON.stringify({scope:"Build npm regression and integrity controls",before:"literal negation defect reproduced",after:"literal !/# controls passed",tamperedTool:"refused before executable load",completeInput:"late integrity/transport refused; valid full stream passed with and without cache",globIgnore:"sync/async literal roots and relative exclusions passed; previous bundled glob reproduced exclusion failure",matcherCache:"own proto keys refused without poisoning; explicit nocase retained",semverParentsChecked:parents.length,overrides:receipt.overrides.length,
     limits:"Not a dynamic exploit test of every advisory or general-purpose npm API qualification"}));
 } finally {rmSync(scratch,{recursive:true,force:true});}

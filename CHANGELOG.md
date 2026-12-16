@@ -19,6 +19,9 @@ This project follows a specification-first process. Breaking changes must includ
   expanded supported-version list. Keep the published preview unchanged.
   Exercise both dialects across upgrade and rollback from published archives.
 
+- Pin semver 7.8.6 in the [isolated build tool](docs/build-npm-toolchain.md)
+  and verify the original dependency ranges. Published archives are unchanged.
+
 ## [1.0.0] - 2026-12-14
 
 Published [Stable Core Specification](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0) as a source release from

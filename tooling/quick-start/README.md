@@ -18,7 +18,20 @@ holds tools, caches, archives, the local CLI and an editable copy of
 disposable directories. If setup stops, use a new empty parent directory.
 An existing demo, dirty checkout or previous dependency install blocks setup.
 
-## First timed replay
+## Timed replay with the current installer
+
+The [initial package run](https://github.com/iwizy/NexFlow/actions/runs/49796109816)
+stopped on semver 7.8.5 in the build tool. The quick start now pins
+[`2bf5108`](https://github.com/iwizy/NexFlow/commit/2bf5108cecdbd40da0469111388cd40d19982d1e)
+with [overlay 3](../../docs/build-npm-toolchain.md) and semver 7.8.6.
+On 16 December, a fresh replay under the conditions below took **54.517 s**
+from installation through the repaired check (53.785 s for setup and
+0.732 s for the exercise). Including the local clone it took 54.778 s.
+The optional semantic check again returned 0 → 1 → 0 with the same missing
+reference diagnostic. Plain validation accepted the broken copy. A second
+installation refused to overwrite it.
+
+## Historical timing before the build repair
 
 On 16 December 2026, [c44c96c](https://github.com/iwizy/NexFlow/commit/c44c96cdab51540c60842be0375d93aea922da72)
 ran on macOS 27.2.1 ARM64 with Git 2.56.0, Node 26.15.0, an empty home

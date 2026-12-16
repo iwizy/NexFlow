@@ -20,11 +20,12 @@ for them. Can you spot a typo in a maintainer ID before the team relies on it?
 **Use the local 0.5.0-alpha.2 candidate.** You need Git, exactly Node.js
 **26.15.0**, a POSIX shell, system tar and network access for the clone and
 locked build tools. Start in an empty directory. The pinned checkout below
-contains the [installer and example](tooling/quick-start/README.md).
+contains the [installer and example](tooling/quick-start/README.md) with
+the repaired build tool. Follow the commands on this page throughout.
 
 ```sh
 git clone https://github.com/iwizy/NexFlow.git
-git -C NexFlow checkout --detach c44c96cdab51540c60842be0375d93aea922da72
+git -C NexFlow checkout --detach 2bf5108cecdbd40da0469111388cd40d19982d1e
 node NexFlow/tooling/quick-start/install.mjs
 cd nexflow-demo
 ./node_modules/.bin/nexflow validate --semantic --root team

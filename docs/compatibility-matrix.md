@@ -147,9 +147,9 @@ row, manifest dialect, published release or older validator claim subject.
 
 | Manifest `specVersion` | Schema snapshot | Reference examples | Repository validator | Reference CLI | Runtime | Extensions | Repository support |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `0.1` | Current 17-kind draft schema set | 8 maintained project sets | Schema validation implemented; semantic references partial | Published bounded 0.5.0-alpha.1, exact archives/runtime/targets | Source-only offline fixture host | Declaration shape and offline profile fixtures; execution unsupported | Current supported authoring and repository validation target |
+| `0.1` | Current 17-kind draft schema set | 8 maintained project sets | Schema validation implemented; semantic references partial | Published bounded 0.5.0-alpha.1, exact archives/runtime/targets | Source-only offline fixture host | Declaration shape and offline profile fixtures; execution unsupported | Retained draft authoring and repository validation target |
 | Any other `0.x` | No published schema mapping | None | Must report unsupported version | Not implemented | Not implemented | Unsupported | Unsupported |
-| `1.0` | 18 local version-qualified schemas; no HTTP bundle publication | Versioned minimal identity assembly | Source authoring reader: schema + bounded assembly checks; full semantics not evaluated | Separate source commands; published preview rejects 1.0 | Unsupported | Inert declaration shape only | Accepted contract; scoped independent static qualification and bounded identity migration/rollback; NF-127 source review prepared, publication pending |
+| `1.0` | 18 local version-qualified schemas; no HTTP bundle publication | Versioned minimal identity assembly | Source authoring reader: schema + bounded assembly checks; full semantics not evaluated | Published alpha.1 rejects 1.0. [Local alpha.2](../tooling/quick-start/README.md) adds opt-in static semantics | Unsupported | Inert declaration shape only | Accepted contract; scoped independent static qualification and bounded identity migration/rollback; [v1.0.0 source published](1.0/README.md) |
 
 The `0.1` row does not mean that every draft RFC is accepted or represented in
 schemas. RFC proposals remain proposals until their docs, schemas, examples,
@@ -678,7 +678,7 @@ A future `NF-EXTENSION` compatibility claim should publish:
 | Mixed manifest versions in one project | Unsupported today | No migration runtime or mixed-version contract exists. |
 | Schema-valid manifest + claimed full semantic correctness | Unsupported claim | JSON Schema cannot prove cross-manifest meaning. |
 | Semantic-smoke pass + claimed runtime safety | Unsupported claim | Smoke validation does not enforce behavior. |
-| Current manifest + selected reference preview | Partial | Explicit-root structural checks and declared projections only, on exact qualified Node/target/archive bytes; no full semantic or NF-CLI claim. |
+| 0.1 manifest + published alpha.1 preview | Partial | Explicit-root structural checks and declared projections only, on exact qualified Node/target/archive bytes; no full semantic or NF-CLI claim. |
 | Current manifest + production workflow runtime | Unsupported | The source-only fixture host does not implement general workflow execution. |
 | Declared extension + claimed live integration | Unsupported claim | Declaration is not implementation or authorization. |
 | Unknown extension + additional access | Non-conforming | Unknown metadata cannot grant authority. |

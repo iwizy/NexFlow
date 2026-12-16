@@ -1,20 +1,15 @@
 # Reference CLI
 
-Status: [0.5 implementation profile adopted](0.5-cli-contract.md), with
-[NF-106 source commands implemented](reference-cli-preview.md) and an
-[NF-107 installable candidate](reference-package-candidate.md). Artifact security,
-native lifecycle and public release qualification remain separate.
+For 1.0, use the [v1.0.0 source reader](adopter-guide.md#released-source)
+or the [unreleased alpha.2 candidate](../tooling/quick-start/README.md).
+Only the latter exposes `validate --semantic` for selected 1.0 declarations.
+The [published alpha.1 archives](reference-cli-installation.md) support 0.1.
 
-NF-105 now supplies a [separate validation library and workspace adapter](reference-validation-library.md).
-NF-106 connects it to a real source entry for validate/inspect/static graph and
-help/version. NF-107 supplies candidate packaging; target lifecycle remains separate;
-source command evidence does not establish a supported product release.
+## Preview design and historical prototype
 
-NexFlow plans a validation-focused reference CLI for authoring and reviewing
-manifest projects. The command names are proposed by
-[RFC-0011](../rfcs/RFC-0011-reference-cli-scope.md), which remains Draft. The
-repository also contains an unreleased
-[CLI prototype](cli-prototype.md) used to test parts of that proposal.
+The following command map covers the [adopted 0.5 profile](0.5-cli-contract.md),
+the broader [Draft RFC-0011](../rfcs/RFC-0011-reference-cli-scope.md)
+and the [repository prototype](cli-prototype.md).
 
 The [NF-104 scope review](../rfcs/reviews/2026-10-28-cli-preview-scope.md) adopts
 only the bounded 0.5 profile for implementation under delegated task authority.
@@ -71,7 +66,7 @@ target. The [new source entry](reference-cli-preview.md#build-and-run) implement
 that grammar. Runnable forms in the table above describe only the historical
 repository tooling.
 
-## Try The Current Evidence
+## Try The 0.1 Prototype
 
 Install the pinned maintenance dependencies from a NexFlow checkout:
 

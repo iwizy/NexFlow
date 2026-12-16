@@ -8,205 +8,64 @@
 ![License](https://img.shields.io/badge/license-MIT-blue)
 [![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/iwizy/badge.svg)](https://hub.xerj.org/contributors/iwizy)
 
-**Open specification and orchestration framework for AI developer teams.**
+**Describe a development team in YAML and check who is responsible for what.**
+NexFlow connects people, agents and approval rules across files. The checks
+below read declarations locally. They never run the agent or grant approval.
 
-NexFlow is a specification-first project for describing how humans, AI agents, automation systems, tools, context sources, approvals, and workflows cooperate on software projects.
+## Five-minute quick start
 
-It is **not** an AI coding agent, an LLM API wrapper, a chat application, or a
-personal productivity tool. The specification is the foundation. Repository
-validation tools, a [published reference CLI and validation library](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1)
-and a [source-only offline fixture host](prototype/README.md) are available.
-The [0.9 technical review](release/0.9/review.md) covers pre-1.0 changes,
-retained authoring migrations and adopted version/support policy.
+In this 1.0 example, a documentation agent drafts changes. A human named `reviewer` is responsible
+for them. Can you spot a typo in a maintainer ID before the team relies on it?
 
-## Status
+**Use the local 0.5.0-alpha.2 candidate.** You need Git, exactly Node.js
+**26.15.0**, a POSIX shell, system tar and network access for the clone and
+locked build tools. Start in an empty directory. The pinned checkout below
+contains the [installer and example](tooling/quick-start/README.md) with
+the repaired build tool. Follow the commands on this page throughout.
 
-[NF-125 / Accepted RFC-0027](rfcs/RFC-0027-stable-core-contracts.md) records
-the 2026-12-05 adoption of S1-S6/C01-C18 and the authored **1.0**
-format/schema/migration choice. [1.0 contract index](docs/1.0/stable-core-contracts.md).
-[Adoption and remaining work](rfcs/reviews/2026-12-05-stable-core-adoption.md).
-Versioned **1.0 schemas and source authoring tools** now accompany the preserved
-0.1 Draft inputs. [Schema/reader/migration scope](docs/1.0/schema-reader-migration.md)
-covers all 17 kinds at schema level and a bounded minimal identity migration
-with exact rollback. [NF-126 qualification evidence](docs/1.0/conformance-review.md) records the current
-schema/semantic boundary and independent source-level static interpreters for
-exact references, graphs and declared authority. The [NF-127 release review](release/1.0/review.md)
-records the ready-with-notes source/static scope shipped in [v1.0.0](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0).
-Published preview packages still support 0.1.
-The [next CLI and library candidate](tooling/reference/README.md) reads 0.1
-and 1.0 with structural checks and declared inspection. For 1.0 projects,
-[validate --semantic](tooling/reference/semantics.md) also checks references,
-graphs and declared authority. It is available for
-[local builds](docs/reference-package-candidate.md) only. The stable contract applies to
-included declarations and source validation.
+```sh
+git clone https://github.com/iwizy/NexFlow.git
+git -C NexFlow checkout --detach 2bf5108cecdbd40da0469111388cd40d19982d1e
+node NexFlow/tooling/quick-start/install.mjs
+cd nexflow-demo
+./node_modules/.bin/nexflow validate --semantic --root team
+```
 
-The [0.9 source review](release/0.9/review.md) records the explicit adoption of
-[RFC-0026](rfcs/RFC-0026-stable-version-support-and-compatibility.md) and technical
-readiness with retained limitations. The separately authorized
-[publication verification](release/0.9/publication-result.md) records actual
-public archives and native offline checks; manifest 0.1 stays Draft.
+The installer builds from source, verifies the local CLI archive and installs
+it offline in a new `nexflow-demo` next to the clone. There is no global install.
+Look for these last two lines.
 
-Latest published release: [GitHub release history](https://github.com/iwizy/NexFlow/releases/latest).
+```text
+NexFlow validate --semantic: passed-scoped (exit 0).
+Static declarations only. No execution is authorized.
+```
+
+Open `team/project.yaml` in the demo. Under `maintainers`, change only
+`- id: reviewer` to `- id: missing-reviewer`. Keep the human declaration
+in [actors.yaml](tooling/quick-start/team/actors.yaml) unchanged.
+
+```sh
+./node_modules/.bin/nexflow validate --semantic --root team
+```
+
+Expect exit **1** and `NF-REFERENCE-MISSING` in `project.yaml` at
+`/project/maintainers/0/id`. The first maintainer points to nobody.
+Plain `validate` still accepts the shape. Restore `- id: reviewer` and
+repeat the same command. Expect `passed-scoped` and exit **0** again.
+
+## Choose a version
+
 Current source release: [**`v1.0.0`**](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0).
-The Stable Core Specification source release was published on 2026-12-14.
-Both public archives passed [native offline checks](https://github.com/iwizy/NexFlow/actions/runs/49249575511) on Linux AMD64,
-macOS ARM64 and Windows AMD64. [Checksums](https://github.com/iwizy/NexFlow/releases/download/v1.0.0/SHA256SUMS).
-The reference CLI and pure validator are distributed as
-[`v0.5.0-alpha.1`](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1).
-Those published packages retain manifest `specVersion: "0.1"`. The completed
-[0.9 version decision](docs/0.9/version-decision.md) retains **0.1 / Draft** for
-the unchanged language. Five interoperability differences and 306 cases outside
-common support remain; the source-milestone readiness stays ready-with-notes.
-The [0.9 publication result](release/0.9/publication-result.md) binds both public
-archive formats and native checks to the exact released source.
 
-The [`v0.1.0` release scope](docs/0.1-scope.md) remains frozen as the evaluated
-foundation baseline. It defines the baseline, optional and migration-only
-surfaces, and deferred work. The exact commit, evaluated readiness record,
-check output, and cross-surface review are published with the
-[`v0.1.0` release](https://github.com/iwizy/NexFlow/releases/tag/v0.1.0).
+| What you have | What to use |
+| --- | --- |
+| Published source v1.0.0 | [Source reader](docs/adopter-guide.md#released-source) on Node 26.15.0. Read 1.0 or retained 0.1. The source command checks schemas and assembly. |
+| Published CLI and library 0.5.0-alpha.1 | [GitHub preview archives](docs/reference-cli-installation.md) on Node 26.13.1 for 0.1 only. |
+| Unreleased CLI and library 0.5.0-alpha.2 | [Local build](docs/reference-package-candidate.md) on Node 26.15.0. One dialect per project. Optional [semantic checks](tooling/reference/semantics.md) cover selected 1.0 declarations. |
 
-The [v0.2.0 release](https://github.com/iwizy/NexFlow/releases/tag/v0.2.0)
-includes its exact-commit checks, completed review, readiness record, and
-checksums. The `0.3` semantic scope, manual specification expectations,
-compatibility, and limitations received maintainer approval; its independent
-exact-candidate evaluation passed and its own evidence is attached to
-[v0.3.0](https://github.com/iwizy/NexFlow/releases/tag/v0.3.0).
-See the [changelog](CHANGELOG.md).
-
-The dated [0.2 validation/conformance checkpoint](docs/0.2-validation-checkpoint.md)
-adds a later exact-source assessment and reproducible checks. It preserves the
-published release history, partial semantics and draft conformance boundaries;
-it is not another release or a new support claim.
-
-The published release sequence is **`v0.1.0` → `v0.2.0` → `v0.3.0` → `v0.4.0` → `v0.5.0-alpha.1` → `v0.6.0` → `v0.7.0` → `v0.8.0` → `v0.9.0` → `v1.0.0`**, with separate
-[validation/conformance](release/0.2-release-review.md) and
-[semantic-consistency](release/0.3-release-review.md) reviews and commit-bound
-evidence. Scope approval does not replace final candidate checks. The
-[release plan](docs/release-plan.md) keeps
-`0.4` architecture readiness ahead of `0.5` tooling publication; later task
-completion does not skip these gates.
-
-The [October 28 completion review](release/0.4-completion-review.md) records
-**ready-with-notes** for a `0.4` repository source/decision/evidence milestone.
-The explicit eligible-candidate amendment and per-input advisory dispositions
-close its two previous blockers; the earlier
-[October 26 assessment](release/0.4-readiness-review.md) remains historical
-`not-ready` evidence. RFC-0025 retains its developer/design scope. Readiness
-completion itself did not grant publication or introduce an installable CLI,
-binary package or version bump. The subsequent explicit publication
-instruction has now been executed: [publication verification](release/0.4-publication.md)
-binds the tag, five downloaded assets and all 1,059 source-archive files to
-the exact checked release commit. The earlier readiness records keep their
-original authority boundaries and timestamps.
-
-The historical [beta preparation checkpoint](docs/0.5-beta-checkpoint.md) and
-[alpha preparation checkpoint](docs/0.4-alpha-checkpoint.md) retain their
-dated `not-ready` assessments. The subsequent first alpha has its own
-[release review](release/0.5-preview-review.md) and
-[published archives](https://github.com/iwizy/NexFlow/releases/tag/v0.5.0-alpha.1).
-Its complete semantic, extension and runtime checks remain `not-run`.
-
-Feature lifecycle is tracked separately in the [Feature Status Registry](docs/feature-status-registry.md):
-Accepted, Draft, Experimental, Deprecated and Planned are scoped design/lifecycle
-states, not synonyms for the implementation evidence summarized below.
-
-| Surface | Current State | Evidence |
-| --- | --- | --- |
-| Specification | Accepted 1.0 S1-S6/C01-C18 in the v1.0.0 source release; legacy 0.1 Draft remains readable in its existing scope | [1.0 contract](docs/1.0/stable-core-contracts.md), [release review](release/1.0/review.md), [legacy reference](docs/manifest-reference.md) |
-| JSON Schemas | Implemented for 17 manifest kinds plus common definitions; language-neutral bundle publication is specified but no artifact is released | [Schemas](schemas/), [Schema Guide](schemas/README.md), [Schema Bundle Publication](docs/schema-bundle-publication.md) |
-| Reference examples | Implemented as two compact learning examples and 6 complete project sets containing 109 schema-backed manifests | [Examples](examples/), [Examples Guide](examples/README.md) |
-| Structural validation | Unified Node-based repository validation is implemented for schema and YAML syntax, manifest discovery and kind coverage, schema compilation, and all maintained examples; focused negative and model-boundary checks remain separate | `npm run validate`, `npm run negative-schema-fixtures`, [Validation](docs/validation.md) |
-| Core Profile | Implemented for minimum Project and participant slots, optional module qualifiers, dependency closure, and fail-closed omission | `npm run core-profile-smoke`, [Core Profile](docs/core-profile.md), [Profile Definition](profiles/core.yaml) |
-| Manifest discovery | Implemented for explicit local files, Project source hints, bounded Project filename selection, conservative cardinality, and multiple unique workflows | `npm run manifest-discovery-smoke`, [Manifest Discovery](docs/manifest-discovery.md) |
-| Typed reference primitives | Implemented for shared structural shapes and lexical boundaries | `npm run typed-reference-schema-smoke`, [Typed References](docs/typed-references.md) |
-| Approval gate targets | Implemented as closed typed target kinds with exact semantic resolution | `npm run approval-gate-target-schema-smoke`, [Approval Gate Targets](docs/approval-gate-targets.md) |
-| Work reference namespaces | Implemented for workflow-scoped steps and assembly-scoped task artifacts | `npm run work-reference-namespace-smoke`, [Work Reference Namespaces](docs/work-reference-namespaces.md) |
-| Provider feature vocabulary | Implemented as closed model support signals separate from action capabilities | `npm run provider-feature-schema-smoke`, [Provider Features](docs/provider-features.md) |
-| Provider constraint vocabulary | Implemented as structured candidate eligibility fields with legacy migration | `npm run provider-constraint-schema-smoke`, [Provider Constraints](docs/provider-constraints.md) |
-| GitHub extension draft | Implemented as an offline repository/review policy profile and focused checks; no live integration | `npm run github-extension-smoke`, [GitHub Extension Draft](extensions/github/README.md) |
-| MCP extension draft | Implemented as an offline policy profile and focused schema checks; no live integration | `npm run mcp-extension-smoke`, [MCP Extension Draft](extensions/mcp/README.md) |
-| A2A extension draft | Implemented as an offline external-agent/task/artifact policy profile; no live integration | `npm run a2a-extension-smoke`, [A2A Extension Draft](extensions/a2a/README.md), [MCP And A2A Boundaries](docs/mcp-a2a-boundaries.md) |
-| Extension registry model | `0.1-draft` and `0.2-draft` metadata, exact profile pins, lifecycle/history checks and offline compatibility fixtures | `npm run extension-registry-smoke`, [Extension Registry Model](docs/extension-registry.md) |
-| Event interoperability | Specified as CloudEvents and OpenTelemetry EventRecord mappings; no exporter or transport | [Event Interoperability](docs/event-interoperability.md), [Event Model](docs/events.md) |
-| Conformance claim format | Implemented as a standalone schema, profile-qualified YAML and Markdown templates, and 37 cataloged claim-format cases; a revision-pinned repository-validator statement remains draft and partial, not an `NF-CLI` claim | `npm run conformance-claim-smoke`, [Conformance Fixtures](fixtures/conformance/), [Draft Validator Statement](conformance/REPOSITORY-VALIDATOR-CLAIM.md), [Conformance Claims](docs/conformance-claims.md) |
-| Candidate readiness record | Standalone `0.1` schema/template with milestone-specific source and evidence bindings | `npm run candidate-readiness-smoke`, [0.1 Readiness Checklist](docs/readiness-checklist.md), [Release Evidence](release/README.md) |
-| Current milestone | Published `v1.0.0` stable core source, static validation and bounded Project + AgentSet migration with exact rollback | [Publication Verification](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0), [Changelog](CHANGELOG.md), [Release Reviews](release/README.md), [Roadmap](docs/roadmap.md) |
-| Interoperability comparison | Reference/Python comparison recorded on all 447 case IDs: 141 shared cases, 136 exact matches, 5 retained differences; 306 outside common support | [Comparison report](docs/0.8/interoperability-comparison.md), [dispositions](docs/0.8/interoperability-resolution.md), [version decision](docs/0.8/version-decision.md) |
-| Semantic reference checks | Partial repository smoke coverage | `npm run semantic-smoke`, [Validation](docs/validation.md) |
-| Governance and RFC process | Implemented in documentation | [Governance](docs/governance.md), [RFCs](rfcs/README.md) |
-| Foundational model changes | ActorSet, compact AgentSet, and authoritative unique-active-definition slices implemented; RFCs remain Draft | [Actor Model](docs/actor-model.md), [Effective Agent Configuration](docs/effective-agent-configuration.md), [Foundational Model Review](rfcs/reviews/2026-07-foundational-model-review.md) |
-| Human override policy | Structured fail-closed manifest model implemented; runtime enforcement absent | [Human Override](docs/human-override.md), [RFC-0017](rfcs/RFC-0017-human-override.md) |
-| Credential handling policy | Structured fail-closed manifest model and focused checks implemented; credential broker, values, and runtime mediation absent | `npm run credential-handling-schema-smoke`, [Credential Handling](docs/credential-handling.md) |
-| Threat model | Current repository and conditional future-runtime trust boundaries, attacker stories, mitigations, assumptions, and severity calibration documented; not a vulnerability report or runtime claim | [Threat Model](docs/threat-model.md), [Security Policy](SECURITY.md) |
-| Runtime architecture decision | Accepted TypeScript/layout B with a bounded source-only fixture host in v0.6.0 | [RFC-0025](rfcs/RFC-0025-reference-implementation-architecture.md), [Exact decision](evaluation/architecture/revised/decision.json), [Runtime Options](docs/runtime-options.md) |
-| Runtime language candidates | Four independent Experimental prototypes; TypeScript/Python qualify in the current evaluation scope, while current Rust/Go fail Windows confinement. Original failed reports remain historical evidence | [Evaluation Packet](evaluation/README.md), [Current measurements](evaluation/measurement-qualification/README.md), [Feature Status Registry](docs/feature-status-registry.md) |
-| Reference CLI | Published `0.5.0-alpha.1`: validate/inspect/static graph, help/version, fixed schemas and preview JSON; init deferred, complete extension and runtime checks `not-run` | [Source Preview](docs/reference-cli-preview.md), [0.5 CLI Contract](docs/0.5-cli-contract.md), [Reference CLI](docs/reference-cli.md), [Alpha Preparation Checkpoint](docs/0.4-alpha-checkpoint.md), [0.5 Beta Readiness Checklist](docs/0.5-beta-readiness-checklist.md), [Beta Preparation Checkpoint](docs/0.5-beta-checkpoint.md), [CLI Release Dry Run](docs/cli-release-dry-run.md), [CLI And Runtime Responsibility Boundary](docs/cli-runtime-boundary.md), [RFC-0011](rfcs/RFC-0011-reference-cli-scope.md) |
-| Reference validation library | Separate pure TypeScript package, bundled production closure and root-bound CLI read adapter; published `0.5.0-alpha.1` archives with API/install/security/native evidence and partial validation coverage | [Library Scope And Qualification](docs/reference-validation-library.md), [Package API](packages/validation/README.md), [CLI And Adapter](packages/cli/README.md) |
-| Repository CLI prototype | Experimental local discovery, JSON Schema validation, declared inspection, static graphing, bounded starter initialization, versioned JSON output, executable no-runtime guardrails, cataloged fixtures, and dedicated CI; not a reference CLI alpha, language decision, operating-system sandbox, or `NF-CLI` claim | `npm run cli-prototype -- --help`, `npm run cli-no-runtime-guardrails-smoke`, `npm run cli-fixture-smoke`, [CLI Workflow](.github/workflows/cli-smoke.yml), [Prototype Scope](docs/cli-prototype.md), [JSON Diagnostics](docs/cli-diagnostics.md), [Declared Inspection](docs/cli-inspection.md), [Static Graph](docs/cli-graph.md), [Starter Initialization](docs/cli-init.md) |
-| Runtime and provider execution | Source-only host supports one synthetic offline fixture; live provider operations remain deferred | [Architecture](docs/architecture.md), [Runtime Options](docs/runtime-options.md) |
-| Live integrations and extension loading | Not implemented | [Compatibility Matrix](docs/compatibility-matrix.md) |
-
-Today, NexFlow can be used to author and review declarative team manifests,
-validate the maintained examples structurally, and run limited cross-manifest
-reference checks. It cannot execute tasks, call model providers, enforce policy,
-load extensions, or orchestrate workflows.
-
-Start with the [Adopter Guide](docs/adopter-guide.md) to choose a small pilot,
-create your own manifests, validate the selected project, and record evidence
-and implementation limits.
-
-The [revision-bound decision](evaluation/architecture/revised/decision.json)
-adopts TypeScript and separately owned static/host packages in RFC-0025. The
-current delivery scope is unsigned evaluation source with external Node;
-project signing/notarization and trusted public product delivery are unperformed.
-Runtime implementation and product release require their own authorized work.
-
-A disposable repository CLI prototype exercises local discovery and structural
-validation using existing maintenance dependencies. Try
-`npm run cli-prototype -- validate --root examples/minimal-team` to check a
-selected assembly. It is not an accepted architecture candidate or a released
-`nexflow` command; `npm run validate` remains the repository-wide schema and
-example check. Neither command performs full semantic validation.
-
-To see declarations and selected references, run
-`node scripts/cli-prototype.mjs inspect --root examples/minimal-team`.
-This [declared-only view](docs/cli-inspection.md) checks schemas first, but does
-not resolve references, compute effective configuration, or expose prompt bodies.
-
-To derive nodes and selected reference edges from the same bounded inventory,
-run `node scripts/cli-prototype.mjs graph --root examples/minimal-team`. The
-[static graph](docs/cli-graph.md) labels unresolved and ambiguous targets but
-does not infer execution order, runtime state, or authority.
-
-To create a minimal human-led starter in an existing directory, run
-`node scripts/cli-prototype.mjs init --root path/to/project --id my-project`.
-The [bounded initializer](docs/cli-init.md) creates three provider-neutral
-manifests, skips exact matches, and refuses conflicting target files without an
-overwrite mode.
-
-For machine consumers, use
-`node scripts/cli-prototype.mjs validate --root examples/minimal-team --format json`.
-The [experimental JSON contract](docs/cli-diagnostics.md) reports codes, safe
-locations, check states, and failure status without executing manifests.
-
-See the [Compatibility Matrix](docs/compatibility-matrix.md) for the exact tested
-artifact pairing and the [0.1 Readiness Checklist](docs/readiness-checklist.md)
-for the evidence criteria used to publish `v0.1.0`. `Specified`, `Partial`, and
-`Implemented` are distinct support claims; documented future behavior is not an
-implementation claim.
-
-For the installable first alpha, use the [portable quick start](docs/reference-cli-installation.md)
-and [compatibility/support guide](docs/reference-cli-compatibility.md). Its release
-review remains separate from the historical prototype commands above.
-
-## Repository History Note
-
-This repository was recreated on June 23, 2026 after personal files were accidentally committed during early bootstrapping.
-
-The repository history was sanitized and republished with original commit author dates preserved where possible. Old pull request links from the previous repository instance should be considered obsolete.
-
-No project specification content was intentionally removed as part of this cleanup.
+Continue with the [Adopter Guide](docs/adopter-guide.md), [1.0 contracts and evidence](docs/1.0/README.md)
+or [support matrix](docs/compatibility-matrix.md). The [offline prototype](prototype/README.md)
+uses synthetic fixtures. Live orchestration and policy enforcement remain outside this scope.
 
 ## Problem
 
@@ -283,7 +142,7 @@ task synchronization.
 
 See [Concepts](docs/concepts.md) for the full domain model and [Glossary](docs/glossary.md) for quick terminology reference.
 
-## Manifest Example
+## Legacy Manifest Example · 0.1
 
 ```yaml
 specVersion: "0.1"
@@ -357,7 +216,7 @@ the complete documentation catalog.
 | Examples | [Examples Guide](examples/README.md) | Compact learning projects and complete reference team configurations. |
 | Extensions | [Extension Profiles](extensions/README.md) | Maintained policy profiles for non-core integration behavior. |
 | Validation evidence | [Fixtures Guide](fixtures/README.md) | Focused positive and negative inputs with expected outcomes and owning checks. |
-| Reference tooling source | [Validation Library](packages/validation/README.md), [Source CLI And Adapter](packages/cli/README.md), [Installable Candidate](docs/reference-package-candidate.md) | Unreleased library/CLI and offline package candidate; artifact security, native lifecycle and release remain separate. |
+| Reference tooling source | [Validation Library](packages/validation/README.md), [Source CLI And Adapter](packages/cli/README.md), [Installable Candidate](docs/reference-package-candidate.md) | Published preview source and a separate local candidate. |
 | Design proposals | [RFC Index](rfcs/README.md) | Proposal lifecycle, draft RFCs, reviews, and recorded decisions. |
 | Conformance | [Conformance Templates](conformance/README.md) | Support-claim schema, templates, fixtures, and publication workflow. |
 | Releases | [Release Evidence Guide](release/README.md), [Changelog](CHANGELOG.md) | Candidate decision records, release evidence, and unreleased changes. |
@@ -370,7 +229,7 @@ the complete documentation catalog.
 | --- | --- |
 | Understand the vocabulary | [Concepts](docs/concepts.md), [Glossary](docs/glossary.md) |
 | Adopt NexFlow in a project | [Adopter Guide](docs/adopter-guide.md), [Core Profile](docs/core-profile.md), [Examples Guide](examples/README.md) |
-| Onboard with the smallest useful project | [Minimal Team](examples/minimal-team/), [Core Profile](docs/core-profile.md) |
+| Onboard with the smallest useful project | [1.0 team](tooling/quick-start/README.md), [0.1 Minimal Team](examples/minimal-team/) |
 | Start with the minimum project shape | [Core Profile](docs/core-profile.md), [Manifest Reference](docs/manifest-reference.md) |
 | Discover one logical project assembly | [Manifest Discovery](docs/manifest-discovery.md), [Core Profile](docs/core-profile.md), [Validation](docs/validation.md) |
 | Model participant identity | [Actor Model](docs/actor-model.md), [Actor Model Migration](docs/actor-model-migration.md) |
@@ -395,31 +254,11 @@ the complete documentation catalog.
 
 ## Roadmap
 
-The current priorities are:
-
-1. Preserve the published `0.1` through `0.4` milestones and their exact evidence.
-   NF-103 is complete; the [0.4 publication receipt](release/0.4-publication.md)
-   records the source/decision/evidence release.
-2. Use NF-105's [separate validation library](docs/reference-validation-library.md)
-   and NF-106's [source commands](docs/reference-cli-preview.md) for `validate`,
-   `inspect`, static `graph`, help and version under
-   the [adopted 0.5 contract](docs/0.5-cli-contract.md). `init` is deferred for
-   this preview; the historical prototype's initializer remains experimental.
-3. Package the exact CLI/library pair and fixed schemas, then qualify its actual
-   dependencies, security boundaries and native installation/update/rollback
-   behavior. Source checks and old evaluation artifacts do not replace that work.
-4. Complete the candidate-bound release review, compatibility and support
-   decisions before a separately authorized preview publication. Use the
-   [Release Plan](docs/release-plan.md) and
-   [0.5 readiness checklist](docs/0.5-beta-readiness-checklist.md); preparation
-   does not establish beta readiness or a public CLI release.
-5. Explore a runtime prototype only after its permission, approval, credential,
-   network, extension, and audit boundaries are specified.
-
-See [Roadmap](docs/roadmap.md), [Release Plan](docs/release-plan.md),
-[0.1 Candidate Scope](docs/0.1-scope.md),
-[0.1 Readiness Checklist](docs/readiness-checklist.md), and the
-[Foundational Model Review](rfcs/reviews/2026-07-foundational-model-review.md).
+See the [roadmap](docs/roadmap.md), [release plan](docs/release-plan.md)
+and [feature status registry](docs/feature-status-registry.md). Historical
+[validation](docs/0.2-validation-checkpoint.md) and
+[beta preparation](docs/0.5-beta-checkpoint.md) checkpoints are preserved
+in the [release history](release/README.md).
 
 ## Governance Summary
 

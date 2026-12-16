@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "node": "26.15.0",
   "npm": "11.20.0",
-  "overlayRevision": 2,
+  "overlayRevision": 3,
   "scope": "Isolated qualified build/install commands only; no global installation or published archive mutation",
   "archives": [
     {
@@ -60,7 +60,15 @@
       "integrity": "sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==",
       "sha256": "04c716229f6826ef24c96592d30a2433f0956bb8df9575ea06b3c8a3c5404157",
       "bytes": 106766
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "sha256": "c6584c324e8b1e5d0403c6c16ee2b25dd61567c13f0449a58820350c21cd71bf",
+      "bytes": 33566
     }
   ],
-  "treeSha256": "543c39ea73cd99234310907ed3343248ad68e6a4e5545c0550c034fb3ce2176a"
+  "treeSha256": "cc89deff6b049665902b47c8ea0e5f6674ad6efd789844f1137ea0e9a9065ba2"
 }

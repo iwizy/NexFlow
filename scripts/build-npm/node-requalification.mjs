@@ -1,4 +1,4 @@
-// A version-only transition for files also covered by older evidence pins.
+// Verify the Node transition and the subsequent isolated build-tool repair.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -20,6 +20,13 @@ export function verifyCurrentInput(file, predecessor) {
     let text = predecessor.toString().replaceAll(priorNode, currentNode);
     if (file === 'packages/validation/README.md') text = text.replace('its npm 11.20.0', 'the isolated npm 11.20.0');
     expected = Buffer.from(text);
+  }
+  if (file === 'scripts/build-npm/pins.json') {
+    // Bind both complete files. Keep the 1.0 Node transition reproducible,
+    // then allow only overlay 3 (semver 7.8.6 and its resulting tree).
+    assert.equal(sha(expected), '670b9502621b645e9256dd81c8ba1c57486d67b5972634e1163f20b8b5f0959c');
+    assert.equal(sha(readFileSync(file)), 'd1efc801d2d9e8d86d1e5439ed60b4532f09461ff3f8e8e22c5d7b0df79c6fae', file);
+    return;
   }
   assert.equal(sha(readFileSync(file)), sha(expected), file);
 }

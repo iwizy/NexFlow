@@ -1,12 +1,24 @@
 # Isolated Reference Build npm
 
 Current reference package builds use Node **26.15.0** and an isolated,
-checksum-pinned npm **11.20.0 security overlay revision 2**. This is a qualified
+checksum-pinned npm **11.20.0 security overlay revision 3**. This is a qualified
 project build tool, not a new upstream npm release or a global installation.
 Published source/preview archives and their provenance remain unchanged.
 See the [December Node security requalification](../release/1.0/review.md#december-node-security-requalification) for the updated source toolchain and the boundary of the published preview.
 
-## Exact Repair
+## Range parser update
+
+The [initial package run](https://github.com/iwizy/NexFlow/actions/runs/49796109816)
+stopped on [GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)
+for semver 7.8.5 in the isolated build tool. Revision 3 pins **7.8.6**.
+All 15 consumers accept the patch within their original ranges. The smoke
+test checks each range against the installed selection. The provisioner
+still checks the archive and complete tree before use. The conformance
+comparison verifies the previous Node transition and the repaired pins
+by their separate digests. The changed tool identity requires a fresh
+migration receipt even though manifest and package dependencies are unchanged.
+
+## Earlier repairs
 
 The original [NF-125 package check](https://github.com/iwizy/NexFlow/actions/runs/46968171555)
 found 21 new advisory records in the npm-tool graph: 20 for tar 7.5.22 and one
@@ -16,7 +28,7 @@ of tar with **8.0.2**, minimatch with **11.0.10**, and brace-expansion with
 **5.0.12**, adding minimatch's **@isaacs/nonrecursive-glob-match 1.1.0**.
 The existing balanced-match 4.0.4 satisfies the new dependency; it is not
 downgraded. NF-126 additionally selects **glob 14.0.6** and its required **path-scurry
-3.0.3**; existing lru-cache 11.5.1 satisfies the latter's range. All other
+3.0.3**; existing lru-cache 11.5.1 satisfies the latter's range. Apart from the semver patch above, all other
 bundled tool dependencies retain their upstream bytes.
 
 The 6 December follow-up addresses

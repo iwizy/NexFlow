@@ -1,0 +1,35 @@
+specVersion: "1.0"
+kind: ActorSet
+metadata:
+  project: team
+actors:
+  - id: editor
+    kind: human
+    displayName: Editor
+    description: Human reviewer.
+    roles:
+      - reviewer
+    responsibilities:
+      - Review
+  - id: docs-agent
+    kind: agent
+    displayName: docs-agent
+    description: Writer.
+    roles:
+      - writer
+    responsibilities:
+      - Draft
+    agentRef:
+      kind: agent
+      id: docs-agent
+  - id: review-agent
+    kind: agent
+    displayName: review-agent
+    description: Writer.
+    roles:
+      - writer
+    responsibilities:
+      - Draft
+    agentRef:
+      kind: agent
+      id: review-agent

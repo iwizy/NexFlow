@@ -122,6 +122,7 @@ export async function buildPackages(output) {
         }
       } else {
         write(path.join(stage,"contracts/output.schema.json"),outputContract());
+        copy(path.join(tooling,"assembly.schema.json"),path.join(stage,"contracts/assembly.schema.json"));
         extract(path.join(output,artifacts[0].file),path.join(stage,"node_modules/@nexflow/validation"));
       }
       const index={bundleFormatVersion:"0.2",kind:"NexFlowSchemaBundle",artifactVersion:version,

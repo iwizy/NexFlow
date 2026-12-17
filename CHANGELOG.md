@@ -6,6 +6,11 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Add experimental [single-agent inspection](tooling/assembly/README.md) to
+  the candidate CLI for 1.0 projects. Text and `assembly-preview.1` JSON
+  show field provenance, blockers, approvals and unknowns. Existing
+  `inspect` output stays compatible.
+
 - Add a [1.0 team exercise](tooling/quick-start/README.md) that builds the
   local candidate, catches a broken maintainer reference and verifies the repair.
   Separate published source and preview installation instructions.

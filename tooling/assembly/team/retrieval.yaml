@@ -1,0 +1,17 @@
+specVersion: "1.0"
+kind: RetrievalProfileSet
+metadata:
+  project: team
+retrievalProfiles:
+  - id: guide
+    description: Writing guide.
+    version: 1.0.0
+    status: active
+    owner: editor
+    sources:
+      - contextSourceRef: manual
+        purpose: Read guidance
+        accessMode: read
+        required: true
+    audit:
+      recordRetrievalProfileRef: true

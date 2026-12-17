@@ -29,8 +29,16 @@ an explicit relative `--project`, or repeated `--file` arguments.
 | validate | Local discovery, assembly structure and fixed schemas |
 | validate --semantic | 1.0 only, [static rules and diagnostics](semantics.md) |
 | inspect | Same checks plus declared resources and selected references |
+| assembly --agent ID | 1.0 only, static requests, constraints, approvals, unknowns and blockers for one agent |
 | graph | Same checks plus a static projection with unresolved or ambiguous edges |
 | --help, --version | Metadata only |
+
+Use `nexflow assembly --root ./team --agent docs-agent [--format json]`
+with a project containing an active definition. This experimental CLI
+operation has its own `assembly-preview.1` contract in
+`contracts/assembly.schema.json`. Exit 1 covers blocked and incomplete
+views. Exit 0 means declared with no detected static blocker. All states
+leave execution unauthorized. The other commands retain their output format.
 
 Exit codes are 0 for success, 1 for invalid input (including mixed versions),
 2 for usage, 3 for unsupported dialect, kind or hint, and 4 for setup/internal

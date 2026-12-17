@@ -1,0 +1,22 @@
+specVersion: "1.0"
+kind: PromptSet
+metadata:
+  project: team
+promptSets:
+  - id: style
+    description: Editorial style.
+    version: 1.0.0
+    status: active
+    owner: editor
+    prompts:
+      - id: tone
+        kind: system
+        revision: "1"
+        inline: Use short sentences.
+    review:
+      required: true
+      approvers:
+        - editor
+      safetyReviewStatus: approved
+    audit:
+      recordPromptSetRef: true

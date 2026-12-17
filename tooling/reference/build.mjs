@@ -82,6 +82,7 @@ export function compile(directory) {
         "export const stableSnapshot = " + JSON.stringify(snapshots[1]) + ";",
       ].join("\n"));
     } else {
+      copyFileSync(path.join(here,"agent-assembly.ts"), path.join(src,"agent-assembly.ts"));
       writeFileSync(path.join(src,"candidate.ts"), [
         "export const identity = " + JSON.stringify({name:"@nexflow/cli",version}) + " as const;",
         "export const versions = " + JSON.stringify(versions) + " as const;",

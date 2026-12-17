@@ -1,0 +1,12 @@
+specVersion: "1.0"
+kind: EventSet
+metadata:
+  project: team
+events:
+  - type: agent.started
+    description: Audit declaration.
+    retention: Project policy.
+    auditRequired: true
+    payload:
+      required:
+        - agentId

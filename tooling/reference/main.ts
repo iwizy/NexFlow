@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
 import type { Diagnostic, Kind, ValidationResult, SemanticResult } from "@nexflow/validation";
+import { assemble, failure, renderAssembly, type Assembly } from "./agent-assembly.js";
 import { graphInspection } from "./graph.js";
 import { parseArguments, type Arguments } from "./arguments.js";
 import { identity, versions, formatVersion } from "./candidate.js";
@@ -30,19 +31,28 @@ type Output = Envelope | (Omit<Envelope, "checks"> & Pick<SemanticResult, "check
 // Respect consumed option values, including files literally named --semantic.
 function options(argv: readonly string[]) {
   const tokens: string[] = [];
+  const assembly = argv[0] === "assembly";
+  const agents: string[] = [];
   let flags = 0;
   for (let i = 0; i < argv.length; i++) {
+    if (assembly && i === 0) { tokens.push("inspect"); continue; }
+    if (assembly && (argv[i] === "--agent" || argv[i].startsWith("--agent="))) {
+      agents.push(argv[i] === "--agent" ? argv[++i] ?? "" : argv[i].slice(8));
+      continue;
+    }
     if (argv[i] === "--semantic") { flags++; continue; }
     tokens.push(argv[i]);
     if (["--root", "--file", "--project", "--format"].includes(argv[i]) && i + 1 < argv.length) tokens.push(argv[++i]);
   }
   const args = parseArguments(tokens);
   if (flags && (flags !== 1 || argv[0] !== "validate" || args.command !== "validate")) args.valid = false;
-  return { args, semantic: flags === 1 };
+  if (assembly && (args.command !== "inspect" || agents.length !== 1 || agents[0].length > 128 ||
+      !/^[a-z][a-z0-9]*(?:[-_][a-z0-9]+)*$/u.test(agents[0]))) args.valid = false;
+  return { args, semantic: flags === 1, agent: agents[0] };
 }
 
-async function evaluate(argv: readonly string[]): Promise<{ format: Arguments["format"]; value: Output }> {
-  const { args, semantic } = options(argv);
+async function evaluate(argv: readonly string[]): Promise<{ format: Arguments["format"]; value: Output | Assembly }> {
+  const { args, semantic, agent } = options(argv);
   let value = envelope(args.command, identity);
   if (!args.valid) return { format: args.format, value: fail(value,"NEXFLOW-CLI-USAGE",2) };
   try {
@@ -74,6 +84,10 @@ async function evaluate(argv: readonly string[]): Promise<{ format: Arguments["f
       return { format: args.format, value: inputFailure({ ...value, checks: { ...value.checks, discovery: "failed" } },issues) };
     }
     const validator = library.createValidator();
+    if (agent) {
+      const checked = validator.validateSemantics(selection.documents);
+      return { format: args.format, value: assemble(selection.documents, agent, checked) };
+    }
     if (semantic) {
       const checked = validator.validateSemantics(selection.documents);
       if (checked.checks.semantic === "not-run") {
@@ -125,7 +139,14 @@ function render(value: Output): string {
   ].join("\n") + "\n";
 }
 
-const { value, format } = await evaluate(process.argv.slice(2));
-const output = { ...value, formatVersion, supportedSpecVersions: versions };
-process.stdout.write(format === "json" ? asciiJson(output) + "\n" : render(value));
-process.exitCode = value.exitCode;
+const argv = process.argv.slice(2);
+const { value, format } = await evaluate(argv);
+if (argv[0] === "assembly") {
+  const report = "blockers" in value ? value : failure(value.exitCode, value.diagnostics, value.truncated);
+  process.stdout.write(format === "json" ? asciiJson(report) + "\n" : renderAssembly(report));
+  process.exitCode = report.exitCode;
+} else if (!("blockers" in value)) {
+  const output = { ...value, formatVersion, supportedSpecVersions: versions };
+  process.stdout.write(format === "json" ? asciiJson(output) + "\n" : render(value));
+  process.exitCode = value.exitCode;
+}

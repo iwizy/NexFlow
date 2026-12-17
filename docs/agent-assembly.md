@@ -70,7 +70,7 @@ References request or select applicable declarations. They do not grant access.
 
 ## Deterministic Derivation
 
-A future inspector producing an Agent Assembly view should:
+An inspector producing an Agent Assembly view should follow this order.
 
 1. Discover one logical project assembly using the applicable discovery rules.
 2. Resolve the project, actor when present, and stable agent identity.
@@ -221,19 +221,11 @@ locations without exposing sensitive content.
 
 ## Serialization Boundary
 
-The current NexFlow `0.1` repository defines Agent Assembly semantics in
-documentation only.
-
-- no `AgentAssemblySet` manifest exists
-- no Agent Assembly JSON Schema exists
-- no generated assembly file belongs in the maintained examples
-- no reference CLI or runtime currently emits this view
-- current project discovery does not search for an assembly document
-- current schema validation does not validate an assembly document
-
-A future machine-readable output contract must define field stability,
-diagnostic compatibility, deterministic ordering, redaction, and conformance
-impact before tools claim interoperable output.
+The [experimental CLI preview](../tooling/assembly/README.md) emits text
+or [assembly-preview.1 JSON](../tooling/reference/assembly.schema.json)
+for one agent in a 1.0 project. This output contract applies only to
+`assembly`. Discovery never reads the exported view as a manifest.
+The illustrative 0.1 shape above remains a design example.
 
 ## Security And Privacy
 
@@ -269,7 +261,7 @@ JSON Schema validates authored manifest shape. Repository semantic smoke checks
 currently cover selected references and unique active-definition authority, but
 they do not calculate a complete Agent Assembly view.
 
-A future `nexflow inspect` command may emit the view without executing an agent.
+The separate `assembly` command leaves `inspect` unchanged.
 A future runtime may consume the underlying effective configuration and produce
 a Resolved Execution Snapshot. The runtime must not treat the inspection
 serialization as stronger authority than the authored manifests and policies
@@ -284,19 +276,6 @@ The prototype's [declared inspection](cli-inspection.md) is a separate inventory
 of authored resources and selected unresolved references. It does not compute
 effective configuration and must not be presented as Agent Assembly support.
 
-The current slice defines Agent Assembly as a documentation-level inspection
-projection in the unreleased NexFlow `0.1` draft.
-
-Implemented in this repository:
-
-- the conceptual relationship to Effective Agent Configuration
-- authority, provenance, blocker, serialization, security, compatibility, and
-  conformance boundaries
-- an illustrative, non-normative view shape
-
-Not implemented:
-
-- a complete effective configuration resolver
-- an Agent Assembly serializer or CLI command
-- a machine-readable output schema
-- runtime preflight, enforcement, execution, or resolved snapshots
+The candidate CLI implements a bounded read-only projection.
+Full effective configuration resolution, operational preflight, enforcement
+and execution snapshots remain outside this preview. RFC-0014 stays Draft.

@@ -1,0 +1,13 @@
+specVersion: "1.0"
+kind: ModelProfileSet
+metadata:
+  project: team
+modelProfiles:
+  - id: writer
+    description: Writing profile.
+    modelClass: review
+    selection:
+      mode: policy
+      resolutionPolicy: Local review
+    audit:
+      recordModelProfileRef: true

@@ -1,0 +1,9 @@
+specVersion: "1.0"
+kind: CapabilitySet
+metadata:
+  project: team
+capabilities:
+  - id: write_docs
+    description: Edit documentation.
+    risk: medium
+    requiresApprovalByDefault: true

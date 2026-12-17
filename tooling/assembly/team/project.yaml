@@ -1,0 +1,31 @@
+specVersion: "1.0"
+kind: Project
+metadata:
+  project: team
+project:
+  id: team
+  description: Review example.
+  displayName: Docs
+  maintainers:
+    - id: editor
+      name: Editor
+  defaultAutonomy: suggest_only
+  policies:
+    requireReview: true
+  approvalGates:
+    - id: human_review
+      description: Human review.
+      requiredApprovers:
+        - editor
+manifests:
+  agents: agents.yaml
+  actors: actors.yaml
+  agentDefinitions: definitions.yaml
+  permissions: permissions.yaml
+  capabilities: capabilities.yaml
+  context: context.yaml
+  memory: memory.yaml
+  events: events.yaml
+  modelProfiles: models.yaml
+  promptSets: prompts.yaml
+  retrievalProfiles: retrieval.yaml

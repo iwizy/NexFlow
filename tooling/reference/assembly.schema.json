@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NexFlow single-agent static inspection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["formatVersion","command","sourceSpecVersion","status","exitCode","executionAuthorized","runtime",
+    "identity","requested","constraints","approvals","unknowns","blockers"],
+  "properties": {
+    "formatVersion": {"const":"assembly-preview.1"},
+    "command": {"const":"assembly"},
+    "sourceSpecVersion": {"enum":["1.0",null]},
+    "executionAuthorized": {"const":false},
+    "runtime": {"const":"not-run"},
+    "status": {"type":"string"},
+    "exitCode": {"type":"integer"},
+    "identity": {"$ref":"#/$defs/facts"},
+    "requested": {"$ref":"#/$defs/facts"},
+    "constraints": {"$ref":"#/$defs/facts"},
+    "approvals": {"$ref":"#/$defs/facts"},
+    "unknowns": {"$ref":"#/$defs/facts"},
+    "blockers": {"$ref":"#/$defs/facts"}
+  },
+  "oneOf": [
+    {"properties":{"status":{"const":"declared"},"exitCode":{"const":0},"sourceSpecVersion":{"const":"1.0"},"blockers":{"maxItems":0},"identity":{"minItems":1},"requested":{"minItems":1}}},
+    {"properties":{"status":{"enum":["blocked","incomplete"]},"exitCode":{"const":1},"blockers":{"minItems":1}}},
+    {"properties":{"status":{"const":"usage"},"exitCode":{"const":2}}},
+    {"properties":{"status":{"const":"unsupported"},"exitCode":{"const":3}}},
+    {"properties":{"status":{"const":"error"},"exitCode":{"const":4}}}
+  ],
+  "$defs": {
+    "facts": {
+      "type":"array",
+      "items":{
+        "type":"object","additionalProperties":false,"required":["rule","value","sources"],
+        "properties":{
+          "rule":{"type":"string","minLength":1},
+          "value":{"type":"string","minLength":1},
+          "sources":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}}
+        }
+      }
+    }
+  }
+}

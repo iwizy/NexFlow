@@ -1,0 +1,15 @@
+specVersion: "1.0"
+kind: MemorySet
+metadata:
+  project: team
+memoryScopes:
+  - scope: ephemeral
+    retention: Session
+    ownership: Writer
+    visibility: Private
+    updateRules: Read only
+    sensitivity: internal
+    allowedConsumers:
+      - docs-agent
+      - review-agent
+    updateMode: prohibited

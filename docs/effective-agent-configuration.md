@@ -257,7 +257,7 @@ The projection may report:
 - unresolved runtime choices
 - blockers and source provenance
 
-It is not an authored manifest, cannot be used as a grant or override, and is
-not currently produced by repository tooling. See
+The [candidate CLI](../tooling/assembly/README.md) projects a bounded
+1.0 subset. Its output cannot serve as a manifest, grant or override. See
 [Agent Assembly](agent-assembly.md) for its derivation, serialization, security,
 and compatibility boundaries.

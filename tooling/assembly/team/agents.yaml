@@ -1,0 +1,21 @@
+specVersion: "1.0"
+kind: AgentSet
+metadata:
+  project: team
+agents:
+  - id: docs-agent
+    displayName: docs-agent
+    role: writer
+    description: Draft documentation.
+    responsibilities:
+      - Draft
+    skills:
+      - writing
+  - id: review-agent
+    displayName: review-agent
+    role: writer
+    description: Draft documentation.
+    responsibilities:
+      - Draft
+    skills:
+      - writing

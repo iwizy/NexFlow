@@ -1,0 +1,20 @@
+specVersion: "1.0"
+kind: PermissionSet
+metadata:
+  project: team
+permissions:
+  - id: docs_write
+    subjects:
+      - docs-agent
+    capabilities:
+      - write_docs
+    description: Documentation edits.
+    effect: deny
+  - id: review_write
+    subjects:
+      - review-agent
+    capabilities:
+      - write_docs
+    description: Documentation edits.
+    effect: approval_required
+    approvalGate: human_review

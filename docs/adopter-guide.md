@@ -119,6 +119,10 @@ a complete effective configuration. The
 [Examples Validation Walkthrough](examples-validation-walkthrough.md) explains
 their output and an intentional validation failure in more detail.
 
+To diagnose a restriction in a 1.0 project with an active definition,
+follow the [two candidate CLI examples](../tooling/assembly/README.md).
+The minimal project has no active definition.
+
 ## 4. Create Your Own Starter
 
 Keep your project separate from the tooling checkout. The example below uses a

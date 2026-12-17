@@ -1,0 +1,15 @@
+specVersion: "1.0"
+kind: ContextSet
+metadata:
+  project: team
+contextSources:
+  - id: manual
+    type: docs
+    description: Draft manual.
+    access:
+      default: read
+      allowedActors:
+        - docs-agent
+      deniedActors:
+        - review-agent
+    classification: internal

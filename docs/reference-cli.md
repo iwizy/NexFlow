@@ -3,6 +3,8 @@
 For 1.0, use the [v1.0.0 source reader](adopter-guide.md#released-source)
 or the [unreleased alpha.2 candidate](../tooling/quick-start/README.md).
 Only the latter exposes `validate --semantic` for selected 1.0 declarations.
+The candidate also exposes [assembly --agent](../tooling/assembly/README.md)
+for static 1.0 inspection with its own JSON contract.
 The [published alpha.1 archives](reference-cli-installation.md) support 0.1.
 
 ## Preview design and historical prototype

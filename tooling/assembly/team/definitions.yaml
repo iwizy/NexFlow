@@ -1,0 +1,85 @@
+specVersion: "1.0"
+kind: AgentDefinitionSet
+metadata:
+  project: team
+agentDefinitions:
+  - id: docs_v1
+    agentRef: docs-agent
+    definitionVersion: 1.0.0
+    status: active
+    owner: editor
+    description: Documentation draft.
+    components:
+      modelProfileRef: writer
+      promptSetRef: style
+      retrievalProfileRef: guide
+      permissionRefs:
+        - docs_write
+      capabilityRefs:
+        - write_docs
+      contextSourceRefs:
+        - manual
+      memoryScopes:
+        - ephemeral
+      extensionRefs: []
+    autonomyLevel: ask_before_changes
+    changeSummary: Initial draft scope.
+    review:
+      required: true
+      state: approved
+      approvers:
+        - editor
+      approvalGate: human_review
+      activationCriteria:
+        - Editorial review
+    compatibility:
+      impact: compatible
+      notes: Initial scope.
+    audit:
+      recordAgentDefinitionRef: true
+      recordDefinitionVersion: true
+      recordComponentRefs: true
+      recordReviewState: true
+      recordChangeSummary: true
+      events:
+        - agent.started
+  - id: review_v1
+    agentRef: review-agent
+    definitionVersion: 1.0.0
+    status: active
+    owner: editor
+    description: Documentation draft.
+    components:
+      modelProfileRef: writer
+      promptSetRef: style
+      retrievalProfileRef: guide
+      permissionRefs:
+        - review_write
+      capabilityRefs:
+        - write_docs
+      contextSourceRefs:
+        - manual
+      memoryScopes:
+        - ephemeral
+      extensionRefs: []
+    autonomyLevel: ask_before_changes
+    changeSummary: Initial draft scope.
+    review:
+      required: true
+      state: approved
+      approvers:
+        - editor
+      approvalGate: human_review
+      activationCriteria:
+        - Editorial review
+    compatibility:
+      impact: compatible
+      notes: Initial scope.
+    audit:
+      recordAgentDefinitionRef: true
+      recordDefinitionVersion: true
+      recordComponentRefs: true
+      recordReviewState: true
+      recordChangeSummary: true
+      events:
+        - agent.started

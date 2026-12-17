@@ -56,7 +56,7 @@ uncataloged documentation pages, and missing top-level guide links.
 | [Approval Gates](approval-gates.md) | Defines human or policy approvals before sensitive actions. |
 | [Approval Gate Targets](approval-gate-targets.md) | Defines typed resources governed by reusable gates, exact namespaces, workflow scope, and legacy migration. |
 | [Human Override](human-override.md) | Defines human-controlled pause, stop, cancellation, revocation, fail-closed response, resume, and audit policy. |
-| [Agent Assembly](agent-assembly.md) | Defines the read-only inspection projection of effective agent configuration, including provenance and blockers. |
+| [Agent Assembly](agent-assembly.md) | Read the projection contract and [trace two restrictions](../tooling/assembly/README.md) with the candidate CLI. |
 | [Agent Definitions](agent-definitions.md) | Defines versioned behavioral releases assembled from model, prompt, retrieval, permission, context, memory, autonomy, and extension references. |
 | [Effective Agent Configuration](effective-agent-configuration.md) | Defines authoritative unique-active-definition selection and domain policy boundaries. |
 | [Context Model](context-model.md) | Defines declared information sources, freshness, classification, and access boundaries. |

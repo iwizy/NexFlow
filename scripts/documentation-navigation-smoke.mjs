@@ -2,6 +2,8 @@
 
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
+import { documentationFacts, checkClaims, checkCommands, checkExamples } from "./documentation/consistency.mjs";
+import { testDocumentation } from "./test/documentation-consistency.mjs";
 
 const repositoryRoot = process.cwd();
 const excludedDirectories = new Set([".git", "node_modules"]);
@@ -62,7 +64,7 @@ function localDestinations(markdown) {
 
   for (const match of content.matchAll(linkPattern)) {
     const destination = destinationFrom(match[1]);
-    if (!destination || destination.startsWith("#")) continue;
+    if (!destination) continue;
     if (/^[a-z][a-z\d+.-]*:/iu.test(destination) || destination.startsWith("//")) {
       continue;
     }
@@ -76,12 +78,30 @@ function repositoryRelative(absolutePath) {
   return path.relative(repositoryRoot, absolutePath).split(path.sep).join("/");
 }
 
-async function checkLocalDestination(sourceFile, destination) {
+const entryPages = new Set(["README.md", "docs/adopter-guide.md", "docs/1.0/README.md",
+  "docs/1.0/schema-reader-migration.md"]);
+
+// The entry guides link to plain Markdown headings. Keep other historical
+// fragment conventions outside this check.
+function headings(markdown) {
+  const anchors = new Set();
+  for (const [,title] of withoutFencedCode(markdown).matchAll(/^#{1,6} +(.+)$/gmu)) {
+    const slug = title.trim().toLowerCase().replace(/[^\p{L}\p{N}\p{M} _-]/gu, "").replaceAll(" ", "-");
+    let anchor = slug;
+    for (let n = 1; anchors.has(anchor); n++) anchor = slug + "-" + n;
+    anchors.add(anchor);
+  }
+  return anchors;
+}
+
+async function checkLocalDestination(sourceFile, destination, issues = errors) {
   const pathOnly = destination.split("#", 1)[0].split("?", 1)[0];
-  if (!pathOnly) return null;
+  const source = repositoryRelative(sourceFile);
+  const fragment = destination.split("#")[1];
+  if (!pathOnly && !entryPages.has(source)) return null;
 
   if (path.isAbsolute(pathOnly)) {
-    errors.push(`${repositoryRelative(sourceFile)}: local link must be relative: ${destination}`);
+    issues.push(`${repositoryRelative(sourceFile)}: local link must be relative: ${destination}`);
     return null;
   }
 
@@ -89,25 +109,38 @@ async function checkLocalDestination(sourceFile, destination) {
   try {
     decodedPath = decodeURIComponent(pathOnly);
   } catch {
-    errors.push(`${repositoryRelative(sourceFile)}: invalid URL encoding: ${destination}`);
+    issues.push(`${repositoryRelative(sourceFile)}: invalid URL encoding: ${destination}`);
     return null;
   }
 
-  const resolved = path.resolve(path.dirname(sourceFile), decodedPath);
+  const resolved = decodedPath ? path.resolve(path.dirname(sourceFile), decodedPath) : sourceFile;
   const relative = repositoryRelative(resolved);
   if (relative.startsWith("../") || relative === "..") {
-    errors.push(`${repositoryRelative(sourceFile)}: link escapes the repository: ${destination}`);
+    issues.push(`${repositoryRelative(sourceFile)}: link escapes the repository: ${destination}`);
     return null;
   }
 
   try {
     await stat(resolved);
   } catch {
-    errors.push(`${repositoryRelative(sourceFile)}: missing local target: ${destination}`);
+    issues.push(`${repositoryRelative(sourceFile)}: missing local target: ${destination}`);
     return null;
   }
 
-  localLinkCount += 1;
+  if (fragment && entryPages.has(source) && relative.endsWith(".md")) {
+    let anchor;
+    try {
+      anchor = decodeURIComponent(fragment);
+    } catch {
+      issues.push(source + ": invalid fragment encoding: " + destination);
+      return null;
+    }
+    if (!headings(contentsByFile.get(relative) ?? "").has(anchor)) {
+      issues.push(source + ": missing local heading: " + destination);
+      return null;
+    }
+  }
+  if (issues === errors) localLinkCount += 1;
   return relative;
 }
 
@@ -116,6 +149,10 @@ const files = (await markdownFiles(repositoryRoot)).sort();
 for (const file of files) {
   const markdown = await readFile(file, "utf8");
   contentsByFile.set(repositoryRelative(file), markdown);
+}
+
+for (const file of files) {
+  const markdown = contentsByFile.get(repositoryRelative(file));
   const targets = new Set();
   for (const destination of localDestinations(markdown)) {
     const target = await checkLocalDestination(file, destination);
@@ -186,7 +223,7 @@ const cli = JSON.parse(await readFile(path.join(repositoryRoot, "packages/cli/pa
 const validation = JSON.parse(await readFile(path.join(repositoryRoot, "packages/validation/package.json"), "utf8"));
 const publishedTooling = contentsByFile.get("docs/reference-cli-installation.md")?.match(/This guide describes the published `([^`]+)`/u)?.[1];
 if (!publishedTooling || !published.includes(publishedTooling)) {
-  errors.push("The installation guide must identify tooling with a dated publication entry in CHANGELOG.md.");
+  errors.push("docs/reference-cli-installation.md: identify tooling with a dated publication entry in CHANGELOG.md.");
 }
 const expectedSequence = published.filter((version) => !version.includes("-") || version === publishedTooling).reverse();
 const sequenceText = contentsByFile.get("release/README.md")?.match(/The published release sequence is \*\*([^*]+)\*\*/u)?.[1] ?? "";
@@ -202,10 +239,26 @@ for (const [file, metadata] of [["packages/cli/README.md", cli], ["packages/vali
     errors.push(`${file}: introduction must identify the published preview v${metadata.version}.`);
   }
 }
-checkVersion("CONTRIBUTING.md", /also require Node\.js\s+(\d+\.\d+\.\d+), npm/u, validation.engines.node, "reference-package Node prerequisite");
 const contributionIntro = contentsByFile.get("CONTRIBUTING.md")?.split("## Local Validation\n", 2)[1]?.slice(0, 850) ?? "";
 if (/\bunreleased\b/iu.test(contributionIntro) || !contributionIntro.includes(`/releases/tag/v${publishedTooling}`)) {
   errors.push("CONTRIBUTING.md: local validation guide must distinguish published tooling from new candidates.");
+}
+
+let facts;
+try {
+  facts = documentationFacts(published);
+  for (const check of [checkClaims, checkCommands, checkExamples]) {
+    errors.push(...check(contentsByFile, facts));
+  }
+  if (!errors.length) await testDocumentation(contentsByFile, facts, async (file, markdown) => {
+    const issues = [];
+    for (const link of localDestinations(markdown)) {
+      await checkLocalDestination(path.resolve(repositoryRoot, file), link, issues);
+    }
+    return issues;
+  });
+} catch (error) {
+  errors.push("Documentation consistency: " + error.message);
 }
 
 if (errors.length > 0) {
@@ -219,5 +272,5 @@ if (errors.length > 0) {
   console.log(
     `docs/index.md catalogs ${documentationPages.length} documentation pages; README.md links ${requiredRepositoryHubs.length} repository hubs.`
   );
-  console.log(`Current release/status statements match v${latestSource}; published tooling is v${publishedTooling}, source builds use Node ${validation.engines.node}.`);
+  console.log(`Current release/status statements match v${latestSource}; published tooling is v${publishedTooling}, source builds use Node ${facts.build.node}.`);
 }

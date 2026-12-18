@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { corpus, materialize } from "../conformance/inputs.mjs";
 import { semanticControls } from "../conformance/semantic-controls.mjs";
@@ -45,6 +45,22 @@ export function testSemantics({check, cli, scratch, validator, examples, api}) {
       const {text} = corpus.cases.find(c => c.id === id);
       assert.equal(api.parseSource("project.yaml",text).document, undefined);
     }
+  });
+  check("README and Adopter Guide team on the installed candidate", () => {
+    const root = path.join(scratch, "quick-start-team");
+    cpSync("tooling/quick-start/team", root, {recursive:true});
+    const file = path.join(root, "project.yaml");
+    const original = readFileSync(file, "utf8");
+    const validate = (...flags) => cli(["validate", ...flags, "--root", root, "--format=json"], root);
+    assert.equal(validate("--semantic").exitCode, 0);
+    writeFileSync(file, original.replace("id: reviewer", "id: missing-reviewer"));
+    assert.equal(validate().exitCode, 0);
+    const broken = validate("--semantic");
+    assert.equal(broken.exitCode, 1);
+    assert.deepEqual(broken.diagnostics.map(d => [d.code, d.path]),
+      [["NF-REFERENCE-MISSING", "/project/maintainers/0/id"]]);
+    writeFileSync(file, original);
+    assert.equal(validate("--semantic").exitCode, 0);
   });
   const root = path.join(scratch,"maintainer");
   mkdirSync(root);

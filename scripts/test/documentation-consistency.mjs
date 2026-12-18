@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { checkClaims, checkCommands, checkExamples } from "../lib/documentation-consistency.mjs";
+import { checkClaims, checkCommands, checkExamples } from "../documentation/consistency.mjs";
 
 // Exercise the real checkers on changed copies. Never modify a guide in place.
 export async function testDocumentation(pages, facts, links) {

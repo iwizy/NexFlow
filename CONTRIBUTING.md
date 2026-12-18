@@ -222,7 +222,7 @@ versions. SECURITY, CONTRIBUTING and the matrix have targeted support checks.
    changelog entry and update current source links and release sequence.
    Keep the source tag, authored dialect and package versions independent.
 2. For a CLI publication, select its reviewed record in
-   [documentation consistency](scripts/lib/documentation-consistency.mjs)
+   [documentation consistency](scripts/documentation/consistency.mjs)
    and update the installation guide, support rows and controls together.
    The package tag supplies the published engines and schema snapshot.
    The branch candidate uses `tooling/reference/build.mjs` and

@@ -2,7 +2,7 @@
 
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
-import { documentationFacts, checkClaims, checkCommands, checkExamples } from "./lib/documentation-consistency.mjs";
+import { documentationFacts, checkClaims, checkCommands, checkExamples } from "./documentation/consistency.mjs";
 import { testDocumentation } from "./test/documentation-consistency.mjs";
 
 const repositoryRoot = process.cwd();

@@ -200,14 +200,40 @@ NF-110 synchronizes the [installation](docs/reference-cli-installation.md),
 [compatibility](docs/reference-cli-compatibility.md) and release packet. Documentation
 inside an archive changes its digest and requires applicable requalification.
 
-Documentation changes must keep local links valid, every first-level
-`docs/*.md` page discoverable from the documentation index, and the root README
-linked to each repository guide. Run `npm run documentation-navigation-smoke`
-to verify navigation and current-release/version statements against the dated
-changelog and package metadata. The check is offline: it does not fetch external
-URLs, discover a new publication or establish general prose correctness.
-Publication work must first verify the real release/tag and public downloads,
-then update the changelog and current status pages together.
+### Check documentation before a PR
+
+Run `npm run documentation-navigation-smoke` from a full checkout with local
+release tags and root dependencies installed. The Schema Validation workflow
+runs it on every PR and on pushes to `develop` and `main`. It uses local Git
+objects with network transports disabled. Shallow clones and source archives
+can lack the required history.
+
+The check covers local Markdown links, documentation index entries and README
+hubs. It checks plain heading links and ordered shell recipes in the README,
+Adopter Guide and 1.0 entry and migration guides. It never runs pasted shell
+commands. It validates manifest examples, the broken maintainer reference and
+the minimal migration round trip. The package workflow repeats the team
+exercise on the installed candidate. Dated reviews retain their original
+versions. SECURITY, CONTRIBUTING and the matrix have targeted support checks.
+
+### Refresh the checks after publication
+
+1. Confirm the published tag and verify the downloads first. Add the dated
+   changelog entry and update current source links and release sequence.
+   Keep the source tag, authored dialect and package versions independent.
+2. For a CLI publication, select its reviewed record in
+   [documentation consistency](scripts/lib/documentation-consistency.mjs)
+   and update the installation guide, support rows and controls together.
+   The package tag supplies the published engines and schema snapshot.
+   The branch candidate uses `tooling/reference/build.mjs` and
+   `scripts/build-npm/pins.json`.
+3. When refreshing the first-run pin, replay the exercise on that revision
+   and update both the README checkout and [timing record](tooling/quick-start/README.md).
+   Review changed wording and recipes against their actual interfaces.
+   Update the scoped expectations and [regression cases](scripts/test/documentation-consistency.mjs)
+   with intentional changes. Preserve historical reports and the 0.1 example.
+4. Repeat the command above. Review claims outside these patterns manually.
+   The check cannot discover a new publication or verify remote URLs.
 
 The [repository CLI prototype](docs/cli-prototype.md) is also maintenance and
 evaluation tooling, not a reference CLI alpha. Its `discover` command reports

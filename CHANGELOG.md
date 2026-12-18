@@ -6,6 +6,10 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Check [documentation consistency](CONTRIBUTING.md#check-documentation-before-a-pr)
+  in pull requests using local release tags, candidate metadata and runnable
+  examples. Exercise the first-run repair on the installed CLI.
+
 - Add experimental [single-agent inspection](tooling/assembly/README.md) to
   the candidate CLI for 1.0 projects. Text and `assembly-preview.1` JSON
   show field provenance, blockers, approvals and unknowns. Existing

@@ -285,7 +285,8 @@ See [Governance](docs/governance.md) and [RFCs](rfcs/README.md).
   produce a normal selected effective configuration.
 - Six maintained examples use the legacy 16-manifest participant inventory;
   Minimal Team is the reduced maintained ActorSet migration and Core Profile
-  onboarding path.
+  onboarding path. This checkout also supports [preparing and restoring
+  Minimal Team](docs/1.0/actor-migration.md) from source.
 - Discovery is limited to explicit local files and Project source hints;
   directory scans, general indexes, bundles, remote sources, workflow selection,
   and runtime loading are not implemented.

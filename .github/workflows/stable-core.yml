@@ -41,8 +41,12 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund --update-notifier=false
       - name: Verify schemas, dispatcher, bounded migration and exact rollback
         run: node scripts/specification-smoke.mjs --target ${{ matrix.target }} --report stable-core-evidence.json
+      - name: Compare eight authoring routes and check exact file recovery
+        run: node scripts/authoring/check.mjs authoring-evidence.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: stable-core-${{ matrix.target }}-${{ github.event.pull_request.head.sha || github.sha }}
-          path: stable-core-evidence.json
+          path: |
+            stable-core-evidence.json
+            authoring-evidence.json
           if-no-files-found: error

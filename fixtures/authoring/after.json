@@ -1,0 +1,196 @@
+[
+  {
+    "name": "enterprise-team",
+    "documents": 16,
+    "inputSha256": "ff94462d35119e835c82803d21d2c6dd576438fa1d1ac0779c91c82568c9a635",
+    "exit": 1,
+    "status": "unsupported",
+    "reason": "D01",
+    "reasons": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "additional-modules",
+      "policy-review",
+      "workflow-review"
+    ],
+    "executionAuthorized": false,
+    "written": false
+  },
+  {
+    "name": "minimal-team",
+    "documents": 3,
+    "inputSha256": "264ce03581441ac81d0d4aaa6f3f0aa0cb8d4bc9fa588e92ed1cf9ecde5c75f0",
+    "exit": 0,
+    "status": "prepared",
+    "profile": "actor-team",
+    "recordSha256": "98d1ed26d46cfbd05508139855e579a2091561109691053b437dd6e41291c83c",
+    "executionAuthorized": false,
+    "written": true,
+    "files": [
+      {
+        "source": "project.yaml",
+        "originalSha256": "9378f343486172dcd8758fba5ac8a311697d806032f319b0c4bd8654f0c5cc56",
+        "targetSha256": "977bb5065ef065b1c329152ef11f373933e679c76e9ab8dbdb920e05f2597548",
+        "restoredSha256": "9378f343486172dcd8758fba5ac8a311697d806032f319b0c4bd8654f0c5cc56"
+      },
+      {
+        "source": "actors.yaml",
+        "originalSha256": "b15ada86e692fdd7a9b609330ecae11b92f8213e83040897743051372a3e2a98",
+        "targetSha256": "3ce935b357155cc890d32af58c3aaf5428bec2f7d52b3ca566f7e8ac938a70ab",
+        "restoredSha256": "b15ada86e692fdd7a9b609330ecae11b92f8213e83040897743051372a3e2a98"
+      },
+      {
+        "source": "agents.yaml",
+        "originalSha256": "efb3e6b660c37fdeeb732d6fc45a8521ed1b9305c518ff996771d2a95df53433",
+        "targetSha256": "a3f81bb11b8351f0a09967416e72333afb6912b4381bf154b8105e6ef13cd131",
+        "restoredSha256": "efb3e6b660c37fdeeb732d6fc45a8521ed1b9305c518ff996771d2a95df53433"
+      }
+    ],
+    "relation": {
+      "project": "minimal-team",
+      "humans": [
+        "human-maintainer"
+      ],
+      "maintainers": [
+        "human-maintainer"
+      ],
+      "bridges": [
+        [
+          "docs-agent",
+          "docs-agent"
+        ]
+      ]
+    },
+    "semanticCoverage": "identity-both-dialects-and-scoped-target"
+  },
+  {
+    "name": "open-source-maintainer",
+    "documents": 16,
+    "inputSha256": "ae24b2df9d37031677dab6b900969ef50d537fe1c8fccb04b1d2ffe288bb09b5",
+    "exit": 1,
+    "status": "unsupported",
+    "reason": "D01",
+    "reasons": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "additional-modules",
+      "policy-review",
+      "workflow-review"
+    ],
+    "executionAuthorized": false,
+    "written": false
+  },
+  {
+    "name": "product-delivery-team",
+    "documents": 16,
+    "inputSha256": "31500655e98d40cf4cf9894f07dbc59decea304ea328a49e2ceba23603413907",
+    "exit": 1,
+    "status": "unsupported",
+    "reason": "D01",
+    "reasons": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "additional-modules",
+      "policy-review",
+      "workflow-review"
+    ],
+    "executionAuthorized": false,
+    "written": false
+  },
+  {
+    "name": "research-lab",
+    "documents": 16,
+    "inputSha256": "f1c4bdcb8621c3d613b7380b34d2c1615c255530b8d9570167accd1d90e26186",
+    "exit": 1,
+    "status": "unsupported",
+    "reason": "D01",
+    "reasons": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "additional-modules",
+      "policy-review",
+      "workflow-review"
+    ],
+    "executionAuthorized": false,
+    "written": false
+  },
+  {
+    "name": "software-team",
+    "documents": 16,
+    "inputSha256": "7f5bdba761a9405739a67075f66ea29834ebb741629233f76af36c709e9cb74f",
+    "exit": 1,
+    "status": "unsupported",
+    "reason": "D01",
+    "reasons": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "additional-modules",
+      "policy-review",
+      "workflow-review"
+    ],
+    "executionAuthorized": false,
+    "written": false
+  },
+  {
+    "name": "solo-developer",
+    "documents": 10,
+    "inputSha256": "058eb54242067a501c7fcb4075f19b93ffd8063fb55d725dadbc7009e0913ced",
+    "exit": 1,
+    "status": "unsupported",
+    "reason": "additional-modules",
+    "reasons": [
+      "additional-modules",
+      "policy-review",
+      "workflow-review"
+    ],
+    "executionAuthorized": false,
+    "written": false
+  },
+  {
+    "name": "startup-team",
+    "documents": 16,
+    "inputSha256": "f5a9e4f957d8a96a1ac5084827cccaa4e2e701fb33a83dc8ab780d7186baeabf",
+    "exit": 1,
+    "status": "unsupported",
+    "reason": "D01",
+    "reasons": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "additional-modules",
+      "policy-review",
+      "workflow-review"
+    ],
+    "executionAuthorized": false,
+    "written": false
+  }
+]

@@ -8,6 +8,7 @@ evidence for the written model; they do not replace it.
 The [v1.0.0 source release](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0) includes the
 [1.0 core](1.0/README.md), [contracts at adoption](1.0/stable-core-contracts.md) and
 [source reader and migration guide](1.0/schema-reader-migration.md).
+The current checkout adds [actor migration and recovery](1.0/actor-migration.md).
 
 ## Choose A Path
 

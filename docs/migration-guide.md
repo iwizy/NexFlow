@@ -1,5 +1,8 @@
 # Migration Guide
 
+For the working source commands see [the original identity route](1.0/schema-reader-migration.md)
+and [actor migration on this branch](1.0/actor-migration.md).
+
 This guide is the reusable starting point for planning and documenting NexFlow
 migrations. It connects the compatibility and versioning rules to a reviewable
 migration record that maintainers can complete for one concrete change.

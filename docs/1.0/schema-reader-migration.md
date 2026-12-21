@@ -63,7 +63,10 @@ them nor claims stable package/diagnostic/CLI ABI or installable native artifact
 
 ## Qualified Migration And Exact Rollback
 
-The implemented route is deliberately **minimal-inert-identity**: one Project
+The separate [actor migration command](actor-migration.md) in this checkout
+also handles Minimal Team. The commands below retain their published scope.
+
+The original route is **minimal-inert-identity**: one Project
 and one AgentSet, only project/agent descriptive identity fields, exact unique
 agent IDs and matching project/source associations. There are no policy,
 credential, permission, review, activation, task or extension declarations to

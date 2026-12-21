@@ -94,6 +94,11 @@ The CLI/library developer preview is available as [v0.5.0-alpha.1](https://githu
 [release qualification](release/0.5-preview-review.md) records its bounded scope.
 New source builds are separate candidates, identified by their own source and digests.
 
+For [actor migration](docs/1.0/actor-migration.md), also run
+`node scripts/authoring/check.mjs` to compare all eight examples, verify
+the retained input hashes and exercise recovery and refusal controls.
+Review any changed record digest against its tool and schema inputs.
+
 For the [semantic preview](tooling/reference/semantics.md), run package
 checks and the independent source qualification. Preserve the frozen
 observations and compare the additional semantic-review.json report.

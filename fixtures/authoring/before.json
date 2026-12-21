@@ -1,0 +1,98 @@
+[
+  {
+    "name": "enterprise-team",
+    "documents": 16,
+    "inputSha256": "ff94462d35119e835c82803d21d2c6dd576438fa1d1ac0779c91c82568c9a635",
+    "exit": 1,
+    "status": "unsupported",
+    "profile": null,
+    "reason": "outside-qualified-minimal-inert-identity-profile",
+    "recordSha256": null,
+    "executionAuthorized": false,
+    "written": false
+  },
+  {
+    "name": "minimal-team",
+    "documents": 3,
+    "inputSha256": "264ce03581441ac81d0d4aaa6f3f0aa0cb8d4bc9fa588e92ed1cf9ecde5c75f0",
+    "exit": 1,
+    "status": "unsupported",
+    "profile": null,
+    "reason": "outside-qualified-minimal-inert-identity-profile",
+    "recordSha256": null,
+    "executionAuthorized": false,
+    "written": false
+  },
+  {
+    "name": "open-source-maintainer",
+    "documents": 16,
+    "inputSha256": "ae24b2df9d37031677dab6b900969ef50d537fe1c8fccb04b1d2ffe288bb09b5",
+    "exit": 1,
+    "status": "unsupported",
+    "profile": null,
+    "reason": "outside-qualified-minimal-inert-identity-profile",
+    "recordSha256": null,
+    "executionAuthorized": false,
+    "written": false
+  },
+  {
+    "name": "product-delivery-team",
+    "documents": 16,
+    "inputSha256": "31500655e98d40cf4cf9894f07dbc59decea304ea328a49e2ceba23603413907",
+    "exit": 1,
+    "status": "unsupported",
+    "profile": null,
+    "reason": "outside-qualified-minimal-inert-identity-profile",
+    "recordSha256": null,
+    "executionAuthorized": false,
+    "written": false
+  },
+  {
+    "name": "research-lab",
+    "documents": 16,
+    "inputSha256": "f1c4bdcb8621c3d613b7380b34d2c1615c255530b8d9570167accd1d90e26186",
+    "exit": 1,
+    "status": "unsupported",
+    "profile": null,
+    "reason": "outside-qualified-minimal-inert-identity-profile",
+    "recordSha256": null,
+    "executionAuthorized": false,
+    "written": false
+  },
+  {
+    "name": "software-team",
+    "documents": 16,
+    "inputSha256": "7f5bdba761a9405739a67075f66ea29834ebb741629233f76af36c709e9cb74f",
+    "exit": 1,
+    "status": "unsupported",
+    "profile": null,
+    "reason": "outside-qualified-minimal-inert-identity-profile",
+    "recordSha256": null,
+    "executionAuthorized": false,
+    "written": false
+  },
+  {
+    "name": "solo-developer",
+    "documents": 10,
+    "inputSha256": "058eb54242067a501c7fcb4075f19b93ffd8063fb55d725dadbc7009e0913ced",
+    "exit": 1,
+    "status": "unsupported",
+    "profile": null,
+    "reason": "outside-qualified-minimal-inert-identity-profile",
+    "recordSha256": null,
+    "executionAuthorized": false,
+    "written": false
+  },
+  {
+    "name": "startup-team",
+    "documents": 16,
+    "inputSha256": "f5a9e4f957d8a96a1ac5084827cccaa4e2e701fb33a83dc8ab780d7186baeabf",
+    "exit": 1,
+    "status": "unsupported",
+    "profile": null,
+    "reason": "outside-qualified-minimal-inert-identity-profile",
+    "recordSha256": null,
+    "executionAuthorized": false,
+    "written": false
+  }
+]

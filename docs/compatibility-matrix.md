@@ -31,6 +31,11 @@ static interfaces and the qualified migration and rollback route for the minimal
 Project + AgentSet profile. Runtime, general migration and published package
 support have separate evidence requirements.
 
+This checkout adds [actor migration](1.0/actor-migration.md) for a Project
+with a human ActorSet and optional compact agents with explicit bridges.
+The source command prepares a review copy and restores original 0.1 bytes.
+The published package and source release retain their respective scopes.
+
 The [Feature Status Registry](feature-status-registry.md) separately owns the
 cross-surface lifecycle inventory. Accepted, Draft, Experimental, Deprecated
 and Planned lifecycle rows do not replace the evidence/support states below.

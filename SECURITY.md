@@ -33,6 +33,11 @@ fresh destination. Records contain authored data and must be kept private. The
 bounded identity route grants no execution or authority and is not a general
 policy converter, sandbox, installer rollback or published package replacement.
 
+The [actor migration command](docs/1.0/actor-migration.md) in this checkout
+requires a separately retained record digest and the same tool inputs for
+rollback. Use a private, trusted directory and protect both versions of the
+authored data. A checksum supplied with an untrusted file proves no origin.
+
 Separate [1.0 static semantic libraries](docs/1.0/conformance-review.md) qualify
 declared references, graphs and human-authority branches. They do not authenticate
 approvals, invoke providers or enforce effects. [NF-127](release/1.0/review.md)

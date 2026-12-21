@@ -6,6 +6,10 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Prepare 1.0 copies of [teams with explicit human and agent identities](docs/1.0/actor-migration.md)
+  from 0.1 source files and restore the exact originals. Keep policy and
+  workflow migrations under author review.
+
 - Check [documentation consistency](CONTRIBUTING.md#check-documentation-before-a-pr)
   in pull requests using local release tags, candidate metadata and runnable
   examples. Exercise the first-run repair on the installed CLI.

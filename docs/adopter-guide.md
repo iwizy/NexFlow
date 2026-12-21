@@ -51,7 +51,8 @@ Expect `de282a366d037c64badb802b2b1d23564cae5477`, then JSON with
 `status: schema-valid`, `semantic: not-evaluated` and `runtime: not-run`.
 The [source reader and migration guide](1.0/schema-reader-migration.md)
 defines the supported migration and rollback profile. Adding ActorSet to
-the quick start does not expand that profile.
+the quick start does not expand that profile. For a source checkout of
+the current branch, see [migrating Minimal Team](1.0/actor-migration.md).
 
 ## Published packages and legacy examples
 

@@ -156,8 +156,8 @@ layout, path rules, or integrity meaning incompatibly requires a new
 `bundleFormatVersion`. Neither change silently advances the other version
 domains.
 
-The [local evaluation ZIP](1.0/offline-schemas.md) contains only 1.0 and
-uses its version-qualified IDs. The legacy 0.1 IDs remain unversioned. See
+The initial bundle must contain exactly one `specVersion` because current schema
+`$id` values are not version-qualified. See
 [Schema Bundle Publication](schema-bundle-publication.md) for scope, integrity,
 publication, and consumer verification rules.
 

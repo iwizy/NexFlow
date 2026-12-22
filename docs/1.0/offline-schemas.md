@@ -36,6 +36,11 @@ provided.
 | Evaluation version | `0.1.0-candidate.g<full Git SHA>`. Public version policy remains open. |
 | Inputs | [18 original resources](../../specification/1.0/index.json) and the license from the candidate commit. The projection's historical source revision is separate. |
 
+The [version policy](../versioning.md) remains pinned to the original
+review. Its warning about unversioned IDs applies to legacy 0.1 schemas.
+This candidate preserves the version-qualified 1.0 IDs under
+`https://nexflow.dev/schemas/spec/1.0/` and keeps the single-version rule.
+
 The builder enumerates tracked schemas and compares their hashes to the
 projection inventory. The ZIP uses sorted POSIX paths, fixed regular-file
 permissions, a fixed timestamp and no compression. Schema IDs and references

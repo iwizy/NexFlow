@@ -62,10 +62,12 @@ export function verifyInputs() {
   assert.equal(repair.baseRevision, corpus.subjectRevision);
   assert.equal(repair.priorPinsSha256, reused.tuple.buildNpmPinsSha256);
   verifyCurrentInput('scripts/build-npm/pins.json', git('show', repair.revision + ':scripts/build-npm/pins.json'));
-  assert.equal(currentTuple.buildNpmProvisionerSha256, repair.provisionerSha256);
+  assert.equal(sha256(git('show', repair.revision + ':scripts/build-npm/provision.mjs')), repair.provisionerSha256);
+  assert.equal(currentTuple.buildNpmProvisionerSha256, 'a10c6506403a859635c51e5fe3cb33f952152607a192b8b221910a5161e230e8');
   assert.equal(sha256(git('show', repair.revision + ':scripts/build-npm/pins.json')), repair.pinsSha256);
-  assert.deepEqual({ ...currentTuple, buildNpmPinsSha256: repair.priorPinsSha256 }, reused.tuple,
-    'Only the explicitly repaired build-tool pins may differ; schema/reader/migration evidence remains immutable');
+  assert.deepEqual({ ...currentTuple, buildNpmPinsSha256: repair.priorPinsSha256,
+    buildNpmProvisionerSha256: repair.provisionerSha256 }, reused.tuple,
+    'Only the explicitly repaired build-tool pins and provisioner may differ; schema/reader/migration evidence remains immutable');
   const paths = git('ls-tree', '-r', '--name-only', corpus.subjectRevision, '--', 'scripts/specification', 'specification/1.0', 'fixtures/specification/1.0',
     'scripts/specification-smoke.mjs', 'scripts/test/no-runtime-deny.mjs', 'prototype/host', 'prototype/host-contracts', 'prototype/tests/fixture.mjs').toString().trim().split('\n');
   const pins = paths.map(file => ({ file, sha256: sha256(read(file)) }));
@@ -133,8 +135,11 @@ async function main() {
     const fixture = json('fixtures/specification/1.0/migration.json'), prepared = prepareMigration(fixture.sources);
     assert.equal(prepared.status, 'prepared');
     const historical = structuredClone(prepared);
-    for (const tuple of [historical.sourceTuple, historical.targetTuple]) tuple.buildNpmPinsSha256 = repair.pinsSha256;
-    assert.equal(sha256(JSON.stringify(historical)), repair.migrationRecordSha256, 'Migration may change only the approved Node pin provenance');
+    for (const tuple of [historical.sourceTuple, historical.targetTuple]) {
+      tuple.buildNpmPinsSha256 = repair.pinsSha256;
+      tuple.buildNpmProvisionerSha256 = repair.provisionerSha256;
+    }
+    assert.equal(sha256(JSON.stringify(historical)), repair.migrationRecordSha256, 'Migration may change only the qualified build tool provenance');
     assert.deepEqual(restoreMigration(prepared).sources, fixture.sources);
     migration.push({ state: 'observed', profile: prepared.profile, before: prepared.before.status, after: prepared.after.status, exactRollback: true,
       recordSha256: sha256(JSON.stringify(prepared)), priorRecordSha256: repair.priorMigrationRecordSha256, toolTupleRequalified: true, generalMigration: 'unsupported', restoresAuthority: false });

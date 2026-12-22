@@ -22,10 +22,10 @@ export function verifyCurrentInput(file, predecessor) {
     expected = Buffer.from(text);
   }
   if (file === 'scripts/build-npm/pins.json') {
-    // Bind both complete files. Keep the 1.0 Node transition reproducible,
-    // then allow only overlay 3 (semver 7.8.6 and its resulting tree).
+    // Preserve the Node transition and overlay 3, then bind the complete overlay 4.
     assert.equal(sha(expected), '670b9502621b645e9256dd81c8ba1c57486d67b5972634e1163f20b8b5f0959c');
-    assert.equal(sha(readFileSync(file)), 'd1efc801d2d9e8d86d1e5439ed60b4532f09461ff3f8e8e22c5d7b0df79c6fae', file);
+    assert.equal(sha(blob('0dc7d17a09d227129e28ee063f82aebde6a5befb', file)), 'd1efc801d2d9e8d86d1e5439ed60b4532f09461ff3f8e8e22c5d7b0df79c6fae', file);
+    assert.equal(sha(readFileSync(file)), '4afa9782b989c1bbd7eb3941327a1c0c90c60a8efccb265bc7ee6b1d13c967aa', file);
     return;
   }
   assert.equal(sha(readFileSync(file)), sha(expected), file);

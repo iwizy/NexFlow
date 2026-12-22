@@ -22,6 +22,30 @@ function tree(root,prefix="") {
     assert.ok(stat.isFile());return [{path:relative,sha256:hash(readFileSync(file))}];
   });
 }
+// Project creation is outside the isolated build command set. Remove the
+// command, aliases and dependency edge as well as both installed modules.
+function omitInitializer(root) {
+  assert.deepEqual(pins.omitInit.map(p=>p.path),["package.json","lib/utils/cmd-list.js"]);
+  for(const patch of pins.omitInit) {
+    const file=path.join(root,patch.path);
+    let source=readFileSync(file,"utf8");
+    assert.equal(hash(source),patch.beforeSha256,patch.path);
+    for(const line of patch.lines) {
+      assert.equal(source.split(line+"\n").length,2);
+      source=source.replace(line+"\n","");
+    }
+    assert.equal(hash(source),patch.afterSha256,patch.path);
+    writeFileSync(file,source);
+  }
+  rmSync(path.join(root,"lib/commands/init.js"));
+  for(const [name,version] of [["init-package-json","8.2.5"],["promzard","3.0.1"]]) {
+    const directory=path.join(root,"node_modules",name);
+    const metadata=JSON.parse(readFileSync(path.join(directory,"package.json")));
+    assert.equal(metadata.name,name);
+    assert.equal(metadata.version,version);
+    rmSync(directory,{recursive:true});
+  }
+}
 function checkReplacements(root) {
   const require=createRequire(pathToFileURL(path.join(root,"package.json")));
   const semver=require("semver"),changed=pins.archives.filter(p=>p.name!=="npm");
@@ -29,6 +53,7 @@ function checkReplacements(root) {
   const locations=[];
   function visit(directory) {
     const metadata=JSON.parse(readFileSync(path.join(directory,"package.json")));
+    assert.ok(!["promzard","init-package-json"].includes(metadata.name),"Unexpected initializer dependency");
     const replacement=changed.find(p=>p.name===metadata.name);
     if(replacement)assert.equal(metadata.version,replacement.version,"Stale nested tool dependency");
     for(const [name,range] of Object.entries(metadata.dependencies??{})) {
@@ -98,6 +123,7 @@ export async function provisionBuildNpm(output) {
       const metadata=JSON.parse(readFileSync(path.join(destination,"package.json")));
       assert.equal(metadata.name,p.name);assert.equal(metadata.version,p.version);
     }
+    omitInitializer(root);
     for(const patch of compatibility.patches) {
       assert.ok(!path.isAbsolute(patch.path)&&patch.path.split("/").every(c=>c&&c!=="."&&c!==".."));
       const file=path.join(root,patch.path);let source=readFileSync(file,"utf8");

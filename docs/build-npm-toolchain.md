@@ -1,17 +1,41 @@
 # Isolated Reference Build npm
 
 Current reference package builds use Node **26.15.0** and an isolated,
-checksum-pinned npm **11.20.0 security overlay revision 3**. This is a qualified
+checksum-pinned npm **11.20.0 security overlay revision 4**. This is a qualified
 project build tool, not a new upstream npm release or a global installation.
 Published source/preview archives and their provenance remain unchanged.
 See the [December Node security requalification](../release/1.0/review.md#december-node-security-requalification) for the updated source toolchain and the boundary of the published preview.
+
+## HTTP cache and initializer repair
+
+The [December package check](https://github.com/iwizy/NexFlow/actions/runs/51011864851)
+reported two new findings in the isolated installer. Revision 4 makes two changes.
+
+- Pins [http-cache-semantics 4.3.0](https://github.com/advisories/GHSA-f27v-pv5m-c5g6)
+  within the original `make-fetch-happen` range `^4.1.1`. A wildcard in a
+  Vary list prevents reuse. Ordinary matching headers still allow reuse.
+- Removes `init`, its `create` and `innit` aliases and the whole
+  `init-package-json` → [promzard](https://github.com/advisories/GHSA-fc4x-77cm-c82f)
+  path before using the installer. No patched promzard was listed at review.
+  The original pinned download still contains the original files. Use only
+  the verified provisioned tree, never the unmodified bootstrap archive.
+
+The provisioner checks exact preimages, resulting metadata and the entire
+installed tree. The regression checks the remaining 14 semver consumers,
+the actual cache policy used by the fetch library and refusal of all three
+initializer command names. The security scanner still inventories the full
+installed tool. No advisory exemption or global npm change is required.
+
+Migration records bind the provisioner and pins. Keep the matching checkout
+for old records. The new Minimal Team digest changes only with these tool
+identities. Source and target bytes and identity relations are unchanged.
 
 ## Range parser update
 
 The [initial package run](https://github.com/iwizy/NexFlow/actions/runs/49796109816)
 stopped on [GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)
 for semver 7.8.5 in the isolated build tool. Revision 3 pins **7.8.6**.
-All 15 consumers accept the patch within their original ranges. The smoke
+All 15 consumers at that revision accepted the patch within their original ranges. The smoke
 test checks each range against the installed selection. The provisioner
 still checks the archive and complete tree before use. The conformance
 comparison verifies the previous Node transition and the repaired pins
@@ -28,8 +52,7 @@ of tar with **8.0.2**, minimatch with **11.0.10**, and brace-expansion with
 **5.0.12**, adding minimatch's **@isaacs/nonrecursive-glob-match 1.1.0**.
 The existing balanced-match 4.0.4 satisfies the new dependency; it is not
 downgraded. NF-126 additionally selects **glob 14.0.6** and its required **path-scurry
-3.0.3**; existing lru-cache 11.5.1 satisfies the latter's range. Apart from the semver patch above, all other
-bundled tool dependencies retain their upstream bytes.
+3.0.3**; existing lru-cache 11.5.1 satisfies the latter's range. Later revisions also update semver and the HTTP cache and remove the initializer.
 
 The 6 December follow-up addresses
 [glob absolute-ignore bypass](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g)

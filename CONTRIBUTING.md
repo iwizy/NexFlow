@@ -94,6 +94,11 @@ The CLI/library developer preview is available as [v0.5.0-alpha.1](https://githu
 [release qualification](release/0.5-preview-review.md) records its bounded scope.
 New source builds are separate candidates, identified by their own source and digests.
 
+For the [offline schema candidate](docs/1.0/offline-schemas.md), run
+`python3 -B scripts/schema-bundle/check.py ../schema-review` on a clean
+commit with a new output directory. Review the [manifest bundle examples](docs/manifest-bundle-review.md)
+separately with `node --import ./scripts/test/package-network-deny.mjs scripts/manifest-bundle-review.mjs`.
+
 For [actor migration](docs/1.0/actor-migration.md), also run
 `node scripts/authoring/check.mjs` to compare all eight examples, verify
 the retained input hashes and exercise recovery and refusal controls.

@@ -1,0 +1,10 @@
+specVersion: '1.0'
+kind: AgentSet
+metadata: { project: schema-demo }
+agents:
+  - id: docs-agent
+    displayName: Docs Agent
+    role: technical_writer
+    description: 'Synthetic identity — no authority.'
+    responsibilities: [ Review docs ]
+    skills: [ specification_writing ]

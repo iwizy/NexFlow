@@ -9,6 +9,7 @@ Each assembly uses one dialect. Choose a starting point by the result you need.
 | Read an example with released source | [Run the source reader](../adopter-guide.md#released-source) | Schema and bounded assembly checks. |
 | Find a missing maintainer across files | [Build the local candidate](../../tooling/quick-start/README.md) | The optional semantic pass checks selected 1.0 declarations. The [published preview](../reference-cli-installation.md) reads 0.1 only. |
 | Migrate and restore authoring files | [Reader and migration contract](schema-reader-migration.md) | The qualified round trip covers the minimal Project + AgentSet profile. Preserve original bytes. |
+| Use 1.0 schemas offline | [Local ZIP](offline-schemas.md) | Unpublished candidate and consumer example. |
 | Migrate Minimal Team on this branch | [Actor migration](actor-migration.md) | Source command for human and compact agent identities with exact rollback. |
 | Check a support claim | [Compatibility matrix](../compatibility-matrix.md) and [release review](../../release/1.0/review.md) | Static results confer no execution authority. |
 

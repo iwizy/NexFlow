@@ -102,7 +102,7 @@ row, manifest dialect, published release or older validator claim subject.
 | Stable core specification | `specVersion: "1.0"` and adopted S1-S6/C01-C18 | Published source | [Stable core contracts](1.0/stable-core-contracts.md), [static qualification](1.0/conformance-review.md) | Covers the adopted contract and measured static scope. |
 | Security policy composition | Draft operation scope, independent policy intersection, revalidation, untrusted content, bounded work, and failure review model | Specified | [Security Model](security-model.md), [RFC-0022](../rfcs/RFC-0022-security-policy-composition.md) | Draft proposal and manual scenarios only; no complete policy evaluator, principal authentication, isolation, live approval, revocation, or uncertain-effect enforcement. |
 | JSON Schemas | `0.1` across 17 manifest kinds plus common definitions | Implemented | `schemas/*.schema.json` | Structural validation only; schemas do not prove cross-manifest meaning or safety. |
-| Schema bundle publication | Language-neutral, single-`specVersion` archive, index, digest, deterministic build, and consumer verification contract | Specified | `docs/schema-bundle-publication.md`, `schemas/README.md` | No bundle, index schema, builder, reproducible artifact, independent artifact version, hosted endpoint, signature, provenance, or package is published. |
+| Schema bundle publication | Language-neutral, single-`specVersion` archive, index, digest, deterministic build, and consumer verification contract | Local [1.0 candidate](1.0/offline-schemas.md) | `docs/schema-bundle-publication.md`, `schemas/README.md` | No bundle, index schema, builder, reproducible artifact, independent artifact version, hosted endpoint, signature, provenance, or package is published. |
 | Reference examples | Two compact projects plus 6 complete project sets, totaling 109 schema-backed manifests using `0.1` | Implemented | `examples/` | Authoring and validation material, not executable teams or runtime demonstrations. |
 | Documentation navigation | Local Markdown target checks, first-level documentation index coverage, and root README guide coverage | Implemented | `docs/index.md`, `npm run documentation-navigation-smoke` | Offline path and catalog evidence only; external URLs, prose correctness, and normative consistency are not evaluated. |
 | Interoperability comparison | Frozen 447-case corpus; reference/Python shared intersection of 141 cases, with 136 exact matches and 5 diagnostic/layer differences | Recorded with gaps | [Comparison report](0.8/interoperability-comparison.md), `node scripts/interoperability-comparison-smoke.mjs` | 306 cases remain outside common support; [NF-121 dispositions](0.8/interoperability-resolution.md) retain all five differences. The [0.8 source review](../release/0.8/review.md) is ready-with-notes, with no winner, full semantics, runtime qualification or new public Python support. Its [separate publication](../release/0.8/publication-result.md) is complete. |
@@ -223,7 +223,8 @@ extension execution: absent
 
 The schemas do not currently publish an independent package version. The
 [Schema Bundle Publication](schema-bundle-publication.md) contract specifies a
-future language-neutral distribution, but no artifact exists. Until its release
+future language-neutral distribution. The [local 1.0 ZIP](1.0/offline-schemas.md)
+is an unpublished evaluation candidate. Until its release
 gates close, a schema snapshot should be identified by a NexFlow repository
 release, tag, or commit when reproducibility outside this repository is
 required.

@@ -6,6 +6,10 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Build and verify a local [1.0 schema ZIP](docs/1.0/offline-schemas.md)
+  with 18 resources. Add [manifest bundle review fixtures](docs/manifest-bundle-review.md)
+  without changing discovery or publishing a package.
+
 - Update the [isolated build tool](docs/build-npm-toolchain.md) to use
   http-cache-semantics 4.3.0 and exclude the unused project initializer
   and its template dependency. Keep the original checkout for old receipts.

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
-import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
+import {existsSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from "node:fs";
 import {createRequire} from "node:module";
 import {tmpdir} from "node:os";
 import path from "node:path";
@@ -48,7 +48,40 @@ try {
   // Check original consumer ranges as well as the exact replacement version.
   const semver=require("semver");
   const parents=receipt.overrides.filter(row=>row.name==="semver");
-  assert.equal(parents.length,15);
+  // Only init-package-json left the previous 15-parent set.
+  assert.deepEqual(parents.map(row=>row.consumer).sort(),[
+    "@npmcli/arborist","@npmcli/config","@npmcli/fs","@npmcli/git",
+    "@npmcli/metavuln-calculator","@npmcli/package-json","libnpmexec",
+    "libnpmpublish","libnpmversion","node-gyp","npm","npm-install-checks",
+    "npm-package-arg","npm-pick-manifest"
+  ]);
+  const cacheParents=receipt.overrides.filter(row=>row.name==="http-cache-semantics");
+  assert.equal(cacheParents.length,1);
+  const [http]=cacheParents;
+  assert.equal(http.consumer,"make-fetch-happen");
+  assert.equal(http.selected,"4.3.0");
+  assert.ok(semver.satisfies(http.selected,http.declaredRange));
+  const fromFetcher=createRequire(path.join(root,"node_modules/make-fetch-happen/package.json"));
+  const CachePolicy=fromFetcher("http-cache-semantics");
+  const request={url:"https://example.invalid/",method:"GET",headers:{accept:"text/plain"}};
+  for(const [vary,reusable] of [["accept",true],["*",false],["accept, *",false]]) {
+    const policy=new CachePolicy(request,{status:200,headers:{vary,"cache-control":"max-age=300"}});
+    assert.equal(policy.satisfiesWithoutRevalidation(request),reusable,vary);
+  }
+  for(const name of ["init-package-json","promzard"]) {
+    assert.ok(existsSync(path.join(scratch,"package/node_modules",name,"package.json")));
+    assert.ok(!existsSync(path.join(root,"node_modules",name)));
+  }
+  const commands=require(path.join(root,"lib/utils/cmd-list.js"));
+  assert.ok(!existsSync(path.join(root,"lib/commands/init.js")));
+  for(const command of ["init","create","innit"]) {
+    assert.equal(commands.deref(command),undefined);
+    const child=spawnSync(process.execPath,[npm,command,"--yes","--offline","--ignore-scripts","--update-notifier=false"],
+      {cwd:scratch,encoding:"utf8",timeout:10000});
+    assert.equal(child.status,1);
+    assert.ok(child.stdout.includes('Unknown command: "'+command+'"'));
+    assert.ok(!existsSync(path.join(scratch,"package.json")));
+  }
   for(const {consumer,declaredRange,selected} of parents) {
     assert.equal(selected,"7.8.6");
     assert.ok(semver.satisfies(selected,declaredRange),consumer);
@@ -108,6 +141,6 @@ try {
       assert.equal(readFileSync(path.join(scratch,"stream-out-valid/control.txt"),"utf8"),"synthetic-control");
     } else await assert.rejects(extraction,error=>error.code===(mode==="integrity"?"EINTEGRITY":"LATE_SOURCE_ERROR"));
   }
-  console.log(JSON.stringify({scope:"Build npm regression and integrity controls",before:"literal negation defect reproduced",after:"literal !/# controls passed",tamperedTool:"refused before executable load",completeInput:"late integrity/transport refused; valid full stream passed with and without cache",globIgnore:"sync/async literal roots and relative exclusions passed; previous bundled glob reproduced exclusion failure",matcherCache:"own proto keys refused without poisoning; explicit nocase retained",semverParentsChecked:parents.length,overrides:receipt.overrides.length,
+  console.log(JSON.stringify({scope:"Build npm regression and integrity controls",before:"literal negation defect reproduced",after:"literal !/# controls passed",tamperedTool:"refused before executable load",completeInput:"late integrity/transport refused; valid full stream passed with and without cache",globIgnore:"sync/async literal roots and relative exclusions passed; previous bundled glob reproduced exclusion failure",matcherCache:"own proto keys refused without poisoning; explicit nocase retained",cachePolicy:http.selected,initializer:"removed and aliases refused",semverParentsChecked:parents.length,overrides:receipt.overrides.length,
     limits:"Not a dynamic exploit test of every advisory or general-purpose npm API qualification"}));
 } finally {rmSync(scratch,{recursive:true,force:true});}

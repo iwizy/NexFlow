@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "node": "26.15.0",
   "npm": "11.20.0",
-  "overlayRevision": 3,
+  "overlayRevision": 4,
   "scope": "Isolated qualified build/install commands only; no global installation or published archive mutation",
   "archives": [
     {
@@ -68,7 +68,36 @@
       "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
       "sha256": "c6584c324e8b1e5d0403c6c16ee2b25dd61567c13f0449a58820350c21cd71bf",
       "bytes": 33566
+    },
+    {
+      "name": "http-cache-semantics",
+      "version": "4.3.0",
+      "url": "https://registry.npmjs.org/http-cache-semantics/-/http-cache-semantics-4.3.0.tgz",
+      "integrity": "sha512-M5t5LlJpS1UHMjvwRQVdFHvPISGeLAxNcrWuJkeGh0KxsqCHZ1O3NXZU/8x7cD0BDcGW8kapxMKTvwlqrNkHkA==",
+      "sha256": "d75e1e6a11587954da5e2f0e2b5c4b397a16d28cc2f7bdf64e9027fc2fe593ee",
+      "bytes": 14074
     }
   ],
-  "treeSha256": "cc89deff6b049665902b47c8ea0e5f6674ad6efd789844f1137ea0e9a9065ba2"
+  "treeSha256": "48a76e3928eed0002a22fdcef932cdcb03af182d5e88927774e413267400dda3",
+  "omitInit": [
+    {
+      "path": "package.json",
+      "beforeSha256": "61a7554a8e9eef42eca2ad2bee87ba3f34b3200368e2a681bdf186fb214cd780",
+      "afterSha256": "1dfe69ebf7b13e86eb6985f9026304cad1173a8f0749699840e2fe9d029efd8a",
+      "lines": [
+        "    \"init-package-json\": \"^8.2.5\",",
+        "    \"init-package-json\","
+      ]
+    },
+    {
+      "path": "lib/utils/cmd-list.js",
+      "beforeSha256": "b5a26e10148fbc0b476f40c5fb8dccef27b6e210366f32b9901c3b6d177b2d48",
+      "afterSha256": "971ef795d6b7e8d6c83a4d01bc82c051272e2547d0a8f486e4f54183379bacf6",
+      "lines": [
+        "  'init',",
+        "  create: 'init',",
+        "  innit: 'init',"
+      ]
+    }
+  ]
 }

@@ -6,6 +6,10 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Update the [isolated build tool](docs/build-npm-toolchain.md) to use
+  http-cache-semantics 4.3.0 and exclude the unused project initializer
+  and its template dependency. Keep the original checkout for old receipts.
+
 - Prepare 1.0 copies of [teams with explicit human and agent identities](docs/1.0/actor-migration.md)
   from 0.1 source files and restore the exact originals. Keep policy and
   workflow migrations under author review.

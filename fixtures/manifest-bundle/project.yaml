@@ -1,0 +1,11 @@
+# Keep this exact original on rollback.
+specVersion: "1.0"
+kind: Project
+metadata: { project: schema-demo }
+project:
+  {
+    id: schema-demo,
+    displayName: Schema Demo,
+    description: Synthetic authoring only
+  }
+manifests: { agents: agents.yaml }

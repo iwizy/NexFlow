@@ -1,0 +1,19 @@
+{
+  "bundleFormatVersion": "0.1",
+  "kind": "ManifestBundle",
+  "specVersion": "1.0",
+  "mode": "referenced",
+  "complete": true,
+  "manifests": [
+    {
+      "path": "project.yaml",
+      "kind": "Project",
+      "sha256": "510e6e5af0f5075e56d1abc46e0e8e7b115a6411c56676868607f8249846e932"
+    },
+    {
+      "path": "agents.yaml",
+      "kind": "AgentSet",
+      "sha256": "20091b1d4434d8e6ff513282d415d728b28019a42149940316f89f01f60fb5fb"
+    }
+  ]
+}

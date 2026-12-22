@@ -242,9 +242,9 @@ Relevant docs: [Security Model](security-model.md), [Capability Model](capabilit
 - Maintain the diagnostic code catalog as draft codes gain fixtures,
   structured details, implementation evidence, and compatibility status.
 - Maintain cataloged negative schema fixtures and add positive schema fixtures.
-- Maintain the schema bundle publication contract and close its index,
-  deterministic-build, integrity, consumer-verification, and ownership gates
-  before distributing an independent schema artifact.
+- Review the [local schema candidate](1.0/offline-schemas.md) and decide
+  version policy, channel, ownership, signing and retention before publishing.
+  Keep [manifest bundling](manifest-bundle-review.md) under separate review.
 - Review the initial ActorSet boundary cases before migrating another example.
 - Review compact AgentSet and human override boundary cases before broader migration.
 - Review active agent definition authority and the documented Agent Assembly

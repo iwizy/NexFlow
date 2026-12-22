@@ -290,9 +290,9 @@ See [Governance](docs/governance.md) and [RFCs](rfcs/README.md).
 - Discovery is limited to explicit local files and Project source hints;
   directory scans, general indexes, bundles, remote sources, workflow selection,
   and runtime loading are not implemented.
-- Schema bundle publication is specified, but no independently versioned
-  artifact or package exists. Use a repository release, tag, or commit to
-  identify a reproducible schema snapshot.
+- This checkout builds an [offline 1.0 schema candidate](docs/1.0/offline-schemas.md).
+  No independent artifact is published. [Manifest bundles](docs/manifest-bundle-review.md)
+  remain a separate draft proposal.
 - Draft RFCs may describe behavior that has not yet been incorporated into the
   manifest reference, schemas, examples, or compatibility contract.
 - The unsigned reference CLI developer preview is published with bounded

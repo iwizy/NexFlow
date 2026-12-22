@@ -15,6 +15,10 @@ certificate. Manifest bundling remains a separate proposal in
 
 ## Current Status
 
+NF-132 adds an [unpublished 1.0 ZIP and consumer](1.0/offline-schemas.md)
+using the exact resources under [specification/1.0](../specification/1.0/).
+[Manifest bundle review](manifest-bundle-review.md) is separate.
+
 NF-107 implements the [embedded package subset](reference-package-candidate.md#embedded-schema-contract)
 of this contract: closed indexes, exact schema digests, local refs and consumer
 verification inside unreleased CLI/library candidates. Its two embedded layouts
@@ -23,7 +27,7 @@ publication limitations remain for that separate product.
 
 The repository currently publishes schema source files under [`schemas/`](../schemas/)
 and identifies reproducible snapshots by repository tag or commit. It does not
-currently provide:
+currently publish as a standalone product:
 
 - a downloadable schema archive
 - a schema bundle index
@@ -132,8 +136,8 @@ nexflow-schemas-<artifact-version>/
 
 Versioning the schema directory keeps relative references such as
 `common.schema.json#/$defs/id` local to one snapshot. The initial artifact must
-contain one `specVersion` only because the current schema `$id` values are not
-version-qualified. Combining multiple revisions with identical `$id` values in
+contain one `specVersion` only by design. Legacy IDs lack a version.
+The 1.0 candidate preserves its version-qualified IDs. Combining multiple revisions with identical `$id` values in
 one resolver would be ambiguous.
 
 ## Bundle Index
@@ -319,7 +323,9 @@ supersession notice.
 
 ## Publication Readiness
 
-The first schema bundle remains blocked until:
+The local candidate exercises a closed index, deterministic ZIP, reference
+closure and isolated consumer. The checklist below is for a future public
+artifact. Reconfirm each item on the selected publication revision.
 
 - [ ] the artifact version relationship to repository releases is accepted
 - [ ] the bundle index receives a versioned JSON Schema and fixtures

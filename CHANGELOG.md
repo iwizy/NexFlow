@@ -6,6 +6,10 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Build and verify a local [1.0 schema ZIP](docs/1.0/offline-schemas.md)
+  with 18 resources. Add [manifest bundle review fixtures](docs/manifest-bundle-review.md)
+  without changing discovery or publishing a package.
+
 - Prepare 1.0 copies of [teams with explicit human and agent identities](docs/1.0/actor-migration.md)
   from 0.1 source files and restore the exact originals. Keep policy and
   workflow migrations under author review.

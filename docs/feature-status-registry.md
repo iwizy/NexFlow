@@ -171,8 +171,8 @@ the existing documentation.
 | `planned:runtime` | Runtime/orchestration/enforcement | Planned | [Contract or proposal](runtime-options.md). Not implemented; no accepted architecture, provider execution or workflow execution. |
 | `planned:provider-adapters` | Live provider adapters | Planned | [Contract or proposal](provider-adapter-boundary.md). Not implemented; documented invocation boundaries are not an adapter or live capability. |
 | `planned:extension-loading` | Executable extension loading and live integrations | Planned | [Contract or proposal](extension-loading-boundary.md). Not implemented; profiles and metadata cannot authorize loading or effects. |
-| `planned:schema-artifact` | Independently published schema bundle | Planned | [Contract or proposal](schema-bundle-publication.md). Not implemented or published; this is distinct from manifest bundling. |
-| `planned:manifest-bundles` | Bundle expansion and remote manifest sources | Planned | [Contract or proposal](../rfcs/RFC-0012-manifest-bundling.md). Not implemented; current support is explicit bounded local files/source hints only. |
+| `planned:schema-artifact` | Independently published schema bundle | Planned | [Contract or proposal](schema-bundle-publication.md). Publication remains planned. A [local candidate](1.0/offline-schemas.md) is available for evaluation. |
+| `planned:manifest-bundles` | Bundle expansion and remote manifest sources | Planned | [Contract or proposal](../rfcs/RFC-0012-manifest-bundling.md). Only [review fixtures](manifest-bundle-review.md) exist. Discovery still uses bounded local files and source hints. |
 | `planned:agent-assembly` | Complete effective-configuration resolver | Planned | [Contract or proposal](agent-assembly.md). The [experimental single-agent preview](../tooling/assembly/README.md) covers selected static rules only. |
 | `planned:full-semantic-validation` | Complete semantic/reference and policy validation | Planned | [Contract or proposal](semantic-reference-inventory.md). Not implemented; smoke checks and structural source candidates remain partial. |
 

@@ -39,6 +39,11 @@ jobs:
           node scripts/build-npm/provision.mjs --out "$RUNNER_TEMP/nexflow-build-npm" --github-env
       - name: Install locked source dependencies with the repaired build npm
         run: npm ci --ignore-scripts --no-audit --no-fund --update-notifier=false
+      - name: Rebuild the offline 1.0 schema ZIP and verify a clean consumer
+        if: runner.os != 'Windows'
+        run: python3 -B scripts/schema-bundle/check.py "$RUNNER_TEMP/schema-review"
+      - name: Check Draft manifest examples without enabling bundle loading
+        run: node --import ./scripts/test/package-network-deny.mjs scripts/manifest-bundle-review.mjs
       - name: Verify schemas, dispatcher, bounded migration and exact rollback
         run: node scripts/specification-smoke.mjs --target ${{ matrix.target }} --report stable-core-evidence.json
       - name: Compare eight authoring routes and check exact file recovery

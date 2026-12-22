@@ -134,6 +134,8 @@ uncataloged documentation pages, and missing top-level guide links.
 | [Typed References](typed-references.md) | Defines shared typed, scoped, transitional, and kind-specific reference shapes, lexical boundaries, and migration rules. |
 | [Work Reference Namespaces](work-reference-namespaces.md) | Defines workflow-wide step identity, assembly-wide task artifact identity, and deterministic dependency and handoff lookup. |
 | [Schema Design Notes](schema-design-notes.md) | Explains schema goals, non-goals, strictness boundaries, extension flexibility, and semantic validation limits. |
+| [Offline 1.0 schemas](1.0/offline-schemas.md) | Build and verify the local ZIP and use file associations offline. |
+| [Manifest bundle review](manifest-bundle-review.md) | Draft referenced profile, synthetic cases and open decisions. |
 | [Schema Bundle Publication](schema-bundle-publication.md) | Defines a future language-neutral schema artifact layout, index, independent versions, deterministic assembly, integrity, safe consumption, and publication gates. |
 | [Compatibility](compatibility.md) | Compatibility expectations and breaking change guidance. |
 | [Compatibility Matrix](compatibility-matrix.md) | Current support across spec versions, schemas, examples, validators, CLI, runtime, and extensions. |

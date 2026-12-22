@@ -33,6 +33,11 @@ fresh destination. Records contain authored data and must be kept private. The
 bounded identity route grants no execution or authority and is not a general
 policy converter, sandbox, installer rollback or published package replacement.
 
+The [offline schema candidate](docs/1.0/offline-schemas.md) is unsigned.
+Use an independently trusted checksum and checkout, a private destination
+and the supplied verification steps. Schema identifiers are local lookup
+keys. No network retrieval, manifest import or runtime authority is granted.
+
 The [actor migration command](docs/1.0/actor-migration.md) in this checkout
 requires a separately retained record digest and the same tool inputs for
 rollback. Use a private, trusted directory and protect both versions of the

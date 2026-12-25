@@ -6,6 +6,9 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Add a [consumer CI example](tooling/consumer-ci/README.md) that requires
+  the pinned local candidate to pass scoped semantic checks on a proposed team.
+
 - Update the [isolated build npm](docs/build-npm-toolchain.md) to use
   postcss-selector-parser 7.1.8 and remove its unused cssesc dependency.
 

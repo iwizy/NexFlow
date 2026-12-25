@@ -4,6 +4,8 @@
 single-dialect assemblies of 0.1 or 1.0. Validate checks structure, inspect
 and graph project declarations. The [optional 1.0 declaration pass](../tooling/reference/semantics.md)
 checks references and graphs. Runtime remains out of scope.
+The [consumer CI example](../tooling/consumer-ci/README.md) requires the
+1.0 scoped semantic result. A structural pass on 0.1 cannot satisfy it.
 Published package support below stays at 0.1.
 
 Current source release: [**`v1.0.0`**](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0).

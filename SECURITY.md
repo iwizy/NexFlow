@@ -7,6 +7,11 @@ or authorize execution. Its diagnostics omit target values.
 Use only checksum-verified candidate archives for evaluation. Existing
 release support and reporting channels remain unchanged.
 
+The [consumer CI example](tooling/consumer-ci/README.md) runs a pinned
+checker from the reviewed base with read-only repository permissions.
+Use an isolated runner without secrets. Review workflow changes separately.
+The child can read local files and its process controls are not an OS sandbox.
+
 NexFlow is a specification-first project with executable repository checks,
 experimental validation candidates, published reference validation/CLI packages,
 and a source-only host for one synthetic offline operation. Production workflow,

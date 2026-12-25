@@ -55,6 +55,20 @@ try {
     "libnpmpublish","libnpmversion","node-gyp","npm","npm-install-checks",
     "npm-package-arg","npm-pick-manifest"
   ]);
+  // Check the installed npm consumer rather than an unrelated parser on PATH.
+  const parserParents=receipt.overrides.filter(row=>row.name==="postcss-selector-parser");
+  assert.deepEqual(parserParents,[{consumer:"@npmcli/query",consumerVersion:"5.0.0",
+    name:"postcss-selector-parser",declaredRange:"^7.0.0",selected:"7.1.8"}]);
+  const fromQuery=createRequire(path.join(root,"node_modules/@npmcli/query/package.json"));
+  const parser=fromQuery("postcss-selector-parser/package.json");
+  assert.equal(parser.version,parserParents[0].selected);
+  assert.ok(semver.satisfies(parser.version,parserParents[0].declaredRange));
+  assert.ok(!parser.dependencies.cssesc);
+  assert.ok(!existsSync(path.join(root,"node_modules/cssesc")));
+  const {parser:parseQuery}=require("@npmcli/query");
+  assert.equal(parseQuery(':root > [name="demo"]').toString(),':root>[name="demo"]');
+  assert.equal(parseQuery(".prod > .dev").toString(),".prod>.dev");
+  assert.throws(()=>parseQuery("[name="));
   const cacheParents=receipt.overrides.filter(row=>row.name==="http-cache-semantics");
   assert.equal(cacheParents.length,1);
   const [http]=cacheParents;
@@ -141,6 +155,6 @@ try {
       assert.equal(readFileSync(path.join(scratch,"stream-out-valid/control.txt"),"utf8"),"synthetic-control");
     } else await assert.rejects(extraction,error=>error.code===(mode==="integrity"?"EINTEGRITY":"LATE_SOURCE_ERROR"));
   }
-  console.log(JSON.stringify({scope:"Build npm regression and integrity controls",before:"literal negation defect reproduced",after:"literal !/# controls passed",tamperedTool:"refused before executable load",completeInput:"late integrity/transport refused; valid full stream passed with and without cache",globIgnore:"sync/async literal roots and relative exclusions passed; previous bundled glob reproduced exclusion failure",matcherCache:"own proto keys refused without poisoning; explicit nocase retained",cachePolicy:http.selected,initializer:"removed and aliases refused",semverParentsChecked:parents.length,overrides:receipt.overrides.length,
+  console.log(JSON.stringify({scope:"Build npm regression and integrity controls",before:"literal negation defect reproduced",after:"literal !/# controls passed",tamperedTool:"refused before executable load",completeInput:"late integrity/transport refused; valid full stream passed with and without cache",globIgnore:"sync/async literal roots and relative exclusions passed; previous bundled glob reproduced exclusion failure",matcherCache:"own proto keys refused without poisoning; explicit nocase retained",cachePolicy:http.selected,initializer:"removed and aliases refused",selectorParser:parser.version,semverParentsChecked:parents.length,overrides:receipt.overrides.length,
     limits:"Not a dynamic exploit test of every advisory or general-purpose npm API qualification"}));
 } finally {rmSync(scratch,{recursive:true,force:true});}

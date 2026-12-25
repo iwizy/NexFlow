@@ -6,6 +6,9 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Update the [isolated build npm](docs/build-npm-toolchain.md) to use
+  postcss-selector-parser 7.1.8 and remove its unused cssesc dependency.
+
 - Build and verify a local [1.0 schema ZIP](docs/1.0/offline-schemas.md)
   with 18 resources. Add [manifest bundle review fixtures](docs/manifest-bundle-review.md)
   without changing discovery or publishing a package.

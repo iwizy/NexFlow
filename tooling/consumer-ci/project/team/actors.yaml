@@ -1,0 +1,17 @@
+specVersion: "1.0"
+kind: ActorSet
+metadata: { project: team }
+actors:
+  - id: reviewer
+    kind: human
+    displayName: Reviewer
+    description: Synthetic maintainer
+    roles: [reviewer]
+    responsibilities: [Review]
+  - id: docs-agent
+    kind: agent
+    displayName: Docs Agent
+    description: Drafts documentation for human review.
+    roles: [technical_writer]
+    responsibilities: [Draft documentation]
+    agentRef: { kind: agent, id: docs-agent }

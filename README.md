@@ -57,6 +57,8 @@ To trace a denied capability or context source, try the candidate's
 [two single-agent examples](tooling/assembly/README.md). The read-only
 `assembly` command explains declared restrictions and pending approvals.
 
+Use the [consumer CI example](tooling/consumer-ci/README.md) to check a team in a pull request.
+
 ## Choose a version
 
 Current source release: [**`v1.0.0`**](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0).

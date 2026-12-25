@@ -31,6 +31,18 @@ jobs:
           npm ci --prefix packages/validation --ignore-scripts --no-audit --no-fund
       - name: Verify the actual relocated preview entry and unchanged inputs
         run: node scripts/reference-cli-smoke.mjs --report "$RUNNER_TEMP/nf-106-qualification.json"
+      - name: Rebuild the pinned consumer tool and exercise the separate PR project
+        shell: bash
+        run: |
+          git clone --quiet --no-checkout --no-hardlinks . "$RUNNER_TEMP/consumer-tool"
+          (
+            cd "$RUNNER_TEMP/consumer-tool"
+            git checkout --quiet --detach b558dff2aa83c6f1d646c71b01fea3c9578f3510
+            npm ci --ignore-scripts --no-audit --no-fund
+            npm ci --prefix packages/validation --ignore-scripts --no-audit --no-fund
+            node scripts/reference-packages.mjs --out "$RUNNER_TEMP/consumer-packages"
+          )
+          node scripts/consumer-ci-smoke.mjs "$RUNNER_TEMP/consumer-packages/nexflow-cli-0.5.0-alpha.2.tgz"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: reference-cli-preview-evidence

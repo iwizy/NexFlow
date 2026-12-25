@@ -10,6 +10,8 @@ The [v1.0.0 source release](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0
 [source reader and migration guide](1.0/schema-reader-migration.md).
 The current checkout adds [actor migration and recovery](1.0/actor-migration.md).
 
+Check a proposed team in a separate project with the [consumer CI example](../tooling/consumer-ci/README.md).
+
 ## Choose A Path
 
 Start with one route and use the catalog below when you need a deeper contract.

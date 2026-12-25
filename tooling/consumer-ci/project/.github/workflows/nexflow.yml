@@ -1,0 +1,30 @@
+name: NexFlow declarations
+on: pull_request
+permissions:
+  contents: read
+
+jobs:
+  declarations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read the reviewed checker and candidate from the base
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: policy
+          sparse-checkout: ci/nexflow
+          persist-credentials: false
+      - name: Read the proposed team from the PR merge
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: proposed
+          sparse-checkout: team
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.15.0'
+          package-manager-cache: false
+      - name: Require structural and scoped semantic validation
+        run: node policy/ci/nexflow/check.mjs proposed/team

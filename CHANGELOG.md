@@ -6,6 +6,9 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Add a [consumer CI example](tooling/consumer-ci/README.md) that requires
+  the pinned local candidate to pass scoped semantic checks on a proposed team.
+
 - Build and verify a local [1.0 schema ZIP](docs/1.0/offline-schemas.md)
   with 18 resources. Add [manifest bundle review fixtures](docs/manifest-bundle-review.md)
   without changing discovery or publishing a package.

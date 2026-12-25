@@ -1,0 +1,13 @@
+specVersion: "1.0"
+kind: Project
+metadata: { project: team }
+project:
+  id: team
+  displayName: Documentation Team
+  description: A human reviewer and a documentation agent.
+  maintainers:
+    - id: reviewer
+      name: Reviewer
+manifests:
+  actors: actors.yaml
+  agents: agents.yaml

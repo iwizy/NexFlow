@@ -32,6 +32,10 @@ aligned and pass the copy to `--root`. Record the checkout SHA, dialect and
 [semantic scope](../tooling/reference/semantics.md). Review actual human
 responsibilities separately. See [setup and troubleshooting](../tooling/quick-start/README.md).
 
+For pull requests, copy the [read-only consumer check](../tooling/consumer-ci/README.md).
+It requires an explicit scoped semantic pass and reports a broken reference
+separately from a schema error.
+
 ## Released source
 
 For a reproducible **v1.0.0 source** check, use a separate empty directory,

@@ -37,7 +37,7 @@ jobs:
           git clone --quiet --no-checkout --no-hardlinks . "$RUNNER_TEMP/consumer-tool"
           (
             cd "$RUNNER_TEMP/consumer-tool"
-            git checkout --quiet --detach b558dff2aa83c6f1d646c71b01fea3c9578f3510
+            git checkout --quiet --detach ccaecefc5ff54d31f8a8ca1c33d9831afbd39e8f
             npm ci --ignore-scripts --no-audit --no-fund
             npm ci --prefix packages/validation --ignore-scripts --no-audit --no-fund
             node scripts/reference-packages.mjs --out "$RUNNER_TEMP/consumer-packages"

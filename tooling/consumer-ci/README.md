@@ -29,7 +29,7 @@ base or test directory. No binary is included here.
 set -eu
 cp -R tooling/consumer-ci/project ../consumer
 git clone https://github.com/iwizy/NexFlow.git ../consumer-tool
-git -C ../consumer-tool checkout --detach b558dff2aa83c6f1d646c71b01fea3c9578f3510
+git -C ../consumer-tool checkout --detach ccaecefc5ff54d31f8a8ca1c33d9831afbd39e8f
 node ../consumer-tool/tooling/quick-start/install.mjs
 cp ../nexflow-demo/archives/nexflow-cli-0.5.0-alpha.2.tgz ../consumer/ci/nexflow/
 cd ../consumer
@@ -40,8 +40,8 @@ The final command needs only Node, tar, the trusted checker and the archive.
 The expected line is `valid passed-scoped`.
 
 The SHA-256 pin for the compressed CLI is
-`ec37a70a5cbe07cfff0d84ec20ebf0b9b2e54b96626560d7379830b515053273`.
-It matches the [package build](https://github.com/iwizy/NexFlow/actions/runs/51032491068)
+`7544b6b9f04e57dac1246aef5dabd5d54c5afe37b77db2e2cd16ed3c9d498ca8`.
+It matches the [package build](https://github.com/iwizy/NexFlow/actions/runs/51842286601)
 at the revision above. The checker hashes the bytes **before** extraction,
 checks the embedded revision and invokes the absolute bundled entry. A
 checksum confirms the selected bytes. It provides no publisher signature.

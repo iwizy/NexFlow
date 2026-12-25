@@ -63,7 +63,8 @@ export function verifyInputs() {
   assert.equal(repair.priorPinsSha256, reused.tuple.buildNpmPinsSha256);
   verifyCurrentInput('scripts/build-npm/pins.json', git('show', repair.revision + ':scripts/build-npm/pins.json'));
   assert.equal(sha256(git('show', repair.revision + ':scripts/build-npm/provision.mjs')), repair.provisionerSha256);
-  assert.equal(currentTuple.buildNpmProvisionerSha256, 'a10c6506403a859635c51e5fe3cb33f952152607a192b8b221910a5161e230e8');
+  assert.equal(sha256(git('show', 'b558dff2aa83c6f1d646c71b01fea3c9578f3510:scripts/build-npm/provision.mjs')), 'a10c6506403a859635c51e5fe3cb33f952152607a192b8b221910a5161e230e8');
+  assert.equal(currentTuple.buildNpmProvisionerSha256, '5aed61e3324ef6f69e95d1cf845ee32782fb65e06e992a232a34b9f37eefaf24');
   assert.equal(sha256(git('show', repair.revision + ':scripts/build-npm/pins.json')), repair.pinsSha256);
   assert.deepEqual({ ...currentTuple, buildNpmPinsSha256: repair.priorPinsSha256,
     buildNpmProvisionerSha256: repair.provisionerSha256 }, reused.tuple,

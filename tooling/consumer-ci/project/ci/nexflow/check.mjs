@@ -6,8 +6,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const version = "0.5.0-alpha.2";
-const revision = "b558dff2aa83c6f1d646c71b01fea3c9578f3510";
-const sha256 = "ec37a70a5cbe07cfff0d84ec20ebf0b9b2e54b96626560d7379830b515053273";
+const revision = "ccaecefc5ff54d31f8a8ca1c33d9831afbd39e8f";
+const sha256 = "7544b6b9f04e57dac1246aef5dabd5d54c5afe37b77db2e2cd16ed3c9d498ca8";
 const files = { "actors.yaml": "ActorSet", "agents.yaml": "AgentSet", "project.yaml": "Project" };
 const failure = [4, "tool CI-TOOL-FAILURE"];
 const unavailable = [3, "unsupported CI-SEMANTICS-UNAVAILABLE"];

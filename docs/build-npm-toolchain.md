@@ -1,10 +1,26 @@
 # Isolated Reference Build npm
 
 Current reference package builds use Node **26.15.0** and an isolated,
-checksum-pinned npm **11.20.0 security overlay revision 4**. This is a qualified
+checksum-pinned npm **11.20.0 security overlay revision 5**. This is a qualified
 project build tool, not a new upstream npm release or a global installation.
 Published source/preview archives and their provenance remain unchanged.
 See the [December Node security requalification](../release/1.0/review.md#december-node-security-requalification) for the updated source toolchain and the boundary of the published preview.
+
+## Selector parser repair
+
+[The NF-140 package check](https://github.com/iwizy/NexFlow/actions/runs/51783432247)
+flagged [GHSA-67xj-gfww-g738](https://github.com/advisories/GHSA-67xj-gfww-g738)
+in postcss-selector-parser 7.1.4 in the build tool. Revision 5 pins 7.1.8
+within the only installed parent range, `@npmcli/query` 5.0.0 → `^7.0.0`.
+It removes the unused cssesc 3.0.0 module. The provisioner checks the
+remaining dependency edges, registry archive integrity and complete tree.
+The smoke test checks actual query parsing and malformed input rejection.
+This does not extend the qualified npm command set.
+
+Rebuild candidates with this revision and use their new archive checksums.
+Keep the original checkout for historical receipts. Only the tool hashes
+in the Minimal Team migration record change. No manifest, runtime dependency
+or advisory disposition changes.
 
 ## HTTP cache and initializer repair
 

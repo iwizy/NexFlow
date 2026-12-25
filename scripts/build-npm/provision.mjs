@@ -46,6 +46,14 @@ function omitInitializer(root) {
     rmSync(directory,{recursive:true});
   }
 }
+// The replaced parser was the only consumer of this bundled module.
+function omitUnusedEscape(root) {
+  const directory=path.join(root,"node_modules/cssesc");
+  const metadata=JSON.parse(readFileSync(path.join(directory,"package.json")));
+  assert.equal(metadata.name,"cssesc");
+  assert.equal(metadata.version,"3.0.0");
+  rmSync(directory,{recursive:true});
+}
 function checkReplacements(root) {
   const require=createRequire(pathToFileURL(path.join(root,"package.json")));
   const semver=require("semver"),changed=pins.archives.filter(p=>p.name!=="npm");
@@ -64,6 +72,7 @@ function checkReplacements(root) {
         if(location===root)break;location=path.dirname(location);
       }
       if(!selected){assert.ok(metadata.optionalDependencies?.[name],`Missing ${metadata.name}: ${name}`);continue;}
+      if(name==="postcss-selector-parser")assert.ok(semver.satisfies(selected.version,range),"Incompatible query parser");
       const override=changed.find(p=>p.name===name);
       assert.ok(semver.satisfies(selected.version,override?override.version:range),`${metadata.name}: ${name}`);
       if(override)locations.push({consumer:metadata.name,consumerVersion:metadata.version,name,declaredRange:range,selected:override.version});
@@ -124,6 +133,7 @@ export async function provisionBuildNpm(output) {
       assert.equal(metadata.name,p.name);assert.equal(metadata.version,p.version);
     }
     omitInitializer(root);
+    omitUnusedEscape(root);
     for(const patch of compatibility.patches) {
       assert.ok(!path.isAbsolute(patch.path)&&patch.path.split("/").every(c=>c&&c!=="."&&c!==".."));
       const file=path.join(root,patch.path);let source=readFileSync(file,"utf8");

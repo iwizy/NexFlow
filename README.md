@@ -59,6 +59,10 @@ To trace a denied capability or context source, try the candidate's
 
 Use the [consumer CI example](tooling/consumer-ci/README.md) to check a team in a pull request.
 
+For a separate read-only check of human reviews on an exact PR revision,
+see the experimental [PR approval checker](tooling/pr-approval/README.md).
+It requires a trusted project mapping and explicit network access.
+
 ## Choose a version
 
 Current source release: [**`v1.0.0`**](https://github.com/iwizy/NexFlow/releases/tag/v1.0.0).

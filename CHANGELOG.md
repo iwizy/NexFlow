@@ -6,6 +6,9 @@ This project follows a specification-first process. Breaking changes must includ
 
 ## [Unreleased]
 
+- Add an experimental [PR approval checker](tooling/pr-approval/README.md)
+  for a pinned human roster and exact head. Static validation stays offline.
+
 - Add a [consumer CI example](tooling/consumer-ci/README.md) that requires
   the pinned local candidate to pass scoped semantic checks on a proposed team.
 

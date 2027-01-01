@@ -90,7 +90,7 @@ behavior changes.
 
 ## Offline checks
 
-From the repository root run the same synthetic controls as Schema Validation.
+From the repository root run the same synthetic controls as the PR Review Evidence workflow.
 
 ```sh
 node --import ./scripts/test/package-network-deny.mjs --test tooling/pr-approval/check.test.mjs

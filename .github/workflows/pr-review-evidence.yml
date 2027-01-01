@@ -1,0 +1,22 @@
+name: PR Review Evidence
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+permissions:
+  contents: read
+
+jobs:
+  offline-control:
+    name: Offline PR approval controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26.15.0'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --import ./scripts/test/package-network-deny.mjs --test tooling/pr-approval/check.test.mjs

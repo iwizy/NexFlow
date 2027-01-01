@@ -98,9 +98,6 @@ jobs:
       - name: Run extension registry model checks
         run: npm run extension-registry-smoke
 
-      - name: Check PR approval evidence with offline fixtures
-        run: node --import ./scripts/test/package-network-deny.mjs --test tooling/pr-approval/check.test.mjs
-
       - name: Run GitHub extension profile checks
         run: npm run github-extension-smoke
 

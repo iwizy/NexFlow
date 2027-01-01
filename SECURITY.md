@@ -7,6 +7,12 @@ or authorize execution. Its diagnostics omit target values.
 Use only checksum-verified candidate archives for evaluation. Existing
 release support and reporting channels remain unchanged.
 
+The separate [PR approval checker](tooling/pr-approval/README.md) reads
+GitHub review metadata over HTTPS only on explicit invocation. Run trusted
+code with a protected policy digest, team and event inputs outside the PR.
+Keep optional read credentials out of untrusted jobs. Treat reports as
+private, time-bound observations. A successful result grants no authority.
+
 The [consumer CI example](tooling/consumer-ci/README.md) runs a pinned
 checker from the reviewed base with read-only repository permissions.
 Use an isolated runner without secrets. Review workflow changes separately.
